@@ -368,7 +368,7 @@ var url=q?("/search.html?q="+encodeURIComponent(q)):"/search.html";
 history.replaceState(null,"",url);
 }
 if(!q){renderEmpty();return;}
-box.innerHTML='<div class="search-empty">检索中…</div>';
+box.innerHTML='<div class="search-empty">'+(index?'检索中…':'正在下载检索索引（首次约 0.6 MB，之后走缓存）…')+'</div>';
 loadIndex().then(function(){
 search(q);
 renderFilters();
@@ -388,8 +388,15 @@ if(e.key==="Enter"){clearTimeout(timer);doSearch();}
 
 renderHot();
 renderFilters();
+function prefetch(){
+var c=navigator.connection;
+if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){return;}
+var run=function(){loadIndex().then(renderFilters).catch(function(){});};
+if(window.requestIdleCallback){requestIdleCallback(run,{timeout:2500});}else{setTimeout(run,2000);}
+}
+
 var init=new URLSearchParams(location.search).get("q");
-if(init){input.value=init;doSearch();}
+if(init){input.value=init;doSearch();}else{prefetch();}
 </script>
 </body>
 </html>
