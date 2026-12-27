@@ -17,6 +17,39 @@
 </script>
 <title>气象学发展史（三）20世纪中后期至当代｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>气象学发展史（三）20世纪中后期至当代</b></h3><br>
 <h3 id="sec_1"><b>第四十五章 气象学经典实验与重大发明史</b></h3><br><br><h4 id="sec_2">45.0 使用说明</h4><br><br><li>本章按时间顺序汇编气象学经典实验、重大发明与技术突破，按<span style="color:#9333ea">实验/发明名称</span>给出国别与意义。</li><br><li>共收录：95 项。</li><br><li>技术与业务史详见相关分论章节。</li><br><br><li><span style="color:#9333ea">托里拆利水银柱实验（1643）（意大利）</span>：托里拆利用水银柱证明大气有压力，发明气压计，开创气压观测。</li><br><li><span style="color:#9333ea">帕斯卡多姆山实验（1648）（法国）</span>：证明气压随海拔升高而下降，证实大气重量与流体静力学。</li><br><li><span style="color:#9333ea">马德堡半球实验（1654）（德国）</span>：冯·格里克用真空半球展示大气压的巨大力量，普及“空气有重量”观念。</li><br><li><span style="color:#9333ea">富兰克林风筝实验（1752）（美国）</span>：证明雷电是电现象，开创大气电学与避雷研究。</li><br><li><span style="color:#9333ea">蒙戈尔费埃气球升空（1783）（法国）</span>：热气球载人升空，开启大气探测的气球时代。</li><br><li><span style="color:#9333ea">拉瓦锡大气成分实验（1770s）（法国）</span>：定量研究空气成分，确认氧气与氮气，奠定大气化学基础。</li><br><li><span style="color:#9333ea">德·索绪尔毛发湿度计（1783）（瑞士）</span>：利用人发伸缩测湿，是近代实用湿度计的起点。</li><br><li><span style="color:#9333ea">霍华德云分类（1803）（英国）</span>：建立云分类体系，现代云的规范命名由此开始。</li><br><li><span style="color:#9333ea">蒲福风级（1805）（英国）</span>：以海面征象分级风速，成为全球风速目测标准。</li><br><li><span style="color:#9333ea">布兰德斯天气图（1820）（德国）</span>：绘制世界第一张天气图，开创天气图分析方法。</li><br><li><span style="color:#9333ea">雷德菲尔德与埃斯皮风暴之争（1830s）（美国）</span>：旋转风暴说与直进说之争推动风暴结构研究。</li><br><li><span style="color:#9333ea">费雷尔环流理论（1856）（美国）</span>：用科里奥利力解释大气环流，提出费雷尔环流。</li><br><li><span style="color:#9333ea">丁达尔红外吸收实验（1859）（英国）</span>：证明水汽与二氧化碳吸收红外辐射，温室效应物理基础。</li><br><li><span style="color:#9333ea">菲茨罗伊天气预报（1861）（英国）</span>：通过报纸发布每日天气预报，“天气预报”一词普及。</li><br><li><span style="color:#9333ea">史蒂文森百叶箱（1864）（英国）</span>：设计标准百叶箱保护测温仪器，成为全球标准。</li><br><li><span style="color:#9333ea">阿伦尼乌斯二氧化碳计算（1896）（瑞典）</span>：定量估算二氧化碳增温效应，提出化石燃料致暖设想。</li><br><li><span style="color:#9333ea">皮耶克尼斯环流定理（1897）（挪威）</span>：建立环流与涡度的动力学关系，动力气象学奠基。</li><br><li><span style="color:#9333ea">平流层发现（1902）（法国/德国）</span>：德博尔与康拉德通过气球探测发现平流层。</li><br><li><span style="color:#9333ea">理查森数值预报试验（1922）（英国）</span>：首次系统数值预报尝试（失败但奠基），提出“天气预报工厂”设想。</li><br><li><span style="color:#9333ea">罗斯贝波理论（1939）（瑞典/美国）</span>：罗斯比揭示行星波机制，动力气象学新纪元。</li><br><li><span style="color:#9333ea">查尼—伊迪斜压不稳定（1947—1949）（美国）</span>：解释温带气旋增长机制，奠定准地转理论。</li><br><li><span style="color:#9333ea">ENIAC数值预报（1950）（美国）</span>：查尼等用电子计算机完成首次数值天气预报。</li><br><li><span style="color:#9333ea">谢弗干冰播云（1946）（美国）</span>：首次人工播云试验成功，人工影响天气时代开启。</li><br><li><span style="color:#9333ea">冯内古特碘化银（1946）（美国）</span>：发现碘化银高效成冰作用，成为人工增雨主要催化剂。</li><br><li><span style="color:#9333ea">菲利普斯环流模拟（1956）（美国）</span>：首次数值模拟大气环流，气候模式时代开启。</li><br><li><span style="color:#9333ea">基林曲线（1958—）（美国）</span>：莫纳罗亚山连续观测二氧化碳，绘制基林曲线。</li><br><li><span style="color:#9333ea">TIROS-1气象卫星（1960）（美国）</span>：首颗气象卫星升空，卫星气象时代开启。</li><br><li><span style="color:#9333ea">洛伦兹混沌发现（1963）（美国）</span>：发现确定性非周期流与蝴蝶效应，可预报性理论诞生。</li><br><li><span style="color:#9333ea">马登—朱利安振荡发现（1971）（美国）</span>：发现热带大气30—60天振荡（MJO）。</li><br><li><span style="color:#9333ea">德沃夏克定强法（1972—1975）（美国）</span>：卫星云图估计热带气旋强度的业务方法。</li><br><li><span style="color:#9333ea">南极臭氧洞发现（1985）（英国）</span>：法曼等报告南极春季臭氧大幅减少。</li><br><li><span style="color:#9333ea">ENSO统一框架（1969）（挪威/美国）</span>：雅各布·皮耶克尼斯把沃克环流与厄尔尼诺统一为ENSO。</li><br><li><span style="color:#9333ea">TOGA计划（1985—1994）（国际）</span>：赤道太平洋TAO浮标阵列建成，ENSO实时观测体系成型。</li><br><li><span style="color:#9333ea">ECMWF中期预报（1979）（欧洲）</span>：欧洲中期天气预报中心开始日常中期预报。</li><br><li><span style="color:#9333ea">四维变分同化业务化（1997）（欧洲）</span>：ECMWF率先业务化4D-Var资料同化。</li><br><li><span style="color:#9333ea">集合预报业务化（1992）（欧洲/美国）</span>：ECMWF与NCEP先后实现业务集合预报。</li><br><li><span style="color:#9333ea">TRMM测雨卫星（1997）（美国/日本）</span>：首次从太空三维观测热带降水。</li><br><li><span style="color:#9333ea">Argo浮标计划（2000—）（国际）</span>：全球深海剖面浮标网络建成，海洋观测革命。</li><br><li><span style="color:#9333ea">GPM核心卫星（2014）（美国/日本）</span>：新一代全球降水测量卫星计划。</li><br><li><span style="color:#9333ea">GRAPES中国自主模式（2000s—）（中国）</span>：中国自主全球与区域数值预报系统研发与业务化。</li><br><li><span style="color:#9333ea">风云一号A星（1988）（中国）</span>：中国首颗极轨气象卫星，中国卫星气象起点。</li><br><li><span style="color:#9333ea">风云二号C星（2004）（中国）</span>：中国静止气象卫星业务化。</li><br><li><span style="color:#9333ea">风云四号A星（2016）（中国）</span>：中国第二代静止气象卫星，先进成像与闪电探测。</li><br><li><span style="color:#9333ea">风云三号E星（2021）（中国）</span>：全球首颗晨昏轨道业务气象卫星。</li><br><li><span style="color:#9333ea">Himawari-8（2015）（日本）</span>：高分辨率新一代静止气象卫星。</li><br><li><span style="color:#9333ea">GOES-R系列（2016—）（美国）</span>：新一代静止气象卫星，闪电成像与高分辨率观测。</li><br><li><span style="color:#9333ea">MetOp系列（2006—）（欧洲）</span>：欧洲业务极轨气象卫星，全球大气探测主力。</li><br><li><span style="color:#9333ea">多普勒天气雷达网（1988—）（美国）</span>：NEXRAD全国多普勒雷达网建成，龙卷预警革命。</li><br><li><span style="color:#9333ea">中国新一代天气雷达网（2000s）（中国）</span>：全国多普勒天气雷达网建设，短时临近预报能力跃升。</li><br><li><span style="color:#9333ea">AMDAR飞机观测（1980s—）（国际）</span>：商用飞机气象资料自动收集与同化。</li><br><li><span style="color:#9333ea">GNSS掩星观测（1995—）（美国/国际）</span>：GPS/MET试验开启GNSS掩星大气探测。</li><br><li><span style="color:#9333ea">COSMIC掩星计划（2006—）（美国/台湾）</span>：全球GNSS掩星观测星座，数值同化重要资料源。</li><br><li><span style="color:#9333ea">双偏振雷达业务化（2010s）（美国/中国）</span>：双偏振升级提升降水估计与冰雹识别。</li><br><li><span style="color:#9333ea">机器学习天气预报（2020s）（国际）</span>：盘古、GraphCast等AI模式取得业务级技巧。</li><br><li><span style="color:#9333ea">霍顿IPCC第一次评估（1990）（国际）</span>：IPCC首份评估报告发布，气候变化国际共识起点。</li><br><li><span style="color:#9333ea">《巴黎协定》（2015）（国际）</span>：全球温控目标确立，气候治理里程碑。</li><br><li><span style="color:#9333ea">超级计算机气象应用（国际）</span>：从ENIAC到百亿亿次（Exascale），算力驱动预报革命。</li><br><li><span style="color:#9333ea">气象传真与数值产品分发（国际）</span>：预报产品从手绘图到数字化服务的演变。</li><br><li><span style="color:#9333ea">静止卫星云图连续观测（国际）</span>：静止卫星实现台风与强对流的连续监测。</li><br><li><span style="color:#9333ea">微波成像透视台风（国际）</span>：微波卫星穿透云层观测台风眼墙结构。</li><br><li><span style="color:#9333ea">散射计海面风观测（国际）</span>：星载散射计全球海面风场观测。</li><br><li><span style="color:#9333ea">气象雷达网络化（国际）</span>：雷达网组网拼图与强对流自动识别预警。</li><br><li><span style="color:#9333ea">闪电定位网（国际）</span>：地闪与云闪定位监测，雷电预警服务。</li><br><li><span style="color:#9333ea">人工增雨作业（国际/中国）</span>：飞机与地面作业播云催化，人影业务体系。</li><br><li><span style="color:#9333ea">防雹作业（国际/中国）</span>：催化抑制冰雹增长，农业防雹减灾。</li><br><li><span style="color:#9333ea">消雾试验（国际）</span>：机场消雾试验与作业（加热、播云等方法）。</li><br><li><span style="color:#9333ea">人工消雨（中国）</span>：重大活动气象保障中的消减雨作业。</li><br><li><span style="color:#9333ea">风能资源评估（中国/国际）</span>：测风塔与模式结合的风能资源评估。</li><br><li><span style="color:#9333ea">太阳能资源评估（中国/国际）</span>：辐射观测与模式结合的太阳能资源区划。</li><br><li><span style="color:#9333ea">气候可行性论证（中国）</span>：重大工程的气候可行性论证制度。</li><br><li><span style="color:#9333ea">天气敏感性分析（国际）</span>：评估天气对经济与运营的敏感性，行业气象服务。</li><br><li><span style="color:#9333ea">人体舒适度指数（中国）</span>：综合温湿度风等要素的体感指数，健康气象服务。</li><br><li><span style="color:#9333ea">紫外线指数（国际）</span>：紫外线强度分级指数，公众防晒指引。</li><br><li><span style="color:#9333ea">花粉浓度预报（中国）</span>：花粉监测与预报，过敏人群健康服务。</li><br><li><span style="color:#9333ea">空气质量预报（中国/国际）</span>：空气质量数值预报与重污染预警。</li><br><li><span style="color:#9333ea">森林火险气象等级（中国）</span>：气象条件与火险等级预报，森林防火服务。</li><br><li><span style="color:#9333ea">草原火险预报（中国）</span>：草原火险气象条件预报。</li><br><li><span style="color:#9333ea">农业气象灾害预警（中国）</span>：干旱、霜冻、干热风等农业气象灾害预警。</li><br><li><span style="color:#9333ea">城市内涝气象预警（中国）</span>：强降水与内涝风险预警，城市防汛服务。</li><br><li><span style="color:#9333ea">山洪地质灾害气象风险预警（中国）</span>：降水与地质条件结合的山洪泥石流风险预警。</li><br><li><span style="color:#9333ea">交通气象服务（中国/国际）</span>：道路结冰、低能见度、大风等交通气象服务。</li><br><li><span style="color:#9333ea">航空气象服务（中国/国际）</span>：机场与航路气象预报，飞行安全气象保障。</li><br><li><span style="color:#9333ea">海洋气象服务（中国/国际）</span>：海上大风、海浪、海雾预报，航运渔业服务。</li><br><li><span style="color:#9333ea">电力气象服务（中国）</span>：负荷预测、新能源功率预测与电网防灾气象服务。</li><br><li><span style="color:#9333ea">油气气象服务（中国）</span>：海上平台与管道气象保障服务。</li><br><li><span style="color:#9333ea">旅游气象服务（中国）</span>：景区天气预报与赏花观星等特色服务。</li><br><li><span style="color:#9333ea">体育气象服务（中国/国际）</span>：大型赛事气象保障（如北京冬奥气象服务）。</li><br><li><span style="color:#9333ea">重大活动气象保障（中国）</span>：国庆阅兵、奥运会等重大活动气象保障体系。</li><br><li><span style="color:#9333ea">灾害应急气象服务（中国）</span>：突发事件应急气象保障与响应机制。</li><br><li><span style="color:#9333ea">粮食安全气象服务（中国）</span>：作物产量预报与粮食安全气象保障。</li><br><li><span style="color:#9333ea">人体健康气象风险预警（中国/国际）</span>：高温、寒潮等健康气象风险预警服务。</li><br><li><span style="color:#9333ea">气候变化影响评估（中国/国际）</span>：行业与区域气候变化影响评估服务。</li><br><li><span style="color:#9333ea">生态气象服务（中国）</span>：植被、水体、生态质量气象监测评估。</li><br><li><span style="color:#9333ea">风能太阳能功率预测（中国）</span>：新能源并网的气象功率预测服务。</li><br><li><span style="color:#9333ea">人工影响天气决策系统（中国）</span>：人影作业条件预报与效果评估系统。</li><br><br><h4 id="sec_3">45.1 阅读提示</h4><br><br><li>与编年史（第三十、三十一章）互为索引。</li><br><li>本章将持续扩充。</li><br><br>

@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件1：1951年8月至1952年1月（弱事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件1：1951年8月至1952年1月（弱事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1951年8月至1952年1月；持续6个月；峰值出现在1951年11月；峰值强度0.8℃；强度等级：弱；空间类型：东部型。这是<span style="color:#88ddff">现代系统海洋观测以来被完整记录的第一例厄尔尼诺事件</span>，也是我国国家气候中心ENSO历史事件统计表的开篇样本。<br><br><h4 id="sec_2">发展过程</h4>1951年上半年，赤道东太平洋海表温度开始出现小幅度正距平，热带太平洋信风较常年偏弱，暖水自西太平洋向东回流。1951年夏季至秋季海温距平逐步扩大，同年11月达到0.8℃的峰值，随后快速衰减，1952年1月退出事件标准。整个过程<span style="color:#88ddff">升温缓慢、峰值偏低、生命周期短</span>，属于典型的弱事件形态。<br><br><h4 id="sec_3">环流与海气特征</h4>事件期间赤道中东太平洋的对流活动较常年略有东移，沃克环流减弱幅度有限，大气响应并不强烈。由于强度不足，未能激发显著的遥相关波列，热带外地区（中高纬度）的环流异常整体偏弱，这也是弱事件“影响不显著”的根本原因。<br><br><h4 id="sec_4">全球影响</h4>受强度限制，本次事件未在全球范围内造成大范围极端天气。可辨识的影响包括：印度尼西亚与澳大利亚北部降水较常年略偏少，南美秘鲁沿岸降水量略有增多，但均未达到灾害级别。太平洋各洋区渔业与航运基本未受影响，是一次<span style="color:#22bb66">影响温和、近乎“风平浪静”的弱事件</span>。<br><br><h4 id="sec_5">对我国影响</h4>1951年我国气候总体接近常年。当年冬季北方部分时段偏暖，南方降水正常略偏多，未出现与本次事件明确对应的重大旱涝或冷暖异常。由于事件强度弱，其对副热带高压、东亚冬季风的调制作用十分有限，我国天气气候更多由其他因子主导。<br><br><h4 id="sec_6">历史意义</h4>作为编年档案的第一条记录，本次事件的价值在于确立了ENSO事件判定的现代观测起点。它同时提醒研究者：<span style="color:#ff6622">弱事件同样是ENSO循环的组成部分，强度分级是连续谱而非断裂带</span>，对弱事件的研究有助于理解ENSO发生频率与强度的长期演变。<br><br><h4 id="sec_7">补充详析</h4>从分区域影响看，本次事件期间南美秘鲁沿岸降水增幅有限，未出现显著洪涝；北美南部与中美洲降水接近常年；非洲、印度等厄尔尼诺敏感区均未出现可辨识的干旱信号。海洋生态方面，赤道东太平洋冷水上翻仅轻度减弱，秘鲁渔场产量小幅波动，未出现渔业崩溃类事件。经济与社会层面，本次事件未造成重大灾害损失，国际航运、农业与粮食市场均未受到可归因的冲击。<br>与后续事件对比：本次事件与1954至1956年长周期拉尼娜构成一组“冷转暖”的早期完整循环，1951年事件作为暖位相峰值，其强度远低于1957年事件，说明ENSO强度具有显著的年际变率。从机制角度，本次事件的暖异常以表层海温变化为主，次表层温跃层异常浅薄，缺乏深层次海洋热量积累，这解释了其影响为何微弱。对业务研判的启示是：弱事件不应作为主导预报因子，但其存在与否会影响ENSO循环的相位判断，对季节预测仍有参考价值。<br><br></div>
 </div>

@@ -17,6 +17,39 @@
 </script>
 <title>一句话讲清温室效应到底咋回事｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>一句话讲清温室效应到底咋回事</b></h3><br><h4 id="sec_1">编辑：山爱 审核：薛定谔的猫 发布日期：2026年12月4日</h4><br>答：一句话先给结论<br><br>温室效应是大气中的温室气体"放太阳短波进来、却把地表散发的长波红外热量截留一部分再送回地表"的天然保温机制。<span style="color:#1d4ed8">它是地球宜居的前提，问题不在温室效应本身，而在人类把它越"加厚"越多了。</span><br><br><br><h4 id="sec_2">① 机制原理：三步看透</h4><br>1. 短波进得来——太阳辐射以可见光等短波为主，大气对短波基本透明。到达地球的能量约70%被地表和大气吸收，约30%被云层、大气和地表反射回太空。<br><br>2. 长波出不去——地表被晒热后，以长波红外（热量）形式向太空散热。<br><br>3. 温室气体"半路拦截"——CO₂、水汽、甲烷等分子能吸收这些长波红外，吸收后再向四面八方重新发射，其中向下的部分把热量又送回地表，等于给地球盖了一床被子。<br><br><span style="color:#15803d">净效果：没有温室效应，地表平均温度约 -18℃，地球是个冰球；有了它约 +15℃，升温约33℃，生命才得以存在。</span>原理和温室大棚的玻璃类似，但机制有差别——玻璃还阻挡对流，大气保温主要靠吸收再辐射。<br><br><br><h4 id="sec_3">② 主要温室气体是谁</h4><br><li>水汽 H₂O：大气中最丰富的温室气体，也是最强的"反馈气体"（温度升高→水汽增多→进一步增温），人类无法直接调控。</li><br><li>二氧化碳 CO₂：人为增暖的头号元凶，约占人为温室气体辐射强迫的三分之二，大气寿命长（数百至千年）。</li><br><li>甲烷 CH₄：短寿命但强效，按IPCC AR6口径，20年尺度暖化潜势约为CO₂的80倍左右，百年尺度约28倍。</li><br><li>氧化亚氮 N₂O、氟化气体（制冷剂等，浓度低但暖化潜势极大）。</li><br><br>2024年全球观测均值（世界气象组织《温室气体公报》第21期）：CO₂ 423.9 ppm（相当于1750年工业化前278 ppm的152%），CH₄ 1942 ppb（266%），N₂O 338.0 ppb（125%）；2023→2024一年间分别再增3.5 ppm、8 ppb、1.0 ppb。<br><br><br><h4 id="sec_4">③ 自然温室效应 vs 增强的温室效应</h4><br><li>自然版：几十万年来由水循环和碳循环调节，把地表温度稳定在宜居区间。</li><br><li>增强版：工业革命以来，燃烧化石燃料、毁林、农业和工业排放让浓度暴涨（CO₂从约278→425+ ppm），地球能量收支失衡、热量净累积——这才是"全球变暖"的根源。2024年的CO₂浓度已到过去200万年最高，CH₄和N₂O为至少80万年来最高。</li><br><br><h4 id="sec_5">④ 实锤证据（不是"理论"）</h4><br><li>CO₂曲线：夏威夷冒纳罗亚站1959年315.98 ppm → 2025年427.35 ppm，60多年上升约111 ppm；近47年全球平均增速约1.94 ppm/年且仍在加快（NOAA全球监测实验室，2025年全球均值约425.6 ppm）。</li><br><li>温度：2025年全球比工业化前（1850-1900）高约1.39℃，其中约1.37℃由人类活动导致；2016-2025十年均值+1.26℃，人为升温速率约0.27℃/十年且未见减缓（IGCC 2025 / 哥白尼计划）。</li><br><li>权威判断：IPCC第六次评估报告（AR6）结论是"人类活动导致气候变暖无可争议"，变暖速率至少2000年来未见，按多数情景1.5℃将在近期被跨越。</li><br><br><h4 id="sec_6">⑤ 后果链条</h4><br>增温 → 冰川融化与海平面上升 → 海洋热浪与酸化 → 极端天气（高温、暴雨、干旱、强台风）更频更强 → 农业、水资源、生态与健康风险叠加。WMO已确认2025年为有记录以来第二或第三热年，升温趋势仍在延续。<br><br><br><h4 id="sec_7">⑥ 四个高频误区，一次说清</h4><br>1. "温室效应=臭氧层破坏"？ 不对。臭氧洞是氟利昂破坏平流层臭氧，温室效应是大气保温机制，两者是两回事（氟利昂恰好两种事都沾边而已）。<br><br>2. "温室效应有害、该消除"？ 不对。彻底消除地球会冰封，要控制的是"增强的那部分"，不是整个机制。<br><br>3. "CO₂是污染物/霾"？ 不对。CO₂无色无味、不是传统空气污染物，但它过量会改变辐射平衡。<br><br>4. "变暖是太阳活动造成的"？ 不对。归因证据指向人类排放为主（人为1.37℃/总1.39℃）。<br><br><br><h4 id="sec_8">⑦ 跟气象内容的关联</h4><br>副高更强、北方夏季强对流和冬季强降雪更极端、热浪更猛，本质上都是"大气能量增加"的外在表现——每升温1℃，大气持水量约增加7%，极端降水强度随之上升。这正是我们日常预报内容背后的大背景：<span style="color:#b91c1c">单次天气事件不能都甩锅给变暖，但长期频率和强度的抬升，温室效应增强是主因。</span><br><br><br></div>
 </div>

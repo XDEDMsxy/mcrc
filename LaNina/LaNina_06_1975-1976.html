@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件6：1975年4月至1976年4月（中等事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件6：1975年4月至1976年4月（中等事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1975年4月至1976年4月；持续13个月；峰值出现在1975年12月；峰值强度-1.5℃；强度等级：中等；空间类型：中部型。该事件与前一事件间隔仅数月，构成1973至1976年连续拉尼娜背景，是70年代中期气候异常复杂期的重要组成部分。<br><br><h4 id="sec_2">发展过程</h4>1975年春季，赤道中太平洋海温再次转冷，4月越过阈值，12月达-1.5℃峰值，1976年4月结束。与第5次事件间隔不足一年，冷水中心再次位于中太平洋，构成连续拉尼娜形态。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型冷水异常使沃克环流持续加强，西太平洋对流活跃。连续拉尼娜背景下，热带太平洋海气耦合系统长期处于冷位相，对全球环流的累积调制效应显著，东亚冬季风持续偏强。<br><br><h4 id="sec_4">全球影响</h4>1.东南亚、澳大利亚北部持续多雨；<br>2.东非、非洲之角干旱延续；<br>3.南美沿岸偏干；<br>4.大西洋飓风季活跃。<br>连续拉尼娜使部分区域干旱与多雨呈“累积放大”特征。<br><br><h4 id="sec_5">对我国影响</h4>1.1975至1976年冬季全国大部气温偏低；<br>2.<span style="color:#ff8822">1975年8月河南“75，8”特大暴雨发生在该背景下</span>，，当年超强台风深入内陆并停滞，叠加地形抬升引发极端暴雨，为历史著名极端降水事件（注：该暴雨直接成因是台风与环流配置，拉尼娜为背景因子之一）；<br>3.1976年夏季北方部分流域降水偏多。<br>本次事件对我国影响以冷冬与极端降水背景为主。<br><br><h4 id="sec_6">历史意义</h4>1973至1976连续拉尼娜为研究“ENSO冷位相持续期”的全球与区域气候效应提供了罕见样本。1975至1976事件与1976年PDO位相转换叠加，也是研究年代际气候突变的重要时间窗口。<br><br><h4 id="sec_7">补充详析</h4>连续拉尼娜背景展开：1973至1976年连续三次冷事件（含1973至1974、1975至1976两次正式事件）使赤道中东太平洋长期处于冷位相，全球海温整体偏低，东亚冬季风连续偏强，我国1974至1976年多个冬季气温偏低，这一“冷位相持续期”是20世纪70年代中前期气候背景的重要特征。<br>75，8暴雨背景说明：1975年8月河南特大暴雨中，超强台风深入内陆后在河南驻马店一带停滞，叠加地形抬升与暖湿气流持续输送，引发极端暴雨（林庄站24小时降雨超1000毫米），多座水库溃坝，造成重大人员伤亡与财产损失。拉尼娜背景下西太平洋副高偏强偏南、暖湿水汽输送活跃，为台风深入内陆提供了有利环境，属于背景因子之一，不能单独归因。<br>对我国影响补充：1975至1976年冬季全国大部气温偏低，北方严寒明显；1976年夏季北方部分流域降水偏多，南方偏旱；1976年秋季东北初霜冻偏早。<br>全球影响细化：东南亚、澳大利亚北部持续多雨；东非、非洲之角干旱延续；南美沿岸偏干。<br>历史意义：1973至1976连续拉尼娜为研究冷位相持续期的累积气候效应提供了罕见样本，其与1976年PDO位相转换的叠加，使该时期成为理解年代际气候突变的关键窗口。<br><br></div>
 </div>

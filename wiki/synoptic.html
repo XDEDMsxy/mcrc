@@ -17,6 +17,39 @@
 </script>
 <title>第一章 大气动力学基础（公式级深度）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 大气动力学基础（公式级深度）</b></h3><br><br><h4 id="sec_1">大气运动基本方程组（张量形式）</h4><br><li>动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i`</li><br><li>`u_i`：速度分量；`ρ`：密度；`p`：气压；`Ω_j`：地球自转角速度；`ε_ijk`：Levi-Civita张量；`g_i`：重力；`ν`：运动粘度</li><br><li>连续方程：`∂ρ/∂t + ∂(ρu_j)/∂x_j = 0`（质量守恒）</li><br><li>热力学方程：`c_p dT/dt - α dp/dt = Q`（能量守恒，`Q`为非绝热加热）</li><br><li>状态方程：`p = ρRT`（理想气体，`R`为气体常数）</li><br><li>水汽方程：`d(q_v)/dt = S`（水汽源汇，`q_v`为比湿）</li><br><br><h4 id="sec_2">位势涡度（PV, Potential Vorticity）</h4><br><li>Ertel PV定义：`PV = (ζ_a · ∇θ) / ρ`，`ζ_a = ζ + f`（绝对涡度矢量），`θ`为位温</li><br><li>物理意义：大气的“旋转-层结”综合属性，绝热无摩擦条件下守恒；是天气系统诊断的“黄金物理量”</li><br><li>应用：</li><br><li>PV异常（&gt;2PVU，1PVU=10⁻⁶m²s⁻¹Kkg⁻¹）识别高空冷涡、切断低压</li><br><li>PV反演（PV Inversion）：由PV场反演风场与温度场，用于数值模式初始化</li><br><li>锋面分析：PV梯度大值区对应锋区，PV舌侵入识别干空气入侵</li><br><li>联动手册：(详见nwp.txt PV同化)、(详见cloudmap.txt 高空冷涡识别)</li><br><br><h4 id="sec_3">准地转理论（进阶·自然坐标形式）</h4><br><li>地转风自然坐标分解：`V_g = V_g s`（`s`为流线单位矢量），地转偏差`V' = V - V_g`</li><br><li>准地转涡度方程（自然坐标）：`(∂/∂t + V_g·∇)(ζ_g + f) + βV_g = -∇·(V'ζ_g) + f_0∇·V'`</li><br><li>左端：绝对涡度平流；右端：散度项（涡度制造/耗散）</li><br><li>准地转ω方程（诊断垂直运动）：`σ∇²ω + f₀²∂²ω/∂p² = f₀∇·(V_gζ_g) + ∇·(V_g·∇∂Φ/∂p)`</li><br><li>右端第一项：涡度平流随高度变化（槽前上升）；第二项：厚度平流拉普拉斯（暖平流上升）</li><br><li>应用：判断地面气旋发展、槽脊加深、降水落区</li><br><li>联动手册：(详见glossary.txt 准地转涡度)、(详见nwp.txt 准地转模式)</li><br><br><h4 id="sec_4">Q矢量（Q-Vector，完整张量形式）</h4><br><li>定义：`Q_i = -R/(2σp) (∂V_g/∂x_i · ∇T)`，矢量方向指向次级环流上升区（其中 σ = -(α/θ)(∂θ/∂p) 为静力稳定度参数，α=1/ρ 为比容）</li><br><li>物理意义：Q矢量辐合`∇·Q &lt; 0`对应上升运动，是锋面、急流次级环流的定量诊断工具</li><br><li>应用：弥补涡度方程在斜压区的不足，精准定位暖锋上升区、急流出口区降水</li><br><li>联动手册：(详见glossary.txt Q矢量)、(详见radar.txt 降水回波落区)</li><br><br><h4 id="sec_5">Rossby波理论（频散关系）</h4><br><li>线性化涡度方程：`(∂/∂t + ū∂/∂x)∇²ψ + β∂ψ/∂x = 0`（`ψ`为流函数，`ū`为基本西风）</li><br><li>频散关系：`ω = ūk - βk/(k² + l²)`（`k,l`为x,y方向波数）</li><br><li>物理意义：长波（小波数）移速慢，短波移速快；群速度`c_g = dω/dk = ū - β(k²-l²)/(k²+l²)²`，长波能量可向西频散</li><br><li>应用：解释长波驻留、阻塞高压维持、西风带波动传播</li><br><li>联动手册：(详见glossary.txt Rossby波)、(详见nwp.txt 波动频散)</li><br><br><h4 id="sec_6">斜压不稳定性（Eady/Charney模型）</h4><br><li>Eady模型（表面边界层）：斜压不稳定性判据 Ri &lt; 0.25（部分文献取 0.31，取决于上下边界条件）</li><br><li>Charney模型（自由大气）：考虑静力稳定度与风切变，临界Richardson数`Ri_c ≈ 0.25`</li><br><li>物理意义：斜压不稳定性是温带气旋发展的能量来源，温度梯度与风切变共同决定不稳定增长率</li><br><li>应用：判断气旋发展潜势、锋面强度</li><br><li>联动手册：(详见glossary.txt 斜压不稳定)、(详见severe_convection.txt 对流能量)</li><br><br>
 <h3 id="sec_7"><b>第二章 大气环流与行星尺度系统（深度版）</b></h3><br><br><h4 id="sec_8">三圈环流与角动量输送</h4><br><li>哈德莱环流：低纬直接环流，角动量向极输送，维持副热带急流</li><br><li>费雷尔环流：中纬间接环流，角动量耗散，与天气尺度波动相互作用</li><br><li>极地环流：高纬直接环流，角动量向极输送，维持极夜急流</li><br><li>角动量平衡：dM/dt = -∇·F_M + S（F_M为角动量通量，S为源汇项，M = ua cosφ + Ωa²cos²φ），波动输送是角动量输送的核心</li><br><li>联动手册：(详见glossary.txt 角动量守恒)、(详见cloudmap.txt 环流云型)</li><br><br><h4 id="sec_9">东亚大槽的季节演变</h4><br><li>冬季型：东亚大槽位于110-130°E（平均约115°E），槽底深达20°N，引导冷空气频繁南下</li><br><li>夏季型：东亚大槽减弱东移至150°E，西风带北抬至40°N，副高西伸北跳</li><br><li>季节转换：4月（华南前汛期）、6月（江淮梅雨）、7月（华北雨季）对应大槽位置突变</li><br><li>动力机制：青藏高原热力作用（夏季热源、冬季冷源）与海陆热力差异共同调制</li><br><li>联动手册：(详见marine_meteorology.txt 东亚季风)、(详见climate_science.txt 季节转换)</li><br><br><h4 id="sec_10">阻塞高压的生命周期</h4><br><li>形成阶段：上游长波能量频散、正PV异常下传，导致高压脊向北发展</li><br><li>维持阶段：Rossby波能量频散维持高压，PV异常与地形强迫共同作用，持续时间通常≥3-5天（不同业务标准有差异，WMO常用≥5天）</li><br><li>崩溃阶段：下游波动切断高压脊、PV异常耗散，西风带恢复纬向环流</li><br><li>天气影响：下游持续阴雨（如1998年长江流域洪水）、持续高温（如2022年北半球热浪）</li><br><li>联动手册：(详见glossary.txt 阻塞高压)、(详见nwp.txt 中期预报)</li><br><br><h4 id="sec_11">急流次级环流（Sawyer-Eliassen方程）</h4><br><li>方程形式：`A∂²ψ/∂x² + B∂²ψ/∂x∂y + C∂²ψ/∂y² = -F`（`ψ`为流函数，`A,B,C`为动力系数，`F`为强迫项，强迫项 F = (f₀/σ) ∂/∂p (V_g·∇θ) + ...（包含热成风涡度平流、变形场、非绝热加热等））</li><br><li>物理意义：急流轴入口区左侧/出口区右侧下沉，出口区左侧/入口区右侧上升；强迫项`F`包含热成风涡度平流、变形场</li><br><li>应用：诊断急流下方次级环流强度，判断暴雨、强对流落区</li><br><li>联动手册：(详见glossary.txt 西风急流)、(详见aviation_meteorology.txt 急流颠簸)</li><br><br>

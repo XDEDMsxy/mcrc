@@ -17,6 +17,39 @@
 </script>
 <title>第一章 气候学基础与气候系统｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 气候学基础与气候系统</b></h3><br><br><h4 id="sec_1">气候与天气的关系</h4><li>天气：某一时刻/时段的具体大气状态（温度、降水、风等），时间尺度小时至天。</li><li>气候：天气要素在长时间（通常30年以上）的统计特征（均值、极值、概率分布），时间尺度季至百年。</li><li>联系：气候决定天气的“概率分布”（如季风区夏季多雨），天气过程反馈影响气候（如频繁对流影响辐射平衡）。</li><li>区别：天气可预报（数日至十数日），气候可预估（趋势与概率），二者不可混淆。</li><br><h4 id="sec_2">气候系统五大圈层</h4><li>大气圈：气候系统的“天气发生器”，通过辐射、动量、热量、水汽交换与其他圈层耦合。</li><li>水圈（海洋）：气候系统的“热量库与记忆体”，热容量大、响应慢，主导年代际气候变率（如ENSO、PDO）。</li><li>冰雪圈（ cryosphere）：海冰、冰川、积雪、冻土；高反照率反馈（冰雪消融→反照率降低→吸收更多辐射→升温）是重要正反馈。</li><li>陆面/岩石圈：地形、地表反照率、植被、土壤湿度、地热；陆气相互作用（如土壤湿度-降水反馈）影响局地气候。</li><li>生物圈：植被覆盖、光合作用、气溶胶（花粉、孢子、生物燃烧）；生物地球化学循环（碳、氮）影响温室气体与辐射强迫。</li><br><h4 id="sec_3">气候形成的控制因子</h4><li>太阳辐射（天文因子）：太阳常数（约1361W/m²）、日地距离、黄赤交角（23.5°）决定全球辐射分布与季节变化。</li><li>下垫面（地理因子）：海陆分布、地形、洋流、植被、冰雪覆盖；海陆热力差异是季风形成的根本。</li><li>大气环流（动力因子）：行星风系（信风、西风带、极地东风）、季风环流、沃克环流等决定热量与水汽输送。</li><li>人类活动（人为因子）：温室气体排放、气溶胶排放、土地利用变化、城市化；工业革命以来成为气候变率的重要强迫。</li><br><h4 id="sec_4">气候分类（常用）</h4><li>柯本气候分类（Köppen）：基于温度与降水阈值的经验分类，分A（热带）、B（干旱）、C（温带）、D（冷温）、E（极地）五大类及若干子类。</li><li>基于环流分类：季风区、地中海气候区、温带海洋性气候区、大陆性气候区等，强调大气环流与下垫面共同作用。</li><li>气候带：赤道带、热带、副热带、温带、亚寒带、寒带（极地），对应不同辐射平衡与环流特征。</li><br>
 <h3 id="sec_5"><b>第二章 气候要素与气候统计</b></h3><br><br><h4 id="sec_6">基本气候要素</h4><li>气温：平均气温（日/月/年）、极端最高/最低气温、气温日较差、气温年较差；气温直减率（对流层约6.5℃/km）。</li><li>降水：降水量（日/月/年）、降水日数、降水强度、连续无降水日数；气候平均年降水量与变率。</li><li>日照与辐射：日照时数、太阳辐射（短波）、地球辐射（长波）、净辐射；云量与辐射平衡密切相关。</li><li>风：盛行风向（如季风）、平均风速、大风日数、风能资源；风向频率玫瑰图表征盛行风。</li><li>湿度：相对湿度、比湿、露点温度、水汽压；湿度反映大气含水量与舒适度。</li><li>气压：海平面气压（MSLP）、气压场特征（高压/低压/鞍形场）；气压场决定大气环流与天气系统。</li><br><h4 id="sec_7">气候统计量</h4><li>气候均值：30年气候平均（WMO标准气候期，如1991-2020）作为气候态基准。</li><li>距平（Anomaly）：某年/月要素值与其气候均值之差；距平反映偏离气候态的程度。</li><li>标准化距平（Z-score）：距平除以标准差，便于不同要素/区域比较。</li><li>气候变率（Variability）：要素值围绕气候均值的波动；可用方差、标准差、距平标准差表征。</li><li>趋势（Trend）：要素随时间的变化倾向（如线性趋势、滑动平均）；气候变暖表现为气温序列显著正趋势。</li><li>极端气候指数：如高温日数、热浪持续日数、强降水日数（日降水量≥10mm/20mm）、连续干旱日数等，用于极端事件气候分析。</li><br><h4 id="sec_8">气候序列与均一性</h4><li>气候序列：同一站/格点要素按时间排列（如年平均气温序列）；长度与均一性决定气候分析可靠性。</li><li>均一性问题：站点迁移、仪器更换、观测时间变化、城市化等导致序列非均一（断点），需均一化处理（如PMFT、SNHT方法）。</li><li> urbanization（城市热岛）：城市站气温序列受城市扩张影响，需考虑城市化增温贡献（尤其在气候变暖归因中）。</li><br>

@@ -17,6 +17,39 @@
 </script>
 <title>为什么厄尔尼诺能隔着太平洋影响我国的旱涝冷暖？这是哪些原因导致的？｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>为什么厄尔尼诺能隔着太平洋影响我国的旱涝冷暖？这是哪些原因导致的？</b></h3><br><h4 id="sec_1">编辑：气象喵探员 审核：薛定谔的猫 发布日期：2026年11月29日</h4><br>因为有大气环流啊，这种所谓的「隔空」影响其实是很常见的。<br><br>甚至这个都不能算作广义上的隔空，<span style="color:#1d4ed8">大气环流本身也是通用的媒介，各大气候系统间的信号可以在大气环流间流通。</span><br><br>厄尔尼诺也是这样，虽然它的发生地点在赤道中东太平洋，但它的影响范围是全球。哪怕我们远在东亚，和发生地之间隔了一整个太平洋，依然会受到严重的气候影响。<br><br><br><h4 id="sec_2">厄尔尼诺是什么？是赤道中东太平洋的海温偏高现象</h4><br>先回答第一个问题，正常情况下赤道太平洋盛行偏东信风，风从南美吹向西太平洋，信风把表层暖水一路向西推。<br><br>西太平洋附近会堆出一个暖池海温，常年在28℃以上，东太平洋的秘鲁沿岸，由于表层暖水被带走，下层冷水上涌，海温大幅度偏低，呈现「东高西低」的格局。<br><br>这能驱动大气环流，西太平洋暖池上空，暖湿气流上升，会形成丰富降水。上升的空气会在高空向东流动，到东太平洋下沉，形成一圈闭合的环流，也就是沃克环流。<br><br><br>在厄尔尼诺发生时，偏东的信风会大幅减弱甚至部分转为西风，西边堆积的暖水向东回流，中东太平洋海温异常升高。<br><br>暖水一东移，东太平洋的秘鲁沿岸附近的冷水上涌就会被压制，原先偏暖的西太平洋暖池反而会出现广泛的降温。<br><br>沃克环流也随之改变，原先集中在印尼一带的强降水，跑到了赤道中东太平洋甚至南美沿岸。由于暖池的改变，西太平洋整体会从上升区转为下沉区，降水明显减少。<br><br><br>气象学上，关于厄尔尼诺判定是有标准的，Niño 3.4区的海温异常偏高0.5℃以上，并持续数月，才算一次厄尔尼诺事件。<br><br>其中在国家标准上，对厄尔尼诺事件的强度做了分级，具体如下：<br><br><li>弱厄尔尼诺：0.5℃≤峰值&lt;1.3℃；</li><br><li>中等厄尔尼诺：1.3℃≤峰值&lt;2.0℃；</li><br><li>强厄尔尼诺：2.0℃≤峰值&lt;2.5℃；</li><br><li>超强厄尔尼诺：峰值≥2.5℃。</li><br><br>它的周期并不固定，大约每2~7年才会出现一次，强度差异也很大，有的只是弱事件，有的则是超强事件。最早被秘鲁发现，当时认为这种现象常在圣诞节前后出现。<br><br><br>还有两个我认为要重点讲的点，第一点，还有一个大致相反的现象叫做拉尼娜，会让赤道中东太平洋海温偏低。<br><br>两者经常交替出现，共同组成厄尔尼诺-南方涛动循环（ENSO），<span style="color:#15803d">这个是地球气候系统中最强的自然年际变率信号</span>。<br><br>第二点，由于海洋的热容量大于大气，海温异常一旦形成，就能在几个月乃至更长时间内持续加热上方大气，所以厄尔尼诺是一个能够持续输出大气影响的慢变量。<br><br><br><h4 id="sec_3">厄尔尼诺是如何做到深度影响大洋彼岸的东亚地区？</h4><br>厄尔尼诺本身，是以大气环流作为媒介，以海气耦合作为影响方式，通过大气遥相关反应把气候影响传递到全球。<br><br>中东太平洋海温异常升高后，那里原本偏弱的对流会增强，而西太平洋一侧对流则会受到抑制，转为下沉运动。<br><br>这么一搞，直接把太平洋上空的对流格局给大幅东移了，上升区一变大气环流格局自然也会跟着改变，这种海洋影响大气的效应，就是气象学中的海气耦合效应。<br><br><br>之后，由于赤道附近的对流活动异常，会在高空激发出向两极传播的行星波，也就是气象学中的罗斯贝波列。<br><br>这股波列会沿着高空急流向偏北方向移动，一路经过北太平洋，最终抵达东亚和北美上空，改变那里的槽脊结构。<br><br>简单来说，这一步是海气耦合效应完成之后的影响，暖水会在高空推出一大串的波动，把信号送到中纬度地区，这个过程不再依靠海水，全靠大气运动来完成。<br><br><br>紧接着，厄尔尼诺引发的对流改变和波列，会使西北太平洋的副热带高压出现偏强、偏南偏北之类的调整。<br><br>副高是非常重要的，它能直接影响我国夏季雨带的位置，无论是偏强、偏弱还是偏南、偏北，都会影响到降水格局。<br><br>与此同时，上升区的改变还会让菲律宾东部出现异常的反气旋，向我国南方地区输送的水汽通道也会随之改变。<br><br>最后就是对季风的影响，厄尔尼诺发生时东亚冬季风往往会被削弱，夏季风的节奏也会被打乱，降水格局会变得更复杂，至此厄尔尼诺已经成功影响到东亚大气格局。<br><br><br><h4 id="sec_4">异常信号传到东亚之后，才是真正可见的气候影响</h4><br>等到异常信号传到东亚上空后，可被我们观测到的气候影响其实才刚刚开始，发展年和衰减年的影响都不同。<br><br>发展年（出现厄尔尼诺的那一年）层面上，此时赤道中东太平洋暖水正在增强，对流变得更活跃，西太平洋正在受抑制。<br><br>这一阶段菲东往往还没有激发出反气旋，副高往往偏北，水汽更容易输送到北方，北方降水往往偏多，由于副高异常偏北，台风在西北行后登陆我国的概率也会增大。<br><br><br>到了发展年的冬季，情况则会有所改变，大多数情况下厄尔尼诺的巅峰状态就是在这个时候出现的，今年也是。<br><br>此时菲东附近的反气旋结构通常已经建立，副高此时会转为偏南，偏强状态保留，南方冬季降雨一般来说会偏多。<br><br>同时冬季风明显偏弱，北方冷空气势力明显不足，全国范围内的气温更容易偏高，暖冬更容易出现，虽然冷空气影响频率可能会降低，但依然有可能出现强寒潮。<br><br><br>到了衰减年（厄尔尼诺发生后的第二年），副高通常全程偏强、偏西、偏南，夏季主雨带常常在南方地区滞留。<br><br>大多情况下，都会导致南方特别是长江中下游降水偏多，易引发洪水，过去的三次超强厄尔尼诺的衰减年，长江中下游流域都出现了大洪水，可见该风险并不算低。<br><br>这个也只是影响倾向，不同厄尔尼诺之间的差距很大，东部型厄尔尼诺的影响最典型，中部型的不太一样，不过今年深秋形成的这轮超强厄尔尼诺属于典型的东部型。<br><br><br>所以说，在气象学中像这种远距离的影响都是很常见的，毕竟大气环流无处不在，而大气环流本身也是最好的媒介，是各大气候系统中通用的信号载体。<br><br>今年这轮超强厄尔尼诺，在今冬和明年都会对我国产生严重气候影响。<span style="color:#b91c1c">冬季需要警惕大范围雨雪和阶段性寒潮，明年需要警惕南方洪涝以及大范围高温，形势很严峻。</span><br><br>（据国家气候中心2026年11月6日《2026/2027年冬季气候趋势预测》）<br></div>
 </div>

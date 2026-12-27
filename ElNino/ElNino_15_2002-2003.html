@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件15：2002年5月至2003年3月（中等事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件15：2002年5月至2003年3月（中等事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2002年5月至2003年3月；持续11个月；峰值出现在2002年11月；峰值强度1.6℃；强度等级：中等；空间类型：中部型。该事件是<span style="color:#88ddff">21世纪第一个被完整记录的中部型厄尔尼诺</span>，也是2000年代初期全球干旱事件的重要背景。<br><br><h4 id="sec_2">发展过程</h4>2002年春，赤道中太平洋海温开始增暖，5月越过阈值，11月达1.6℃峰值，2003年3月结束。暖中心位于中太平洋，发展节奏平稳，属于典型的中部型中等事件。事件期间赤道东太平洋增暖有限，南美沿岸海温接近正常。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型事件的对流增强区位于中太平洋，沃克环流减弱形式与东部型不同，遥相关波列路径偏北偏西，对印度季风的直接影响弱于东部型，但对澳大利亚、西太平洋副热带地区影响明显。事件期间西太平洋副高偏强偏西的特征对我国降水格局产生调制。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff8822">澳大利亚2002年遭遇严重干旱</span>，被称为“千年大旱”的开端之一，农牧业损失巨大，墨累，达令流域水系告急；<br>2.印度季风偏弱，印度部分地区降水不足；<br>3.美国西部偏干，山火风险上升；<br>4.南美沿岸影响有限。<br>本次事件全球影响以澳大利亚干旱最为突出。<br><br><h4 id="sec_5">对我国影响</h4>1.2002至2003年冬季全国大部偏暖；<br>2.<span style="color:#ff8822">2003年夏季淮河流域发生严重洪涝</span>，，当年淮河流域梅雨异常偏强，干支流多站超保证水位，属于历史著名淮河大水年；<br>3.2002年夏季北方部分流域偏旱。<br>淮河2003年大水与事件衰减期副高偏强、雨带停滞于淮河流域的环流配置密切相关，是中部型事件影响我国的典型案例之一。<br><br><h4 id="sec_6">历史意义</h4>该事件为中部型事件影响东亚气候提供了21世纪首个完整样本，其与2003年淮河洪涝的关联研究丰富了对“两类厄尔尼诺，中国雨带位置”关系的认识，也提示中部型事件同样不可忽视。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步细化：2003年夏季淮河流域发生严重洪涝，6月下旬至7月中旬淮河干支流多站超保证水位，正阳关、蚌埠等站水位接近或超过历史极值，安徽、江苏、河南沿淮地区受灾严重，农田被淹、居民转移规模巨大；当年梅雨异常偏强偏长，雨带长时间停滞于淮河流域，与中部型事件衰减期副高偏强、偏西的配置密切相关。<br>全球影响补充：澳大利亚2002年干旱被称为“千年大旱”的开端之一，墨累，达令流域降水创纪录偏少，河流断流、水库告急，小麦产量大幅下降，牧区草场枯竭；印度季风偏弱，印度西北部降水不足；美国西部偏干，2002年山火季损失惨重。<br>海洋与生态影响：中太平洋珊瑚礁出现轻度白化；东太平洋渔业基本正常。<br>机制细节：中部型事件对副高的调制使雨带位置偏北偏西，这解释了为何本次事件次年（2003年）降水异常集中于淮河流域而非长江流域，与东部型事件的“长江流域响应”形成鲜明对照。<br>历史意义：2003年淮河大水成为中部型厄尔尼诺影响我国雨带位置的经典案例，丰富了“两类厄尔尼诺，中国雨带”的研究框架，也提示业务部门在ENSO预测中需优先判别事件空间类型。<br><br></div>
 </div>

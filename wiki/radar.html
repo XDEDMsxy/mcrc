@@ -17,6 +17,39 @@
 </script>
 <title>第一章 天气雷达基本原理｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 天气雷达基本原理</b></h3><br><br><h4 id="sec_1">雷达方程（物理核心）</h4><li>基本形式：Pr = (Pt * G^2 * λ^2 * σ) / ((4π)^3 * R^4) * (1/L)</li><li>参数物理意义：</li><li>Pr：接收回波功率（W），雷达产品dBZ的原始物理量</li><li>Pt：发射峰值功率（kW），CINRAD/SA约650kW</li><li>G：天线增益（dBi），CINRAD约44dBi</li><li>λ：波长（m），S波段0.1m，C波段0.05m</li><li>σ：后向散射截面（m²），与粒子直径^6成正比（瑞利区）</li><li>R：目标距离（m），R^4项导致雷达对远距离目标敏感性急剧下降</li><li>L：系统损耗（含大气衰减、波束展宽、接收机噪声）</li><li>反射率因子Z：Z = ∫N(D) * D^6 dD，单位mm⁶/m³；经对数化得dBZ = 10log₁₀(Z)</li><li>雷达方程局限：假设均匀填充、无衰减、无波束展宽；实际需修正地形遮挡、波束部分填充、雨衰、旁瓣效应。</li><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/B978-0-12-221420-2.X5000-2">雷达气象学，Doviak &amp; Zrnic</a><br><br><h4 id="sec_2">发射与后向散射物理</h4><li>发射脉冲：脉宽（τ）通常0.8~2.0μs，决定距离分辨率（ΔR = cτ/2）；脉冲重复频率（PRF）250~1300Hz，决定最大不模糊距离（Rmax = c/(2PRF)）与最大不模糊速度（Vmax = λPRF/4）</li><li>后向散射：粒子将入射电磁波能量向雷达方向散射；瑞利散射区（d&lt;λ/10）散射效率最高；米散射区（d≈λ）出现共振效应</li><li>衰减效应：电磁波在传播路径上被降水粒子吸收/散射，导致回波减弱；X波段衰减最强（&gt;1dB/km），C波段中等，S波段最弱（&lt;0.1dB/km）</li><li>波束展宽：雷达波束随距离呈锥形扩散，波束截面积∝R²，导致远距离分辨率下降、回波强度低估</li><br><br><h4 id="sec_3">瑞利散射与米散射（深度）</h4><li>瑞利散射：d≪λ，散射截面σ∝d⁶/λ⁴；适用于雨滴（S波段d&lt;1mm）、小冰晶；后向散射与波长强相关</li><li>米散射：d≈λ，散射效率不再随d⁶单调增长，出现振荡；适用于大冰雹（d&gt;2cm，S波段）、湿雪片、大雪片</li><li>过渡区：d≈0.1λ~λ，需采用T矩阵法、离散偶极近似（DDA）计算散射截面</li><li>应用：</li><li>冰雹识别：米散射导致大冰雹ZDR偏低（非球形效应），CC偏低（混合相态）</li><li>云雷达：Ka/Ku波段（λ=8~3cm）对云滴（d≈10μm）处于瑞利区，但对雨滴进入米散射区</li><br><br><h4 id="sec_4">雷达波长与波段（业务深度）</h4><li>S波段（10cm，2700~3000MHz）：我国CINRAD/SA/SB主力；穿透力强，衰减&lt;0.1dB/km；适合大范围降水、台风监测；缺点：分辨率较低，对小雨滴敏感性弱</li><li>C波段（5cm，5400~5800MHz）：CINRAD/CC/CB；分辨率高，适合中小尺度系统、机场监测；衰减中等（0.2~0.5dB/km）；缺点：强降水区需衰减校正</li><li>X波段（3cm，9300~9500MHz）：移动雷达、车载雷达；分辨率极高，适合短距离精细化观测（&lt;100km）；衰减极强（1~3dB/km）；缺点：强降水区信号完全衰减</li><li>Ka波段（8.6mm，35GHz）：云雷达；对云滴敏感，可探测非降水云；衰减极强，仅适合云物理研究</li><li>Ku波段（2.2cm，13.6GHz）：GPM/DPR星载雷达；兼顾云与降水探测；衰减显著，需复杂校正算法</li><br><br>
 <h3 id="sec_5"><b>第二章 多普勒雷达与径向速度</b></h3><br><br><h4 id="sec_6">多普勒效应与径向速度</h4><li>多普勒频移：fd = (2Vr)/λ，Vr为径向速度（朝向雷达为负，远离为正，我国业务显示约定）</li><li>Nyquist频率：fNyq = PRF/2，对应最大不模糊速度Vmax = λPRF/4</li><li>速度模糊：当|Vr|&gt;Vmax时，速度值折叠到[-Vmax, Vmax]区间，产生“蝴蝶结”“锯齿状”异常</li><li>距离模糊：当R&gt;Rmax时，回波被错误显示在近距离，产生距离折叠</li><br><br><h4 id="sec_7">零径向速度线（RVL）判读（深度）</h4><li>定义：径向速度为零的点的连线，反映风向与波束的几何关系</li><li>直线型RVL：风随高度顺转（暖平流），垂直风切变较小；常见于层状云降水</li><li>S型/反S型RVL：风随高度逆转（冷平流）或存在强垂直风切变；常见于强对流环境</li><li>RVL弯曲：低层辐合（向雷达弯曲）、高层辐散（背离雷达弯曲）；指示对流系统的发展阶段</li><li>RVL断裂：中气旋、阵风锋、边界层不连续面导致RVL不连续</li><br><br><h4 id="sec_8">速度模糊与退折叠（算法深度）</h4><li>速度模糊成因：实际速度超出Nyquist间隔，相位差超出[-π, π]，导致速度值“折叠”</li><li>典型形态：</li><li>蝴蝶结：正负速度极值在短距离内交替出现，形似蝴蝶结</li><li>锯齿状：速度沿径向呈锯齿形波动</li><li>阶梯状：速度沿方位角呈阶梯式跳变</li><li>退折叠算法：</li><li>双PRF法：交替发射两种PRF，利用速度差解算真实速度；我国CINRAD采用此技术</li><li>相位编码法：发射相位编码脉冲，通过相位连续性判断折叠次数</li><li>VAD（速度方位显示）法：假设风场均匀，利用方位角速度分布拟合真实速度</li><li>连续性约束：利用相邻体扫、相邻距离库的速度连续性校正</li><br><br><h4 id="sec_9">速度场特征识别（业务级）</h4><li>中气旋（Mesocyclone）：</li><li>定义：直径2~10km的持久旋转涡旋，持续≥2个体扫</li><li>速度特征：一对紧邻的正负速度极值，切变&gt;2×10⁻³s⁻¹；旋转速度&gt;10m/s</li><li>位置：通常位于风暴右后侧（北半球），与钩状回波对应</li><li>龙卷涡旋特征（TVS）：</li><li>定义：直径&lt;2km的强旋转，持续≥1个体扫</li><li>速度特征：正负速度极值差&gt;40m/s（切变&gt;5×10⁻³s⁻¹）；旋转速度&gt;20m/s</li><li>判读：TVS出现时，龙卷概率&gt;80%；需结合反射率钩状回波验证</li><li>风暴顶辐散（STD）：</li><li>定义：风暴顶部（&gt;10km）速度场辐散特征</li><li>判读：强对流风暴顶部辐散越强，地面大风风险越高；与下击暴流密切相关</li><li>辐合线/阵风锋：</li><li>低层速度场零线密集、速度梯度大；指示边界层辐合</li><li>阵风锋：冷池前沿的密度流，速度场表现为“入流缺口”或“速度切变带”</li><br><br>

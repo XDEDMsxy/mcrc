@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件2：1957年4月至1958年7月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件2：1957年4月至1958年7月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1957年4月至1958年7月；持续16个月；峰值出现在1958年1月；峰值强度1.7℃；强度等级：中等；空间类型：东部型。该事件恰逢<span style="color:#ff8822">1957至1958国际地球物理年（IGY），是科学史上首次被全球协同观测的厄尔尼诺</span>，直接推动了现代ENSO研究体系的建立。<br><br><h4 id="sec_2">发展过程</h4>1956年冬季至1957年春季，赤道中东太平洋海温开始稳步升高，1957年4月越过事件阈值。此后暖异常在1957年夏秋持续发展，于1958年1月达到1.7℃峰值，其后缓慢衰减，1958年7月结束。整个过程历时16个月，峰值期横跨1957至1958年冬季，属“冬春季达峰”的经典东部型节奏。<br><br><h4 id="sec_3">环流与海气特征</h4>本次事件中，赤道东太平洋海温正距平区宽广深厚，南美沿岸增暖显著。沃克环流明显减弱，热带对流活动主体东移至中太平洋，激发了典型的赤道外遥相关波列。研究者首次通过全球台站与船舶观测系统完整记录到厄尔尼诺期间海温异常自西向东传播的过程，为后来ENSO传播理论提供了珍贵的第一手证据。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff8822">印度尼西亚、澳大利亚出现明显干旱</span>，降水较常年显著偏少；<br>2.<span style="color:#ff4444">秘鲁、厄瓜多尔沿岸遭遇创纪录暴雨与洪水</span>，沿海农田与基础设施遭受毁灭性破坏；<br>3.印度夏季季风偏弱，南亚部分地区降水不足；<br>4.东太平洋冷水上翻减弱，秘鲁渔场产量下降。<br>本次事件是20世纪50年代全球影响最广的一次暖事件，其灾害程度在当时引起多国气象与海洋部门的高度关注。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1957年夏季我国东北出现范围较大的严重低温冷害</span>，，依据中国气象局历史分析，1957年属于东北夏季低温冷害重灾年之一，而该年恰为厄尔尼诺发展年；<br>2.1957至1958年冬季全国大部气温偏高，北方暖冬特征较为明显；<br>3.夏季北方部分流域降水偏少，与厄尔尼诺发展年副高偏弱、水汽输送不足的规律相吻合。<br>总体而言，本次事件对我国的主要影响集中于东北夏季低温和暖冬两个方面。<br><br><h4 id="sec_6">历史意义</h4>该事件被称为<span style="color:#ff8822">ENSO研究的“里程碑事件”</span>。国际地球物理年的全球协同观测、1957年首次被系统描述的厄尔尼诺过程，共同促使学界开始从“秘鲁沿岸的异常暖水”这一局部现象，上升为“横跨赤道太平洋的海气耦合现象”的整体认知，奠定了其后数十年ENSO监测与研究的基本框架。<br><br><h4 id="sec_7">补充详析</h4>海洋生态层面，本次事件期间赤道东太平洋冷水上翻明显减弱，秘鲁渔场产量下降，但未达到1972年那种崩溃级别；南美沿岸暖水扩展使部分冷水性物种分布北移，生态链出现可观察的扰动。经济与社会层面，秘鲁、厄瓜多尔沿岸的暴雨洪水造成沿海农田与港口设施受损，渔业减产冲击了当地出口经济；印度、印尼的干旱则直接影响农业收成，是50年代全球粮食供应偏紧的背景因素之一。<br>科学意义进一步展开：1957至1958年事件是国际地球物理年（IGY）框架下全球台站协同观测的成果，研究者首次利用多国船舶与岛屿台站资料，系统绘制出赤道太平洋海温异常的传播路径，确认暖异常自西太平洋向东太平洋传播的过程。这一发现直接挑战了当时“秘鲁沿岸孤立增暖”的传统认识，为1960年代Bjerknes提出海气耦合理论提供了关键观测基础。对我国而言，该事件在东北冷害与暖冬两个维度上的表现，也为我国气象部门认识ENSO影响提供了早期经验。<br><br></div>
 </div>

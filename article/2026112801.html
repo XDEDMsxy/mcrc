@@ -17,6 +17,39 @@
 </script>
 <title>中国的气候放到全世界是什么水平？整体算好还是坏？｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>中国的气候放到全世界是什么水平？整体算好还是坏？</b></h3><br><h4 id="sec_1">编辑：气象喵探员 审核：薛定谔的猫 发布日期：2026年11月28日</h4><br><h4 id="sec_2">核心结论：气候好坏取决于你如何定义</h4><br>这个问题很难回答，它很大程度上取决于你如何定义气候的好坏。<br><br>如果你注重于农业生产，那我国的气候算是<span style="color:#15803d">上等</span>；而如果你更看重体感宜居性，那大致处于<span style="color:#b91c1c">中等偏下甚至下等</span>的水平。<br><br><span style="color:#1d4ed8">综合来看，我认为给到中等的评级是比较客观全面的</span>，农业层面上的利好和气候体感宜居的利空是同时存在的，两者并不矛盾，毕竟人是生物，而不是长在地上的植物。<br><br><br><h4 id="sec_3">论「全」：世界上很少有国家像中国一样气候类型丰富</h4><br>我国国土面积辽阔，温度带与干湿区都覆盖得很全：<br><br><li>温度带横跨寒温带、中温带、暖温带、亚热带、热带，再加青藏高原高寒区</li><br><li>降水量从东南部沿海1600毫米以上，到西北塔克拉玛干不足50毫米</li><br><li>湿润、半湿润、半干旱、干旱四个等级全部具备</li><br><br>世界上国土面积大的国家，俄罗斯和加拿大位于高纬度，多为亚寒带针叶林和冻原；澳大利亚整体偏干，全部大片沙漠；美国气候类型也算齐全，但缺少大片高原气候。<br><br><br>气候齐全带来的结果就是农业与生物的多样性：我国是全球17个生物多样性特大国之一，高等植物种类居世界第三。<br><br>从热带雨林（季节性）、红树林，再到温带草原、荒漠戈壁、高山冰川，几乎每一种生态系统都能找到对应的样本。<br><br>农业上也是如此，热带蔬果、亚热带稻作、温带小麦、寒温带马铃薯，种植版图几乎覆盖全球主要的农业气候类型，耕地面积不到世界1/10，却养活世界近1/5的人口。<br><br><br>但全面也未必全是好事哦，气候类型多，意味着区域差异大、过渡带密集，可能过了一个地，气候类型就变了。<br><br>西南山脉的垂直气候带、北方农牧交错带、西北地区的干旱与半干旱过渡带，都是对气候变化极其敏感的脆弱区。<br><br>一个国家的气候越复杂，治理就越困难，没有什么通用的办法，比如南方的防洪标准套不到北方，北方的抗旱经验搬不到西南，气候的齐全是资源，但也是治理成本。<br><br><br><h4 id="sec_4">论「裂」：没有什么气候类型和季风气候一样矛盾</h4><br>我国是典型的季风区，主要特征就是季风，存在大片的季风气候，包括热带季风、亚热带季风和温带季风。<br><br>东亚季风把太平洋和印度洋的水汽在夏季送到我国大陆，恰好与每年温度最高的时段重合，形成典型的「雨热同期」。<br><br>这在农业气象上是很逆天的配置，温度高的时候雨也多，作物就不高度依赖人工灌溉，稻作能一路北推到北纬50度。<br><br>相比之下，地中海气候属于雨热反期，夏季时高温少雨，作物就必须靠灌溉；而西欧的温带海洋性气候，虽然降水分配很均匀，但夏季比较凉快，难以支撑高产水稻。<br><br><br>可季风气候具备分裂性：它对农业生产层面来说很利好，可对人体的体感气候宜居性来说，就不怎么友好了。<br><br>雨热同期，意味着夏季时很湿热，有高温的同时湿度也很高，会让人体汗液难以蒸发，体感温度远远高于空气温度。<br><br>长江中下游的桑拿天以及华南的闷热夜，都是这种配置的产物，白天最高气温或许不极端，但湿度高且夜间降不下来，人体得不到恢复，中暑和心血管风险随之上升。<br><br>就这么说吧，近十年我国年均高温相关超额死亡人数大致在2万左右，只看百分比，在全球上依然属于前排，仅低于印度、西非萨赫勒、北非沙漠等气候逆天区。<br><br><br>然后是冬季的问题，这也是另一种难受，北方湿度相对较低，整体属于干冷，又有集中供暖，还是足够应对的。<br><br>但南方异常湿冷，气温虽然在零上或0℃左右，可空气湿度大且日照少，体感温度往往会低于空气温度4~6℃，冷感直透骨髓，再加上没有极端供暖，基本只能硬扛。<br><br>春季和秋季层面，受季风进退的影响，降水分布不均匀，春季降水高度集中于华南，秋季时华中、华西与西南地区降水较多，做不到海洋性气候的全年降水均匀。<br><br><br><h4 id="sec_5">论「稳」：气候年内波动极大，几乎没有全年宜居之地</h4><br>我国气候的第三个特征就是年内变化剧烈，四季分明这个词，相信大家都听说过，但这个词可能未必是一个好词。<br><br>分明的好处是季节特征强，但它的坏处就是全年温差极大且过渡期短，哈尔滨冬季最低气温可达-35℃，夏季高温又能达35℃，最大极端年变幅超过70℃。<br><br>像北京、西安这类城市也能达到60℃上下，像这种剧烈的气温变化意味着，任何一套固定的策略都只管半年，夏季靠空调电扇，冬季靠暖气，春季和秋季短的可怜。<br><br><br>所以就出现了很尴尬的局面，那就是我国几乎不存在全年气候宜居的地区，大家认为宜居的也就是云南和胶东半岛附近。<br><br>可云南海拔很高，昆明海拔接近1900米，紫外线强且干湿季分明，冬季早晚温差较大，注定有很大一部分人会不习惯。<br><br>再说胶东半岛的问题，这里距离海洋很近，海洋调节能力强，极端高低温比较收敛，可这里本质还是季风气候，降水依然不均匀，冬季体感较湿冷，夏季体感较闷热。<br><br><br><h4 id="sec_6">我国缺少的两类相对宜居气候</h4><br>尽管我国气候多样性很强，但也不是每种气候都有，比如就缺少了相对宜居的温带海洋性气候和地中海气候。<br><br>温带海洋性气候的样貌可以参照西欧，特征为全年温和湿润、无明显干湿季且气温变化较小，气候整体相对温和。<br><br>地中海气候以地中海沿岸地区为代表，夏季气温较高，但湿度低且阳光充足，冬季温和多雨，体感舒适期较长，想夏季更凉快的，也可以选择凉夏型地中海气候。<br><br>这两类气候的共同点是「年内波动平缓」，但这恰恰是我国季风气候最欠缺的，我国气候的优势是雨热同期和四季分明，最突出的劣势就是年内波动大且极端性强。<br><br><br>当然气候类型与特征并不是一成不变的，它会动态变化，在全球变暖背景下，全球所有气候都会发生一定的改变，对我国而言年内波动和极端性可能会更强。<br><br>哪怕是温带海洋性和地中海气候，未来或许也会变得没那么宜居。全球气候宜居性整体是在缓慢下降的，到了很久之后的未来，可能就没有什么真正宜居的地区了。<br><br><br></div>
 </div>

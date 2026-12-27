@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件12：1991年5月至1992年6月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件12：1991年5月至1992年6月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1991年5月至1992年6月；持续14个月；峰值出现在1992年1月；峰值强度1.9℃；强度等级：中等；空间类型：东部型。该事件与<span style="color:#ff8822">1991年6月皮纳图博火山大爆发在时间上高度重叠</span>，是ENSO与火山气溶胶强迫叠加的著名个例。<br><br><h4 id="sec_2">发展过程</h4>1991年春季，赤道东太平洋海温快速增暖，5月越过阈值，1992年1月达1.9℃峰值，1992年6月结束。事件发展速度快，峰值期横跨1991至1992年冬季。同期，1991年6月菲律宾皮纳图博火山喷发，大量硫化物气溶胶进入平流层，对全球太阳辐射产生遮蔽效应，使1991至1993年全球温度变化呈现“ENSO增暖与火山冷却互相抵消”的复杂局面。<br><br><h4 id="sec_3">环流与海气特征</h4>沃克环流显著减弱，赤道中东太平洋增暖明显，对流活动东移。值得注意的是，由于火山气溶胶削弱了到达地面的太阳辐射，热带太平洋海气耦合过程受到额外扰动，事件的实际气候响应与纯粹ENSO强迫存在偏差，这也使其成为研究<span style="color:#ff6622">外强迫对ENSO影响调制</span>的天然实验场。<br><br><h4 id="sec_4">全球影响</h4>1.非洲南部降水显著偏少，严重干旱；<br>2.澳大利亚东部干旱，牧业受损；<br>3.印度季风偏弱，南亚降水不足；<br>4.南美沿岸降水偏多，局部洪涝；<br>5.全球气温在1992年出现短暂回落（火山冷却效应），与ENSO增暖预期形成对照。<br>事件影响以干旱区扩展为主，叠加火山冷却，使1991至1992年成为全球气候异常高度复杂的时段。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1991年夏季我国江淮流域发生严重洪涝</span>，，太湖流域、安徽、江苏等地特大暴雨引发严重洪灾，属历史著名洪涝年，当时正值厄尔尼诺发展期，环流背景复杂，是多因子叠加的结果；<br>2.1991至1992年冬季全国大部偏暖；<br>3.1992年夏季北方部分流域降水偏多。<br>需强调：1991年江淮洪涝成因复杂，不能简单归因于单次ENSO，但事件发展期副高异常与梅雨偏强的环流背景确实提供了有利条件。<br><br><h4 id="sec_6">历史意义</h4>该事件的研究价值集中于ENSO与火山强迫的相互作用，为气候模式中“外强迫，海气耦合”过程的检验提供了难得的观测约束。同时，1991年江淮洪涝也推动了中国气象部门对厄尔尼诺发展年防汛形势的系统性重视。<br><br><h4 id="sec_7">补充详析</h4>火山，ENSO耦合机制详述：1991年6月皮纳图博火山喷发向平流层注入约2000万吨二氧化硫，形成的硫酸盐气溶胶层持续存在约两年，反射太阳辐射使全球到达地表的太阳能量减少约2%。这一外强迫与厄尔尼诺的海温增暖效应互相抵消，导致1992年全球气温不升反降，也扰动了对ENSO的实时监测与预报验证，，这是现代观测史上少有的“ENSO增暖与火山冷却正面碰撞”案例。<br>对我国影响细化：1991年夏季江淮流域特大洪涝中，太湖流域、安徽、江苏、河南等地连续多轮强降雨，多地洪峰超历史纪录，受灾人口与直接经济损失巨大；该年洪涝的环流背景包括副高异常偏强、梅雨锋持续停滞于江淮，厄尔尼诺发展期为其提供了有利背景，但火山气溶胶对东亚环流的扰动也需计入，属于多因子叠加的复杂个例。<br>全球影响补充：非洲南部干旱从1991年持续到1992年，南部非洲多国粮食减产；澳大利亚东部干旱导致牧业受损；南美沿岸降水偏多，秘鲁局部洪涝；同时受火山冷却影响，全球季风系统出现异常，印度季风偏弱。<br>海洋与生态影响：东太平洋渔场产量下降；全球珊瑚礁在1991至1992年出现轻度白化。<br>历史意义：该事件为气候模式检验“外强迫，海气耦合”相互作用提供了珍贵观测约束，也推动业务部门在ENSO监测中综合考量火山、太阳活动等外强迫因子的贡献。<br><br></div>
 </div>

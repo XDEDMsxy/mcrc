@@ -17,6 +17,39 @@
 </script>
 <title>第一章 边界层气象基础｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 边界层气象基础</b></h3><br><br><h4 id="sec_1">边界层定义与厚度</h4><li>定义：受地表摩擦、热力作用（感热/潜热/动量通量）直接控制的大气最低层；厚度约数百米至2km（昼间对流边界层可达1.5-2km，夜间稳定边界层约100-500m）。</li><li>上界：边界层顶（capping inversion，常对应逆温层），抑制垂直交换；边界层高度（PBLH）随地表热通量、云量、天气系统变化。</li><li>控制因子：</li><li>热力因子：地表感热通量（H）、潜热通量（E），决定边界层热力结构（不稳定/稳定）。</li><li>动力因子：地表粗糙度（z0）、风速、风切变，决定动量通量与湍流混合。</li><li>下垫面：陆地/海洋、植被/城市、冰雪/裸地，影响通量与粗糙度。</li><li>与天气学联动：锋面、气旋、地形抬升可显著改变边界层结构与高度。</li><br><h4 id="sec_2">边界层与自由大气</h4><li>自由大气：边界层以上，摩擦力可忽略，风场近似地转风/梯度风。</li><li>边界层内：摩擦力使风穿越等压线向低压一侧偏转（北半球约30°-45°角），风速随高度增大至地转风（Ekman螺旋）。</li><li>Ekman层：旋转坐标系中考虑摩擦的垂直层，风速随高度按Ekman螺旋变化（风向随高度顺时针旋转、风速增大至地转风）。</li><br><h4 id="sec_3">边界层与天气/环境</h4><li>天气：边界层内抬升（地形、锋面、海风锋）触发对流；边界层水汽输送是暴雨/强对流的重要水汽来源。</li><li>环境：污染物扩散、雾霾形成、城市热岛、沙尘起沙均发生在边界层内。</li><li>航空：低空风切变（微下击暴流）发生在边界层内，对起飞/着陆构成严重威胁。</li><br>
 <h3 id="sec_4"><b>第二章 边界层结构</b></h3><br><br><h4 id="sec_5">近地层（Surface Layer）</h4><li>定义：边界层底部约10%厚度（通常数十米），通量近似守恒（flux-constant layer）；Monin-Obukhov相似性适用。</li><li>特征：垂直梯度大（风速/温度/湿度随高度变化剧烈），受地表粗糙度与热通量直接影响。</li><li>通量：动量通量(τ=ρ·u'w')、感热通量(H=ρcp·w'θ')、潜热通量(E=ρ·w'q')在近地层近似常数。</li><li>应用：通量-梯度关系（如风速对数廓线、温度线性廓线）是近地层参数化的基础。</li><br><h4 id="sec_6">对流边界层（Convective Boundary Layer，CBL）</h4><li>定义：昼间地表加热强，热力驱动对流旺盛，垂直混合强的边界层；常见于晴空白天、陆地、夏季。</li><li>结构：</li><li>混合层（Mixed Layer）：中部强对流混合区，位温近似均匀（干绝热/超绝热）、水汽混合均匀。</li><li>夹卷层（Entrainment Zone）：边界层顶与自由大气交界面，热力/动力夹卷（entrainment）将自由大气空气卷入边界层。</li><li>近地层（Surface Layer）：底部通量守恒层。</li><li>特征：位温廓线呈"超绝热"（∂θ/∂z&lt;0，对流不稳定）、风速廓线呈对流型、湍流动能(TKE)大。</li><li>判读：探空显示近地面超绝热层、逆温层顶（边界层顶）清晰；雷达/卫星可见对流边界层云（如淡积云Cu hum）。</li><br><h4 id="sec_7">稳定边界层（Stable Boundary Layer，SBL）</h4><li>定义：夜间地表辐射冷却，形成近地面逆温（温度随高度增加），边界层稳定、湍流受抑制；常见于晴空夜晚、冬季、冰雪面。</li><li>结构：近地面强逆温（辐射逆温）、上部残留层（日间CBL残余）、近地层通量守恒层。</li><li>特征：湍流弱（间歇性强）、垂直交换弱、污染物易积累（如夜间雾霾）、风切变可增大（夜间急流）。</li><li>判读：探空显示近地面逆温层（温度随高度增加）；地面辐射雾/霾易形成；低空风切变风险增大。</li><br><h4 id="sec_8">残余层（Residual Layer）</h4><li>定义：夜间稳定边界层之上、日间对流边界层残余；保留日间混合层特征（位温均匀、水汽混合）。</li><li>形成：日间CBL在夜间被稳定边界层覆盖，上部未完全破坏的混合层成为残余层。</li><li>意义：残余层可影响次日边界层发展（如提供水汽/热量储备）；夜间污染物可积聚于残余层。</li><br><h4 id="sec_9">边界层顶（Capping Inversion）</h4><li>定义：边界层与自由大气之间的逆温层（温度随高度增加），抑制垂直交换。</li><li>作用：限制边界层内污染物/水汽向上扩散（如雾霾维持）、限制对流云顶高度（如淡积云被"盖帽"）。</li><li>判读：探温廓线识别逆温层（温度随高度增加）；边界层高度(PBLH)可由逆温层高度、位温梯度、TKE廓线确定。</li><br>

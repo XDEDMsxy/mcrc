@@ -17,6 +17,39 @@
 </script>
 <title>第一章 空间天气学基础｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 空间天气学基础</b></h3><br><br><h4 id="sec_1">空间天气定义与圈层结构</h4><li>定义：太阳爆发活动→行星际空间→磁层→电离层→中高层大气→近地空间的连锁物理过程，及其对技术系统（GNSS、电网、卫星、航空）的影响。</li><li>日地空间圈层：</li><li>太阳大气：光球→色球→日冕（太阳活动发源地）。</li><li>行星际空间：太阳风+行星际磁场（IMF）传输通道。</li><li>磁层：地球磁场主导区域（弓激波→磁鞘→磁层顶→磁尾→辐射带）。</li><li>电离层：60-1000km，太阳辐射电离中性大气形成等离子体层。</li><li>中高层大气：平流层→中间层→热层（空间天气能量沉降的“下界”）。</li><li>与气象学关系：传统气象止于对流层顶；空间天气始于热层/电离层，向上延伸至太阳；二者通过“大气-电离层-磁层耦合”相连。</li><br><h4 id="sec_2">空间天气时间尺度</h4><li>瞬变过程：太阳耀斑（分钟级）、亚暴（小时级）、地磁暴（数小时至数天）。</li><li>日变化：电离层F2层峰值（地方时14-16时）、Sq电流系（昼强夜弱）。</li><li>27天周期：太阳自转导致同一活动区重复朝向地球（重现性高速流）。</li><li>11年周期：太阳黑子周期（施瓦贝周期），决定太阳活动整体强度。</li><li>世纪尺度：蒙德极小期（1645-1715，太阳活动极低，小冰期关联）、现代极大期。</li><br><h4 id="sec_3">空间天气观测体系</h4><li>地基观测：地磁台链（Kp/Dst/AE）、电离层测高仪、GNSS接收网（TEC/闪烁）、雷达（SuperDARN、EISCAT）、甚低频(VLF)接收机。</li><li>空基观测：L1点卫星（ACE/DSCOVR/WIND）、太阳观测卫星（SOHO/SDO/STEREO）、磁层卫星（THEMIS/MMS/Cluster）、低轨卫星（DMSP/SWARM/COSMIC）。</li><li>数据产品：GOES X射线通量、ACE太阳风参数、Kp指数、Dst指数、TEC格网、S4闪烁指数、辐射带电子通量。</li><br><h4 id="sec_4">空间天气与现有手册联动</h4><li>climate_science.txt：太阳活动周期与气候变率（如蒙德极小期/现代极大期）、宇宙射线-云量假说、平流层-对流层耦合。</li><li>cloudmap.txt：高层大气电离对卫星信号传输影响、太阳活动对臭氧层/平流层温度影响。</li><li>nwp.txt：热层-电离层作为NWP上层边界条件、空间天气对中层大气温度/风场同化影响。</li><li>aviation_meteorology.txt：极区航空辐射风险、GNSS导航降级、高频通信中断。</li><li>marine_meteorology.txt：海面GNSS反射干涉、极地航行电离层扰动风险。</li><br>
 <h3 id="sec_5"><b>第二章 太阳活动与爆发</b></h3><br><br><h4 id="sec_6">太阳黑子与活动区</h4><li>黑子物理：光球层强磁场（2000-4000高斯）抑制对流，温度降至~4500K（对比光球5800K），呈暗斑；磁场极性符合黑尔定律（北半球前导/南半球后导）。</li><li>黑子群分类：单极群、双极群（β型）、复杂磁型（βγ、βγδ）；βγδ型黑子群最易爆发X级耀斑。</li><li>太阳活动周：11年施瓦贝周期（黑子数从极小→极大→极小）；当前为第25周（2019年起，预计2025年达峰）；蒙德极小期（1645-1715）黑子几乎消失。</li><li>判读要点：NOAA太阳黑子数（SSN）、太阳黑子区域（AR）编号、磁型分类；βγδ型黑子群需重点监测。</li><br><h4 id="sec_7">太阳耀斑（Solar Flare）</h4><li>物理机制：色球/日冕磁场磁重联释放磁能，加热等离子体至千万度，加速粒子至相对论速度；能量10²²-10³²焦耳。</li><li>分类体系：GOES卫星X射线通量（0.1-0.8nm）分A/B/C/M/X级（X级最强，如X1.0=10⁻⁴ W/m²）；X10+为“超级耀斑”。</li><li>辐射产物：硬X射线、γ射线、极紫外(EUV)、射电爆发、相对论电子/质子（太阳高能粒子SEP）。</li><li>对地影响：EUV增强→电离层D层电离增强→短波通信衰减（D层吸收）；X射线→电离层突然骚扰(SID)；SEP→辐射带增强/卫星单粒子效应。</li><li>判读要点：GOES X射线通量实时曲线；耀斑后2小时内可能触发地磁暴（若伴随CME）。</li><br><h4 id="sec_8">日冕物质抛射（CME）</h4><li>物理机制：日冕磁场结构（磁通量绳）失稳，大规模等离子体（10¹²-10¹³ kg）与冻结磁场以200-3000km/s抛射；是强地磁暴主因。</li><li>形态分类：晕状CME（朝向地球，全晕/偏晕）、非晕状CME（背离地球）；速度&gt;1000km/s为“快CME”。</li><li>观测手段：SOHO/LASCO日冕仪（白光图像）、STEREO立体观测（侧视CME结构）、SDO/AIA（极紫外日冕观测）。</li><li>地磁效应：CME撞击磁层→磁层压缩→磁重联→能量注入→地磁暴（Dst&lt;-100nT为强暴）；CME驱动激波可加速SEP。</li><li>判读要点：LASCO图像识别CME方向/速度；STEREO立体观测预测撞击时间（通常2-4天）；WSA-Enlil模型模拟CME传播。</li><br><h4 id="sec_9">太阳高能粒子事件（SEP）</h4><li>物理机制：耀斑加速（脉冲型SEP，质子为主）或CME激波加速（缓变型SEP，电子/质子/重离子）；能量可达GeV级。</li><li>观测指标：GOES质子通量（&gt;10MeV、&gt;100MeV）；SEP事件分级（S1-S5，S5为最强）。</li><li>影响：卫星单粒子效应（SEE）、航空极区辐射风险、极光增强；SEP可穿透卫星屏蔽层损伤电子设备。</li><li>判读要点：GOES质子通量突增；SEP事件伴随X级耀斑/快CME；极区航空需关注SEP警报。</li><br>

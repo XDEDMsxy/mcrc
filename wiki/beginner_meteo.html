@@ -17,6 +17,39 @@
 </script>
 <title>第一章 先建立正确的学习观｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 先建立正确的学习观</b></h3><br><br><h4 id="sec_1">气象学的三个层次</h4><br>把气象学习分成三层，可以避免一开始就被术语劝退。<br><br><li>第一层（现象）：今天晴还是雨？风往哪吹？云是什么样子？这是任何人都能开始的一层，也是最容易被忽略的一层。</li><br><li>第二层（关系）：为什么云会来？为什么风一转就变天？这一层开始把"看到的东西"和"背后的原因"连起来。</li><br><li>第三层（机制）：锋面、气旋、不稳定能量、水汽输送，这些属于进阶内容，本手册只做温和铺垫，详细内容在专题手册中展开。</li><br><br><h4 id="sec_2">初学者最容易踩的三个坑</h4><br><li>坑一：一开始就读大学教材或专业论文。专业书籍假设你已经会看天气图，直接读会处处卡壳；应先看天空、再看科普、最后读教材。</li><br><li>坑二：把一次巧合当成规律。例如"每次刮北风就下雨"，可能只是碰巧遇到几次冷锋；真正的规律需要大量观察和统计。</li><br><li>坑三：把确定性预报当成承诺。预报是概率性的，尤其是强对流；说"有雨"往往意味着"在某个区域、某个时段有较高机会出现雨"，而不是"你家门口一定下"。</li><br><br><h4 id="sec_3">学习的四步循环</h4><br><li>第一步观察：出门看一眼天空，留意云、风、温度、湿度、能见度。</li><br><li>第二步提问：云为什么往这边走？为什么突然变闷热？风转向后天气会怎么变？</li><br><li>第三步核对：打开官方预报或天气图，看看自己的判断对不对。</li><br><li>第四步复盘：对了，记住当时看到了什么；错了，找出被忽略的线索。</li><br><br><h4 id="sec_4">本手册与专题手册的关系</h4><br><li>《初学者入门手册》（本手册）：建立直觉、认识基本要素、学会安全地看天气。</li><br><li>《气象数据获取与预报产品解读》：教你在哪里找数据、怎么读天气图、报文和数值产品。</li><br><li>《降水原理》《寒潮与冷空气》：针对具体主题的深入专题。</li><br><li>《气候学》：时间尺度更长、更系统的背景知识。</li><br><br>
 <h3 id="sec_5"><b>第二章 大气的基本积木：先认识六个量</b></h3><br><br><h4 id="sec_6">温度：冷暖是天气的第一印象</h4><br>温度是空气冷热程度的体现，也是最容易被身体直接感受到的要素。<br><br><li>日变化：一天中气温通常在午后最高、日出前后最低；晴天昼夜温差大，阴天温差小。</li><br><li>季节变化：由太阳高度角和日照时长决定；冬季太阳低、白天短，所以偏冷。</li><br><li>海陆差异：水的热容量大，升温降温都比陆地慢，因此海边昼夜温差通常小于内陆。</li><br><li>高度差异：海拔越高通常越冷，这就是为什么山顶经常比山下冷。</li><br><br><h4 id="sec_7">气压：空气也有"重量"</h4><br>气压可以想象成空气压在你身上的重量，单位常用百帕（hPa）。<br><br><li>高压：空气下沉，天气通常较稳定，常与晴天联系。</li><br><li>低压：空气上升，容易成云致雨，常与阴雨联系。</li><br><li>气压变化：气压持续下降常意味着天气系统正在靠近；气压上升常意味着天气转好。</li><br><li>气压梯度：相邻区域气压差越大，风通常越强。</li><br><br><h4 id="sec_8">湿度：空气里有多少水汽</h4><br>湿度描述空气中含有多少水汽，常用两个指标。<br><br><li>绝对湿度/比湿：直接反映水汽含量的多少。</li><br><li>相对湿度（RH）：表示当前水汽离"饱和"还有多远，100%意味着空气已饱和，水汽开始凝结。</li><br><li>露点：空气冷却到饱和时的温度；露点越高，说明空气越潮湿。</li><br><li>体感：夏天湿度大时会觉得闷热，因为汗液不容易蒸发。</li><br><br><h4 id="sec_9">风：空气的"搬运工"</h4><br>风本质上是空气从高压流向低压的运动，同时受到地球自转的影响而偏转。<br><br><li>风向：风吹来的方向；北风表示风从北边来。</li><br><li>风速：风的大小，常用米每秒（m/s）或风力等级表示。</li><br><li>风的来源：不同方向的风往往带来不同性质的空气，例如北风偏冷、南风偏暖湿。</li><br><li>阵风：短时间内突然增强的风，常见于对流天气或地形影响区域。</li><br><br><h4 id="sec_10">云和降水：前面五个量的"结果"</h4><br>云和降水并不是孤立的要素，而是温度、湿度、上升运动共同作用的结果。<br><br><li>云：空气上升冷却，水汽凝结成小水滴或冰晶，聚集在一起形成云。</li><br><li>降水：云中的水滴或冰晶增长到足够重，能克服上升气流落下，就成了雨、雪、冰雹等。</li><br><li>判断顺序：通常先看有没有"上升运动"和"充足水汽"，再判断会不会形成云和降水。</li><br><br><h4 id="sec_11">六个量的观察清单</h4><br>每天出门前花一分钟记五件事，坚持下来就会形成直觉。<br><br><li>温度：今天感觉偏暖还是偏冷？和昨天比呢？</li><br><li>湿度：空气是否闷？皮肤是否黏腻？</li><br><li>风：风从哪个方向来？风力大概多大？</li><br><li>云：天空主要是晴、多云还是阴？</li><br><li>气压趋势：如果你有气压计，气压是在升还是在降？</li><br><br>

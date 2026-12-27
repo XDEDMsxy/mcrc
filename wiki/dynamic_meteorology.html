@@ -17,6 +17,39 @@
 </script>
 <title>第一章 动力气象学基础与坐标系｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 动力气象学基础与坐标系</b></h3><br><br><h4 id="sec_1">大气作为旋转流体</h4><li>大气是薄层旋转流体：地球半径约6371km，对流层厚度约10-15km，大气相对于地球非常薄，可近似为薄层流体。</li><li>旋转效应：地球自转引入科里奥利力<span style="color:#1d4ed8">科氏力</span>，是中纬度大气运动的主导因子之一。</li><li>分层效应：大气密度随高度快速减小（标高约8.4km），垂直运动与水平运动尺度差异巨大。</li><br><h4 id="sec_2">坐标系选择</h4><li>惯性坐标系：相对恒星固定，牛顿定律直接成立，但地表观测不便。</li><li>旋转坐标系（地球坐标系）：随地球自转，观测方便，但需引入惯性力（科氏力、离心力）。</li><li>局地直角坐标系：原点置于局地地表，x轴向东、y轴向北、z轴向上；适用于中小尺度分析，忽略曲率项。</li><li>球坐标系：考虑地球曲率，适用于大尺度（如全球环流、长波）；运动方程含曲率项。</li><li>等压面坐标系：以气压为垂直坐标（如500hPa、850hPa），便于天气图分析；水平风场与等压面高度场直接对应（地转风关系）。</li><br><h4 id="sec_3">基本假设</h4><li>静力平衡近似：垂直气压梯度力与重力近似平衡，∂p/∂z = -ρg；适用于水平尺度远大于垂直尺度的中尺度以上运动。</li><li>薄层近似（f-plane / β-plane）：中纬度小区域可用f-plane（科氏参数f为常数）；大尺度东西向变化需β-plane（f = f0 + βy）。</li><li>不可压缩近似：大气可压缩，但许多动力问题可用不可压缩Boussinesq近似（密度变化仅出现在浮力项）。</li><li>Boussinesq近似：动量方程中密度为常数（除浮力项外），连续性方程取散度为零；适用于对流、边界层等浮力驱动运动。</li><br>
 <h3 id="sec_4"><b>第二章 大气运动基本方程组</b></h3><br><br><h4 id="sec_5">动量方程（运动方程）</h4><li>水平动量方程（x方向）：du/dt = -1/ρ·∂p/∂x + fv + 摩擦力 + 其他加速度项</li><li>水平动量方程（y方向）：dv/dt = -1/ρ·∂p/∂y - fu + 摩擦力 + 其他加速度项</li><li>气压梯度力：-1/ρ·∇p，驱动风从高压指向低压。</li><li>科氏力：f = 2Ωsinφ（φ为纬度）；北半球向右偏，南半球向左偏；赤道f=0。</li><li>摩擦力：近地面显著，高空可忽略；边界层内摩擦力使风穿越等压线向低压一侧偏转。</li><li>垂直动量方程：静力平衡近似下，∂p/∂z = -ρg；非静力平衡时含垂直加速度项（对流、声波）。</li><li>惯性力：旋转坐标系中的表观力，非真实力，但影响风场形态。</li><br><h4 id="sec_6">连续方程（质量守恒）</h4><li>微分形式：∂ρ/∂t + ∇·(ρV) = 0；密度变化率 + 质量散度 = 0。</li><li>不可压缩近似：∇·V = 0（散度为零），适用于Boussinesq近似。</li><li>等压面坐标系：连续性方程化为∂ω/∂p + ∇·V = 0（ω = dp/dt，垂直速度）。</li><br><h4 id="sec_7">热力学方程（热量收支）</h4><li>形式：dθ/dt = Q/cp；位温θ随时间的拉格朗日变化率等于非绝热加热Q除以定压比热cp。</li><li>非绝热加热项Q：辐射（太阳短波、地球长波）、潜热释放（凝结、冻结、融化）、感热输送（地表与大气）、湍流输送。</li><li>位温θ：气块绝热膨胀/压缩到标准气压（1000hPa）时的温度；位温守恒是判断绝热过程的判据。</li><li>相当位温θe：包含水汽影响的位温，θe随高度减小表示对流不稳定（条件性不稳定）。</li><br><h4 id="sec_8">状态方程（理想气体定律）</h4><li>p = ρRT；气压 = 密度 × 气体常数 × 温度。</li><li>密度ρ = p/(RT)；温度越高、气压越低，密度越小。</li><li>虚温Tv：考虑水汽影响的有效温度，Tv = T(1+0.61q)；q为比湿。湿空气比干空气轻，虚温修正后状态方程更准确。</li><br><h4 id="sec_9">水汽方程</h4><li>形式：dq/dt = S；比湿q的变化率等于水汽源汇项S（蒸发、凝结、降水、湍流输送、平流）。</li><li>饱和比湿qs：依赖于温度，温度越高饱和比湿越大；凝结发生当q &gt; qs。</li><li>水汽平流：-V·∇q；暖湿气流平流（暖平流）输送水汽，冷平流带走水汽。</li><br><h4 id="sec_10">方程组求解思路</h4><li>空间离散：将连续大气划分为三维网格（经向、纬向、垂直层）。</li><li>时间积分：采用时间差分方案（欧拉、龙格-库塔）向前积分。</li><li>闭合问题：未知数多于方程数，需引入物理过程参数化（云微物理、边界层、辐射、对流）闭合方程组。</li><br>

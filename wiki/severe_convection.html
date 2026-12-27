@@ -17,6 +17,39 @@
 </script>
 <title>第一章 雷电（地闪与云闪）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 雷电（地闪与云闪）</b></h3><br><br><h4 id="sec_1">电荷分离机制（物理本质）</h4><li>非感应机制（主导）：冰相粒子（冰晶、软雹、霰）在-10℃~-25℃层碰撞，因温度/相态差异发生电荷转移；霰/软雹带负电，冰晶带正电，被上升气流分选，形成上正下负的偶极电荷结构。</li><li>感应机制（辅助）：云内电场作用下，粒子极化，碰撞后电荷分离；在强电场区（如雷暴主负电荷区）作用显著。</li><li>电荷结构：典型雷暴为三极性——上部正电荷区（+）、中部负电荷区（-）、下部小正电荷区（+）；超级单体可出现多极性。</li><li>闪电类型：</li><li>云闪（IC）：占70%~90%，同一云体内电荷区间放电，不可闻、不可见，但频数变化是强对流发展的重要指标。</li><li>地闪（CG）：云内负电荷区向地面正电荷区放电，下行先导→回击，瞬时电流10kA~300kA，是雷击灾害的直接来源。</li><li>云地闪比例（IC:CG）：&gt;10:1为强对流组织化特征；&lt;5:1为分散对流。</li><br><h4 id="sec_2">雷电与大气环境</h4><li>CAPE与闪电：CAPE&gt;2000J/kg，对流旺盛，闪电频数高；但CAPE极高（&gt;4000J/kg）时，若湿度低，可能以IC为主，CG反而不多。</li><li>垂直风切变：0-6km风切变&gt;20kt，利于组织化对流，闪电频数高且集中；弱切变下对流分散，闪电分布散乱。</li><li>湿层厚度：0℃~-20℃层深厚，利于冰相过程，闪电频数高；干层侵入（中高层RH&lt;40%），抑制闪电。</li><li>0℃层高度：3.5~4.5km为最有利闪电高度；过高（&gt;5km）冰相过程弱，过低（&lt;3km）闪电易接地。</li><br><h4 id="sec_3">闪电观测与判读</h4><li>地基闪电定位系统（ADTD）：探测CG位置、强度、极性；定位误差&lt;1km，时间分辨率毫秒级；CG频数突增（&gt;10次/分钟）预示对流增强。</li><li>卫星闪电成像仪（LMI/FY-4A）：探测IC+CG合计频数，覆盖海洋/高原；IC频数突增（&gt;100次/分钟）比CG早5~10分钟，是预警前兆。</li><li>组闪（Flash Grouping）：同一对流单体在数分钟内连续闪电，指示强电荷分离；单体闪（Isolated Flash）指示对流初生或消散。</li><li>判读误区：</li><li>闪电多≠降水强：干雷暴（干对流）闪电频繁但降水稀少。</li><li>闪电少≠对流弱：夜间、云顶高、雷达盲区可能低估闪电；IC占比高时CG少，但对流可能极强。</li><li>CG占比高≠灾害重：IC占比高时，强对流活动可能更剧烈，且伴随更强上升气流。</li><br><h4 id="sec_4">雷电与现有手册联动</h4><li>rain.txt：雷电是强对流降水的伴随现象，但降水效率受微物理过程控制；暖云降水闪电少，冷云降水闪电多。</li><li>nwp.txt：模式输出的CAPE、K指数、垂直速度用于闪电潜势预报；但模式难以刻画云内电荷分离细节。</li><li>space_weather.txt：宇宙射线作为初始电离源，可能影响雷暴起电；太阳活动极小期宇宙射线增强，可能提升高纬雷电频次（假说阶段）。</li><li>aviation_meteorology.txt：雷暴是航空危险天气，闪电伴随的强湍流、冰雹、风切变对飞行安全威胁大；机载闪电探测辅助绕飞决策。</li><br>
 <h3 id="sec_5"><b>第二章 短时强降水（Short-Duration Heavy Rain）</b></h3><br><br><h4 id="sec_6">降水微物理机制（深度）</h4><li>暖云过程：云滴通过凝结增长至&gt;100μm，在重力作用下下落，碰并路径上的小云滴；云滴谱宽、上升气流适中（5~10m/s）最有利；我国华南前汛期、夏季午后对流以暖云为主。</li><li>冷云过程（贝格隆过程）：-10℃~-20℃层过冷水与冰晶共存，冰晶饱和水汽压低于过冷水，水汽在冰晶上凝华增长，过冷水蒸发；冰晶增长为雪晶、霰，下落融化成雨；中高纬、深厚对流以冷云为主。</li><li>混合相过程：-10℃~0℃层同时存在过冷水、云滴、冰晶；碰冻、繁生、凇附过程加速降水粒子增长；我国江淮梅雨、华北夏季暴雨常涉及混合相。</li><li>自动转化率（Paut）：云水向雨水转化的效率，受云滴数浓度、上升气流、气溶胶影响；气溶胶增多（CCN多）降低自动转化率，抑制暖云降水。</li><br><h4 id="sec_7">动力触发与维持机制</h4><li>低空急流（LLJ）：850hPa风速≥12m/s，输送暖湿空气，在对流层低层形成强水汽辐合；LLJ脉动导致“列车效应”，降水持续时间延长。</li><li>抬升触发：锋面强迫（暖锋坡度缓、冷锋坡度陡）、切变线（低空辐合）、地形强迫（迎风坡抬升）、阵风锋（冷池出流边界）、城市热岛环流（局地辐合）。</li><li>垂直风切变：0-6km风切变&gt;15kt，利于对流组织化，降水效率高；弱切变下对流分散，降水效率低。</li><li>对流抑制能量（CIN）：CIN&lt;50J/kg，对流易触发；CIN&gt;100J/kg，需强抬升触发；“CIN空洞”是对流爆发的信号。</li><br><h4 id="sec_8">雷达定量估测与判读</h4><li>dBZ垂直延伸：dBZ&gt;40dBZ延伸至-10℃层以上，短时强降水概率高；&gt;50dBZ延伸至-20℃层，极端降水风险。</li><li>垂直积分液态水（VIL）：VIL&gt;35kg/m²为短时强降水警戒值；VIL快速上升（&gt;10kg/m²/10分钟）预示降水增强。</li><li>液态水路径（LWP）：整层大气柱液态水含量，LWP&gt;5kg/m²为强降水阈值；LWP与降水强度正相关。</li><li>回波顶高（ET）：ET&gt;10km，对流深厚，利于长时间维持强降水；ET快速下降可能预示降水减弱。</li><li>三体散射（TBSS）：大粒子（冰雹/大霰）特征，常伴随短时强降水；但TBSS本身不直接指示降水强度。</li><li>判读误区：</li><li>dBZ高≠降水量大：Z-R关系受降水类型影响（a=200~400，b=1.6~2.0）；冰雹区dBZ极高但地面积水可能不多。</li><li>VIL高≠降水强：冰雹区VIL也高，需结合ZDR/CC区分；VIL突降可能是冰雹落地融化。</li><li>短时强降水可发生在对流单体内，也可发生在螺旋雨带外雨带；不要只看CDO（对流中心）。</li><br><h4 id="sec_9">数值模式与预报要点</h4><li>可降水量（PW）：PW&gt;50mm为暴雨潜力，&gt;60mm为特大暴雨潜力；PW异常偏高是极端降水前兆。</li><li>CAPE与CIN：CAPE&gt;1000J/kg，CIN&lt;50J/kg，对流易触发；0-3km CAPE大值区利于短时强降水。</li><li>垂直速度：700~500hPa垂直速度&lt;-5Pa/s，强上升运动支持短时强降水。</li><li>模式偏差：数值模式常低估短时强降水极值，尤其地形抬升、城市热岛等中小尺度因子；需结合实况雷达动态调整。</li><li>预报误区：不要仅看24小时降水预报，短时强降水更关注1~3小时降水极值；模式对“列车效应”的刻画能力有限。</li><br><h4 id="sec_10">短时强降水与现有手册联动</h4><li>rain.txt：短时强降水是降水的一种极端形式，其微物理机制与暖云/冷云过程完全一致；rain.txt的Z-R关系、雨滴谱观测是雷达QPE的基础。</li><li>boundary_layer.txt：低空急流、边界层湿度、抬升触发均与边界层结构密切相关；边界层高度（PBLH）影响对流触发阈值。</li><li>nwp.txt：模式微物理参数化（WSM6、Thompson）直接决定降水预报精度；对流参数化方案影响降水落区与强度。</li><li>marine_meteorology.txt：海洋大气河流（AR）是极端降水的水汽来源；海温异常（ENSO）调制我国夏季降水分布。</li><br>

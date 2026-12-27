@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件10：1982年4月至1983年6月（超强事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件10：1982年4月至1983年6月（超强事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1982年4月至1983年6月；持续15个月；峰值出现在1983年1月；峰值强度2.7℃；强度等级：超强；空间类型：东部型。该事件是<span style="color:#ff2222">20世纪最强厄尔尼诺之一，其全球灾害影响与科学意义均具有划时代地位</span>。<br><br><h4 id="sec_2">发展过程</h4>本次事件的最大特点是“爆发迅猛、衰减缓慢”。1982年4月越过阈值后，海温在夏秋两季以罕见速度飙升，赤道东太平洋海温距平普遍达到4至5℃（局部超过5℃），1983年1月达2.7℃峰值。更异常的是，事件衰减极其缓慢，1983年春夏仍在维持，直到1983年6月才结束，实际影响跨度接近两年，被称为“寿命最长的超强事件”。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道太平洋沃克环流全面瓦解，对流活动大规模东移至中东太平洋，南美沿岸暖水异常深厚，冷水上翻完全停止。遥相关波列强度达到当时观测史之最，对全球季风系统、副热带高压带、极地环流均产生深度调制。事件期间热带太平洋东西向海温梯度接近消失，是ENSO正反馈机制运行的极端体现。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff2222">秘鲁、厄瓜多尔1982年11月至1983年6月连降暴雨</span>，秘鲁北部沿海发生史无前例的洪涝，基础设施与农业损失惨重；<br>2.<span style="color:#ff4444">印度尼西亚、澳大利亚、新西兰严重干旱</span>，澳大利亚东南部山火频发，农牧业损失巨大；<br>3.美国南部洪水、中西部至中美洲干旱；<br>4.印度南部干旱，孟加拉国与印度东部洪涝；<br>5.非洲南部高温干旱，萨赫勒地区持续受旱；<br>6.全球因本次事件直接或间接致死人数约1300至1500人，经济损失近百亿美元（部分统计口径为130亿美元以上）；<br>7.东太平洋渔场（秘鲁鳀鱼）再度大幅减产。<br>该事件被公认为20世纪全球损失最惨重的厄尔尼诺之一。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1982年夏季华北大范围干旱</span>，黄河1982年8月出现有记录以来第二高水位（洪峰过程特殊，反映流域性来水异常）；<br>2.1982年华西秋雨开始早、结束晚、持续时间长、分布范围广，严重影响秋收作物产量与质量；<br>3.<span style="color:#ff4444">1983年夏季长江中下游发生严重洪涝</span>，汉口站最高水位28.11米，为1865年以来第三位特大洪水；<br>4.<span style="color:#ff8822">1983年东北出现低温，黑龙江、吉林6月气温偏低3至4℃，黑龙江6月气温为1951年以来同期最低</span>；<br>5.1982至1983年冬季全国大部偏暖。<br>本次事件完整呈现了“发展年北方旱+衰减年南方涝”的典型中国响应模式。<br><br><h4 id="sec_6">历史意义</h4>1982至1983事件是ENSO科学的转折点：其超乎预期的强度与影响，直接促成国际“热带海洋与全球大气计划（TOGA）”的启动与赤道太平洋TAO浮标观测阵列的布设，使人类首次具备了实时监测厄尔尼诺的能力。此后的厄尔尼诺预报从“事后总结”走向“事前预警”，<span style="color:#ff2222">本次事件是现代ENSO业务化监测的开端</span>。<br><br></div>
 </div>

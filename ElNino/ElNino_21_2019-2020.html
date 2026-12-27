@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件21：2019年11月至2020年3月（弱事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件21：2019年11月至2020年3月（弱事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2019年11月至2020年3月；持续5个月；峰值出现在2019年11月；峰值强度0.6℃；强度等级：弱；空间类型：中部型。该事件是<span style="color:#88ddff">22次厄尔尼诺中强度最低的事件之一（与1979至1980并列0.6℃）</span>，与前一事件无缝衔接，构成连续弱暖事件。<br><br><h4 id="sec_2">发展过程</h4>2019年11月，赤道中太平洋海温直接以0.6℃峰值越过阈值并立即开始衰减，2020年3月结束。整个过程仅5个月，峰值即起点，是“顶格起爆、随即衰减”的罕见形态，实际影响接近中性状态。<br><br><h4 id="sec_3">环流与海气特征</h4>峰值0.6℃仅略高于事件阈值，沃克环流几乎无显著减弱，遥相关波列无法有效建立。从环流角度看，本次事件更接近一次“微弱扰动”，其气候信号大多被季节内变率淹没。<br><br><h4 id="sec_4">全球影响</h4>全球未出现与本次事件明确对应的大范围气候异常。印尼、澳大利亚、南美等敏感区降水均在正常波动范围。事件结束后，赤道太平洋快速进入中性状态，随后在2020年夏秋转入拉尼娜位相。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">2019至2020年冬季为我国有记录以来最暖冬季之一</span>，全国大部气温显著偏高；<br>2.2020年春季全国大部降水正常偏少。<br>需说明：2019至2020年异常暖冬主要受全球变暖与大气环流共同影响，本次弱事件贡献有限，但提供了弱暖事件叠加变暖背景的观察窗口。<br><br><h4 id="sec_6">历史意义</h4>作为最弱事件样本，该事件与1979至1980事件共同定义了“事件判定阈值下限”的观测形态，为ENSO判定标准的边界检验提供了重要案例。<br><br><h4 id="sec_7">补充详析</h4>对我国影响展开：2019至2020年冬季是我国有记录以来最暖冬季之一，全国平均气温显著偏高，北方多地出现“暖冬”极值，东北、华北气温偏高明显，南方降水正常偏多；2020年春季降水总体正常偏少。需强调，该暖冬的成因以全球变暖背景与东亚冬季风偏弱为主，本次弱事件贡献有限，但二者叠加使暖冬程度达到历史极值。<br>机制细节：本次事件峰值即起点、随即衰减，暖异常本质上是2018至2019事件余波与中性状态之间的“临界扰动”，沃克环流几乎无响应，这也解释了其影响微弱的原因。<br>全球影响补充：全球范围内未出现与本次事件对应的大范围气候异常；印尼、澳大利亚、南美等敏感区降水均在正常波动范围；全球海温总体偏高，但以变暖背景为主。<br>海洋与生态影响：海洋热含量持续处于高位，但为全球变暖长期趋势的一部分，本次事件未产生可辨识的额外生态冲击。<br>历史意义：作为最弱事件样本，该事件与1979至1980事件共同定义了事件判定阈值的下限形态，其“临界扰动”属性为ENSO判定标准的边界检验提供了重要案例；事件结束后赤道太平洋迅速转入拉尼娜位相，为2020至2023三重拉尼娜的形成提供了背景铺垫。<br><br></div>
 </div>

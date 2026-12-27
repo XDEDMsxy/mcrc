@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件8：1977年9月至1978年2月（弱事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件8：1977年9月至1978年2月（弱事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1977年9月至1978年2月；持续6个月；峰值出现在1978年1月；峰值强度0.9℃；强度等级：弱；空间类型：中部型。该事件与前后两次弱事件共同构成1976至1980年ENSO暖位相偏多但强度整体偏弱的特殊阶段。<br><br><h4 id="sec_2">发展过程</h4>1977年夏末，赤道中太平洋海温开始增暖，9月越过阈值，峰值0.9℃出现在1978年1月，2月即告结束。暖中心位于中太平洋，赤道东太平洋增暖有限，属典型中部型弱事件。<br><br><h4 id="sec_3">环流与海气特征</h4>沃克环流减弱幅度小，对流活动在中太平洋轻度东移，遥相关波列弱而不稳定。中部型事件的独特之处在于其对西太平洋副热带高压与澳大利亚北部季风的影响路径与东部型不同，但本次事件强度过低，相关信号大多淹没在噪声之中。<br><br><h4 id="sec_4">全球影响</h4>全球影响微弱。可辨识信号包括：澳大利亚北部降水略偏少、太平洋中部岛屿降水略偏多。南美、印度、非洲等敏感区均未见显著异常，未发生与本次事件对应的灾害记录。<br><br><h4 id="sec_5">对我国影响</h4>1977至1978年冬季我国气温总体接近常年，北方略偏冷、南方正常。1978年夏季我国降水格局以北方偏旱、长江流域正常为主，与本次弱事件的关系不明确。总体判断：本次事件对我国气候的影响可忽略，属于背景性弱信号。<br><br><h4 id="sec_6">历史意义</h4>该事件与第7次（1976至1977）事件连续出现，构成“弱东部型至弱中部型”的位相转换样本，为研究不同类型弱事件的衔接与ENSO循环的连续性提供了记录。它同时提示：<span style="color:#ff6622">并非所有厄尔尼诺都会引发可辨识的全球异常，弱事件的预测权重应显著低于中等及以上事件</span>。<br><br><h4 id="sec_7">补充详析</h4>分区域影响细化：本次中部型事件对澳大利亚北部季风区的影响路径与东部型不同，降水偏少幅度有限；对印度季风基本无显著抑制，南亚降水正常；南美沿岸增暖有限，秘鲁渔场影响微弱。真正可辨识的信号集中在中太平洋岛屿（如基里巴斯）降水偏多、澳大利亚东北部略偏干。<br>机制细节：中部型事件中，赤道中太平洋对流增强使沃克环流的东西向梯度变化较小，但副热带西太平洋高压的位置与强度出现调整，这对其后东亚冬季风与春季沙尘的影响具有潜在意义。1977至1978年冬季我国北方略偏冷，与冬季风偏强有关，但强度不足以形成灾害性严寒。<br>海洋与生态影响：中太平洋珊瑚礁出现轻度热应力，东太平洋渔业基本正常；全球海平面与海洋热含量在该时期处于相对平稳状态。<br>与1976年事件对比：两次事件强度同为0.9℃，但1976年为东部型、1977至1978年为中部型，二者对东亚与南亚的影响差异进一步验证了“事件空间类型比峰值强度更能决定区域影响”的研究结论。业务意义：弱事件期间应重点监测其空间类型，以判断潜在影响区域。<br><br></div>
 </div>

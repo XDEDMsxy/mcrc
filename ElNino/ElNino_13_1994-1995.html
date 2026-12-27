@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件13：1994年9月至1995年3月（中等事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件13：1994年9月至1995年3月（中等事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1994年9月至1995年3月；持续7个月；峰值出现在1994年12月；峰值强度1.3℃；强度等级：中等；空间类型：中部型。该事件是<span style="color:#88ddff">21世纪前现代观测中较早被确认的中部型事件之一</span>，峰值恰好触及中等强度下限。<br><br><h4 id="sec_2">发展过程</h4>1994年秋季，赤道中太平洋海温快速增暖，9月越过阈值，12月达1.3℃峰值，1995年3月结束。暖中心位于中太平洋，赤道东太平洋增暖有限，事件发展快、结束也快，全程仅7个月，属于短促型中部事件。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型事件的对流活动增强区位于中太平洋，对印度季风的直接影响弱于东部型，但对澳大利亚北部、西太平洋副热带地区的影响路径独特。本次事件强度中等偏低，遥相关信号中等，全球影响相对温和。<br><br><h4 id="sec_4">全球影响</h4>1.澳大利亚局部地区降水偏少，干旱范围有限；<br>2.南美沿岸降水略偏多；<br>3.印度季风总体正常，未出现大范围干旱；<br>4.印尼群岛降水略偏少。<br>总体而言，本次事件全球影响温和，未引发大范围极端灾害，是中部型中等事件的代表性样本。<br><br><h4 id="sec_5">对我国影响</h4>1.1994至1995年冬季全国大部气温偏高，北方暖冬；<br>2.1994年秋季华西地区降水偏少；<br>3.1995年夏季长江中下游降水总体正常。<br>本次事件对我国影响温和，符合中部型事件“对东亚影响偏间接”的特征。<br><br><h4 id="sec_6">历史意义</h4>1994至1995事件为中部型事件的强度，影响关系提供了中等强度样本。现代研究（大气科学学报等）将1994/1995年归入中部型事件类别，其与1982/1983、1997/1998等东部型超强事件的空间型态差异，为“两类厄尔尼诺”理论提供了更多观测支撑。<br><br><h4 id="sec_7">补充详析</h4>中部型机制进一步展开：本次事件暖中心位于赤道中太平洋（日界线附近），其海温异常通过局地对流增强，激发出向西传播的暖性罗斯贝波与向东传播的开尔文波，对西太平洋副热带高压与澳大利亚北部季风产生影响；由于赤道东太平洋增暖有限，南美沿岸几乎未出现典型厄尔尼诺的增暖与洪涝响应，这是中部型事件与东部型事件最直观的差异。<br>分区域影响细化：澳大利亚北部与东部降水偏少，昆士兰内陆出现干旱；印尼群岛降水略偏少，未出现大规模森林火灾；印度季风基本正常，南亚未出现大范围旱情；东非降水接近常年。<br>海洋与生态影响：中太平洋珊瑚礁受轻度热应力，出现局部白化；东太平洋渔业正常，秘鲁渔场产量未受显著影响；全球海洋热含量在该时段处于平稳状态。<br>经济与社会影响：澳大利亚局部干旱造成牧业小幅损失；全球粮食市场基本平稳，未出现与本次事件相关的价格异动。<br>对我国影响补充：1994至1995年冬季全国大部气温偏高，华北、东北暖冬明显；1994年秋季华西秋雨偏少，局部秋旱；1995年夏季长江中下游降水总体正常。与1997年超强事件对比：本次事件峰值仅1.3℃，且为中部型，其影响远弱于两年后的超强东部型事件，为研究“事件类型与强度双重决定影响”提供了对照样本。<br><br></div>
 </div>

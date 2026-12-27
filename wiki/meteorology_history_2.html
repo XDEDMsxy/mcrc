@@ -17,6 +17,39 @@
 </script>
 <title>气象学发展史（二）20世纪上半叶｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>气象学发展史（二）20世纪上半叶</b></h3><br>
 <h3 id="sec_1"><b>第二十一章 灾害性天气研究史</b></h3><br><br><h4 id="sec_2">21.0 本章导言</h4><br><br>灾害性天气研究是气象学最贴近民生的部分。本章分述龙卷、飓风与台风（侧重结构）、暴雨洪涝、寒潮与冰冻、干旱、沙尘暴、雾霾与雷电等灾害天气的研究历程，以及预警与防灾体系的建立。<br><br><br><h4 id="sec_3">21.1 龙卷研究史</h4><br><br><li>早期认知：龙卷风长期被视为不可预测的灾难；19世纪末开始有系统的灾害统计。</li><br><li>现代研究：1948年<span style="color:#1d4ed8">富尔克斯</span>在美国成功发出首次龙卷预警；1953年雷达首次捕捉龙卷回波；1970—1980年代多普勒雷达揭示龙卷母体（中气旋）结构。</li><br><li>龙卷气候与预警：美国"龙卷巷"的龙卷气候学研究、沃斯（VORTEX）外场试验（1994—1995）深入探测龙卷生成机制；多普勒雷达与风暴追踪预警显著延长预警时间。</li><br><li>中国龙卷研究：中国龙卷多发生于华南与华东（如2015年"东方之星"沉船事件相关龙卷），近年建立了龙卷监测预警研究体系。</li><br><br><h4 id="sec_4">21.2 飓风与台风的结构研究</h4><br><br><li>眼与眼墙：飞机侦察（1943年起）揭示台风眼、眼墙与螺旋雨带结构；1950—1970年代提出台风暖心结构与眼墙对流理论。</li><br><li>强度变化的机制：快速增强（RI）研究、风切变与海洋热含量（OHC）对强度的影响，成为21世纪研究重点。</li><br><li>边界层与眼墙替换：眼墙替换周期（ERC）、边界层入流与超梯度风等研究深化了对台风结构的认识。</li><br><li>台风灾害链：台风带来狂风、暴雨、风暴潮与次生灾害，中国沿海风暴潮预警与防台体系不断完善。</li><br><br><h4 id="sec_5">21.3 暴雨与洪涝研究史</h4><br><br><li>暴雨研究：20世纪中叶起，气象学家研究梅雨锋、华南前汛期、西南低涡等暴雨系统；1975年河南"75·8"特大暴雨、1998年长江流域特大洪水推动暴雨机制与洪涝预警研究。</li><br><li>中尺度系统：中尺度对流系统（MCS）、飑线、暖区暴雨的触发机制研究，使短时临近预报成为暴雨预警的核心。</li><br><li>山洪与地质灾害气象预警：降水—地形—地质耦合的精细化预警（如中国山洪地质灾害气象风险预警）大幅降低人员伤亡。</li><br><br><h4 id="sec_6">21.4 寒潮、冰冻与低温灾害研究</h4><br><br><li>寒潮研究：东亚寒潮的源地（西西伯利亚、贝加尔湖）与路径研究，使寒潮过程预报时效延长至数天；中国寒潮预警标准与防御体系完善。</li><br><li>冰冻雨雪：2008年中国南方低温雨雪冰冻灾害推动电线结冰、道路结冰预报与电力气象服务研究。</li><br><li>霜冻与冻害：农业霜冻预报与防霜技术（熏烟、覆盖、灌溉）长期服务于农业生产。</li><br><br><h4 id="sec_7">21.5 干旱研究史</h4><br><br><li>干旱监测：帕尔默干旱指数（PDSI，1965）、标准化降水指数（SPI）等干旱指标建立；遥感与土壤湿度监测实现干旱动态评估。</li><br><li>干旱机理：副热带高压异常、季风变异与干旱的关系研究；ENSO对区域干旱的影响是预报重点。</li><br><li>中国干旱：华北、西南、西北干旱的气候特征研究，推动抗旱减灾与水资源调度。</li><br><br><h4 id="sec_8">21.6 沙尘暴与雾霾研究史</h4><br><br><li>沙尘暴：2000年后中国北方沙尘暴频发推动沙尘暴监测预警研究，卫星遥感追踪沙尘源地与输送路径，沙尘预报纳入业务。</li><br><li>雾霾：2013年华北重霾推动PM2.5与气象条件（静稳天气、逆温）关系研究，气象部门建立霾预报与重污染天气预报业务，为大气污染治理提供支撑。</li><br><br><h4 id="sec_9">21.7 雷电研究与防御</h4><br><br><li>雷电物理：富兰克林1752年风筝实验后，雷电研究持续发展；闪电定位网（如中国ADTD、国家雷电监测网）实现雷电实时监测。</li><br><li>雷电预警：基于大气电场、闪电频次与雷暴发展临近预报的雷电预警，服务航空、电力、石化与户外作业安全。</li><br><br><h4 id="sec_10">第二十一章 本章要点</h4><br><br><li>龙卷研究从1948年首次预警到多普勒雷达与VORTEX试验不断深化。</li><br><li>飞机与卫星揭示台风眼墙结构，快速增强与海洋热含量研究是前沿。</li><br><li>暴雨、寒潮、干旱、沙尘、雾霾、雷电各具研究谱系与预警体系。</li><br><li>灾害性天气预警从"现象预报"走向"影响预报与风险服务"。</li><br><br>

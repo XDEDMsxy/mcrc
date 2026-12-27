@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件2：1954年7月至1956年4月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件2：1954年7月至1956年4月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1954年7月至1956年4月；持续22个月；峰值出现在1955年10月；峰值强度-1.7℃；强度等级：中等；空间类型：东部型。该事件是<span style="color:#ff4444">持续22个月的长周期拉尼娜，与1954年长江特大洪水、1954至1955年极寒冬季直接相关</span>。<br><br><h4 id="sec_2">发展过程</h4>1954年夏季，赤道东太平洋海温快速转冷，7月越过阈值，事件持续发展，1955年10月达到-1.7℃峰值，1956年4月结束。全程22个月，横跨1954至1956三个年份，是50年代影响最深远的一次拉尼娜事件。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常显著增强，沃克环流加强，冷水上翻旺盛，赤道东太平洋海温持续偏低。遥相关波列稳定存在，对东亚冬季风、西太平洋副高产生持续调制：冬季风偏强、副高偏弱偏东，冷空气活动频繁。<br><br><h4 id="sec_4">全球影响</h4>1.东南亚、印度尼西亚、澳大利亚北部大范围多雨，局地严重洪涝；<br>2.南美秘鲁沿岸偏干，渔场增产；<br>3.非洲之角、东非降水偏少；<br>4.大西洋飓风季活跃。<br>本次事件全球影响以热带西太平洋多雨与部分地区干旱并存为特征。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff2222">1954年夏季长江流域发生特大洪水</span>，，当年江淮梅雨异常偏强、持续超长，长江全流域大洪水，为20世纪长江最严重洪涝之一，受灾人口与农田损失巨大；<br>2.<span style="color:#ff2222">1954年冬天是我国拉尼娜影响年份中最冷的冬季，气温比常年偏低2.95℃</span>，全国大部严寒，南方多地极端低温；<br>3.1955年冬季东北、华北气温持续偏低，冷冬延续；<br>4.1955年夏季北方部分流域降水偏多。<br>本次事件在我国形成了“特大洪水+极寒冬季”的双重极端组合，是拉尼娜影响中国的标志性事件。<br><br><h4 id="sec_6">历史意义</h4>1954年长江洪水与1954年极寒冬季共同构成我国气候灾害史上的里程碑案例，直接推动了我国防汛体系与冬季防灾体系的建设。该事件也是研究“长周期拉尼娜，东亚冬季风，夏季梅雨”链条的经典样本。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步展开：1954年长江特大洪水中，长江中下游干流与湖泊水位全面超历史纪录，汉口站最高水位29.73米，为1860年以来最高，荆江分洪区多次启用，安徽、湖北、湖南、江西等省受灾严重，受灾人口与农田损失巨大，是20世纪长江最严重的全流域洪水之一；该年梅雨期异常偏长、雨带长期停滞于长江流域，与拉尼娜背景下副高偏弱偏东、夏季风偏强北上的配置密切相关。<br>1954年极寒冬季展开：1954年冬天全国大部气温大幅偏低，比常年偏低约2.95℃，是拉尼娜影响年份中最冷的冬季；南方多地出现极端低温，部分河流封冻，北方严寒持续，对越冬作物与居民生活造成严重影响。<br>海洋与生态影响：冷水上翻持续旺盛，秘鲁渔场连续丰收；全球海温在1954至1956年处于偏冷状态。<br>历史意义补充：1954年长江洪水与1954年极寒冬共同推动我国防洪与防寒体系建设，该事件也是研究长周期拉尼娜（22个月）对东亚夏季风与冬季风“双重调制”的经典样本。<br><br></div>
 </div>

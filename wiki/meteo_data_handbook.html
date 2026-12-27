@@ -17,6 +17,39 @@
 </script>
 <title>第一章 手册定位与学习路径｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 手册定位与学习路径</b></h3><br><br><h4 id="sec_1">为什么需要一本"实战"手册</h4><br><li>理论手册（如数值预报手册 nwp.txt）讲模式的物理基础、差分格式、同化、参数化，帮助理解"预报是怎么算出来的"。</li><br><li>实战手册（本文）讲"预报产品摆在面前怎么读、原始数据去哪里拿、不同机构结论不一致时怎么办"，解决"看得懂图、读得懂数、判得准不确定性"。</li><br><li>二者关系：理论是骨架，实战是血肉；先看理论知道模式有误差，再学实战学会从产品里辨认误差与可信区间。</li><br><li>适用人群：进阶气象爱好者、学生、需自行解读预报的一线人员（如户外、农业、通航）。</li><br><h4 id="sec_2">读者前置知识</h4><br><li>能看懂地面天气图（等压线、锋面、槽脊、气压系统）。</li><br><li>理解基本物理量：高度场、温度场、风场、相对湿度、垂直速度、涡度。</li><br><li>知道数值预报的基本概念：初始场、模式、分辨率、预报时效（T+0 ~ T+xxx）。</li><br><li>若以上不熟，建议先读天气学（synoptic.txt）与数值预报（nwp.txt）再回到本文。</li><br><h4 id="sec_3">学习路径建议</h4><br><li>第一步：学会找数据（第二章）——知道官方/权威渠道，建立自己的"数据源清单"。</li><br><li>第二步：读懂文本产品（第三章）——报文、格点预报、文字预报是结构化、可检索的。</li><br><li>第三步：读懂图形产品（第四章）——等压面图、剖面、卫星、雷达、集合。</li><br><li>第四步：学会比较与判断（第五章）——多机构、多成员、不确定性表达。</li><br><li>第五步：专题实战（第六章台风、第七章强对流、第八章季节/长期）——把前四步组合应用。</li><br><h4 id="sec_4">手册使用约定</h4><br><li>本文给出的网址、机构简称均为示例与指引，实际以各机构最新官网为准。</li><br><li>文中"推荐""优先"是基于爱好者可访问性、数据开放程度与可靠性的一般建议，不构成唯一标准。</li><br><li>涉及台风/警报类内容，一律以本国官方气象主管机构发布为准（中国大陆以 CMA 为准）。</li><br>
 <h3 id="sec_5"><b>第二章 数据获取：权威渠道与开放数据</b></h3><br><br><h4 id="sec_6">官方气象机构（一级来源）</h4><br><li>中国气象局（CMA）：天气图、格点预报、数值产品、预警、气候监测；通过 CMA 官网及各省/市气象局、气象数据服务平台获取。</li><br><li>日本气象厅（JMA）：东亚天气图、台风预报（RSMC Tokyo）、全球模式 GSM、区域模式 MSM；对外提供 JMA 网页与 GRIB 产品。</li><br><li>美国 NOAA/NWS/NCEP：GFS、NAM、HRRR、RAP、全球再分析、卫星与雷达；NCEI 存归档数据。</li><br><li>ECMWF（欧洲中期天气预报中心）：IFS/HRES、ENS 集合、ERA5 再分析；通过 ecCharts、Web API（需注册）获取。</li><br><li>韩国气象厅（KMA）、印度气象局（IMD）、澳大利亚 BOM、UKMO（英国）、Météo-France：各自区域权威产品。</li><br><li>原则：预报与警报以"本国/本海域主管机构"为最终依据；国际机构用于参考与对比。</li><br><h4 id="sec_7">报文类数据（文本化产品）</h4><br><li>地面天气图报文（SYNOP / 陆地站报告）：站号、时间、风向风速、能见度、天气现象、云、温度露点、气压及变压。</li><br><li>高空报文（TEMP / 探空）：各标准等压面温度、露点、风向风速，可计算 CAPE、CIN、风切变等。</li><br><li>航空气象报文（METAR / TAF / SIGMET / AIRMET）：机场实况、终端区预报、重要气象情报；爱好者可借此学标准编码。</li><br><li>海洋与浮标报文（BUOY / SHIP / 船舶报）：海表温度、风、浪、气压，对台风与海气相互作用重要。</li><br><li>台风报文（见第六章）：JTWC、JMA、CMA、JMA/RSSMC 的定位与预报报文。</li><br><h4 id="sec_8">格点与再分析数据</h4><br><li>再分析：ERA5（ECMWF，1950-至今）、NCEP/NCAR Reanalysis（1948-）、CRA（CMA）、JRA-55（日本）；适合气候态、诊断、验证。</li><br><li>模式分析场（Analysis）：ECMWF HRES 分析、GFS 分析、CMA 全球/区域分析；代表"当前时刻最优估计"。</li><br><li>常用格式：GRIB（GRIB1/GRIB2，气象格点主流）、NetCDF（科研通用）、CSV/文本（站点）。</li><br><li>获取工具：官方 Web API、数据服务 FTP/HTTP、Python（cfgrib、xarray、pandas）、Panoply/GrADS 可视化。</li><br><h4 id="sec_9">卫星、雷达与实况站网</h4><br><li>卫星：FY（中国）、Himawari（日本）、GOES（美国）、MSG/Metop（欧洲）；提供云图、水汽、海温、风场（散射计）、大气廓线。</li><br><li>天气雷达：中国 CINRAD/SA/SB 等组网、美国 NEXRAD、欧洲 OPERA；基本反射率、径向速度、差分反射率（双偏振）。</li><br><li>地面站实况：自动站网（温度、降水、风、气压）、雨量站、雷电定位、能见度、路面状态。</li><br><li>资料特点：卫星/雷达时空分辨率高但存在盲区与反演误差，需与地面观测交叉验证。</li><br><h4 id="sec_10">数据获取的通行原则</h4><br><li>权威优先：预报/预警看官方，研究/回溯看再分析，实况看业务站网。</li><br><li>留档可追溯：记录数据来源、时间（UTC 与本地）、版本/批次，便于复盘。</li><br><li>尊重许可：注意数据使用条款、商业限制与非商业化约定。</li><br><li>多源交叉：单站异常/单模式偏差常见，关键结论至少两源印证。</li><br>

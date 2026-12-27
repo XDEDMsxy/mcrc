@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件19：2014年10月至2016年4月（超强事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件19：2014年10月至2016年4月（超强事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2014年10月至2016年4月；持续19个月；峰值出现在2015年12月；峰值强度2.8℃；强度等级：超强；空间类型：东部型。该事件是<span style="color:#ff2222">迄今有记录以来强度最高、持续时间最长的厄尔尼诺事件</span>，也是全球变暖背景下ENSO影响的标志性事件。<br><br><h4 id="sec_2">发展过程</h4>2014年秋季，赤道东太平洋海温越过阈值，事件形成后经历2014至2015年冬季的反复震荡，2015年春夏再度快速发展，2015年12月达到2.8℃的历史峰值，2016年4月结束。全程19个月，为历次事件之最；峰值2.8℃刷新1982至1983、1997至1998事件保持的2.7℃纪录，成为“史上最强厄尔尼诺”。<br><br><h4 id="sec_3">环流与海气特征</h4>本次事件兼具东部型特征，暖异常深厚且覆盖范围广，赤道东太平洋海温距平多次突破3℃。事件期间沃克环流大幅减弱，全球遥相关波列持续强烈，与全球变暖背景叠加，使2015至2016年全球气温连续刷新纪录。研究还显示，本次事件的峰值强度与持续时间受到前期太平洋年代际变率与全球增暖背景的调制。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff2222">2015年、2016年相继创下当时有记录以来全球最暖纪录</span>；<br>2.<span style="color:#ff4444">2015年10月印度尼西亚烟霾如“世界末日”般笼罩，超过13.5万人感染呼吸道疾病</span>，民航大面积延误、学校停课；<br>3.<span style="color:#ff8822">智利阿塔卡马沙漠，，400多年无雨之地，2015年10月罕见暴雨成“花海”</span>；<br>4.印度2015至2016年遭遇严重热浪与干旱，多地区农作物绝收、用水危机；<br>5.东非、埃塞俄比亚严重干旱，粮食安全危机；<br>6.南美秘鲁等地暴雨洪涝；<br>7.2016年全球发生第三次大规模珊瑚白化事件。<br>该事件在全球范围内制造了高温、干旱、洪水、珊瑚白化等多类型极端事件。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff4444">2016年汛期南方出现20次区域性暴雨过程，为历史同期最多</span>，主要江河水位高于1998年同期；<br>2.2016年南北洪涝并发，长江中下游出现“暴力梅”，武汉等城市严重内涝；<br>3.<span style="color:#ff8822">江西2016年39条河流超警戒水位，昌江、修河洪水列历史第2位</span>，部分支流发生超历史大洪水；<br>4.2015至2016年冬季全国大部偏暖，南方冬季多雨；<br>5.<span style="color:#ff8822">2016年西北太平洋台风生成数较常年明显偏少</span>，符合厄尔尼诺次年台风偏少规律。<br>本次事件再次完整呈现“暖冬+次年长江流域大涝+台风偏少”的典型中国响应。<br><br><h4 id="sec_6">历史意义</h4>作为迄今最强的厄尔尼诺，该事件深度检验了全球ENSO预报与灾害防御体系，也为研究全球变暖背景下超强事件的放大效应提供了最重要样本。其对2016年长江洪涝的影响，与1998年一起构成我国防汛史上“超强厄尔尼诺次年”的两大教科书案例。<br><br></div>
 </div>

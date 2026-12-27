@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件18：2009年6月至2010年4月（中等事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件18：2009年6月至2010年4月（中等事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2009年6月至2010年4月；持续11个月；峰值出现在2009年12月；峰值强度1.7℃；强度等级：中等；空间类型：中部型。该事件是2009至2010年全球多区域极端气候的重要背景，也是<span style="color:#ff8822">与随后2010至2011强拉尼娜构成快速转换的著名组合</span>。<br><br><h4 id="sec_2">发展过程</h4>2009年6月，赤道中太平洋海温越过阈值，12月达1.7℃峰值，2010年4月结束。暖中心位于中太平洋，属典型中部型事件。事件在2009年秋季快速发展、冬季达峰，峰值期恰逢2009至2010年北半球冬季。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型事件对流活动在中太平洋增强，遥相关波列对南美北部、澳大利亚、东亚均有影响。事件期间西太平洋副高偏强偏西，东亚冬季风偏弱，是2009至2010年冬季我国偏暖的重要背景。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff8822">2009至2010年南美洲亚马孙地区发生严重干旱</span>，多国河流水位创历史新低，森林火灾频发；<br>2.澳大利亚2009年遭遇高温干旱（当年2月“黑色星期六”山林大火的气候背景之一）；<br>3.印度季风偏弱，南亚降水不足；<br>4.非洲之角降水偏少。<br>本次事件以亚马孙干旱与澳大利亚高温干旱为最显著影响。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">2009年秋季我国南方出现大范围秋冬连旱</span>，，湖南、江西、广西等地水库告急，为历史著名秋冬旱；<br>2.2009至2010年冬季全国大部偏暖；<br>3.事件衰减期与2010年拉尼娜发展期衔接，2010年汛期我国南方出现多轮强降水、多流域超警（如2010年长江中下游及华南暴雨洪涝）。<br>总体呈现“秋冬旱+暖冬+次年汛期多雨”的典型链条。<br><br><h4 id="sec_6">历史意义</h4>2009至2010事件与随后拉尼娜的快速转换，为研究“中部型厄尔尼诺，拉尼娜转换期”中国汛期降水跳变提供了样本。同时，该事件也是2000年代ENSO业务预报能力提升后的重要验证个例。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步细化：2009年秋季我国南方大范围秋冬连旱中，湖南、江西、广西、贵州等地降水量创历史同期新低，水库蓄水严重不足，城乡供水紧张、农业受灾，为历史著名秋冬连旱事件；2010年汛期，南方多轮强降水导致长江中下游、华南多流域超警，江西、福建、广东等地出现严重洪涝，与事件衰减期副高异常及暖湿水汽输送增强有关。<br>全球影响补充：2009至2010年亚马孙干旱中，巴西、秘鲁等地河流水位创数十年新低，森林火灾频发，雨林生态受到严重冲击；澳大利亚2009年高温干旱与当年2月“黑色星期六”山林大火密切相关，该大火造成重大人员伤亡与财产损失，是澳大利亚史上最严重的山火事件之一；印度季风偏弱，南亚降水不足。<br>机制细节：中部型事件对副高与热带辐合带（ITCZ）的调制，使南美北部、澳大利亚等地出现异常下沉气流，是干旱形成的直接环流背景。<br>海洋与生态影响：中太平洋珊瑚礁出现白化；亚马孙流域生态系统受干旱冲击明显。<br>历史意义：该事件与随后2010至2011强拉尼娜的快速转换，为研究中部型厄尔尼诺，拉尼娜转换期的全球与我国气候响应提供了重要样本，也是2000年代ENSO预报能力提升后的验证个例。<br><br></div>
 </div>

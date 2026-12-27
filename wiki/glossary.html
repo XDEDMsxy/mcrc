@@ -17,6 +17,39 @@
 </script>
 <title>手册使用说明｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>手册使用说明</b></h3><br>本手册不提供简单定义，而是提供“判读逻辑”。<br><br>阅读官方产品时，重点不在于“这个词什么意思”，而在于“为什么报文要写这个词”。<br><br>所有术语解释均围绕“如何从产品反推天气实况与预报逻辑”展开。<br><br>语法自2026-08-22起永久冻结。<br><br>
 <h3 id="sec_1"><b>第一章 大气物理与热力学基础（公式级深度）</b></h3><br><br><h4 id="sec_2">位势高度（Geopotential Height, gpm）</h4><br><li>物理本质：单位质量空气从海平面抬升到某一高度所需做的功，Φ = gz，单位位势米（gpm）。与几何高度h的关系：gpm = (g/9.80665)·h，消除了纬度与重力变化影响。</li><br><li>业务用法：500hPa位势高度是天气图核心，用于识别槽脊、阻塞高压。5880gpm线（588线）代表副热带高压强控制区；5520gpm线代表强冷空气南下。</li><br><li>判读误区：位势高度≠海拔高度，两者差值在高纬或高原可达数十米；位势高度场是等压面分析，不是等高面。</li><br><li>公式记忆：Φ(p) = -R_d ∫(T_v/p) dp （从p到p0积分），T_v为虚温。</li><br><li>联动手册：(详见nwp.txt 初始场分析)、(详见cloudmap.txt 高空槽脊判读)</li><br><br><h4 id="sec_3">相当位温（Equivalent Potential Temperature, θe）</h4><br><li>物理本质：空气块绝热抬升到凝结、全部水汽凝结释放潜热后再干绝热下降到1000hPa时的温度，θe = θ exp[L_v q_s / (c_p T)]，综合表征温度与湿度。</li><br><li>业务用法：θe高值区（&gt;340K）对应暖湿空气（如季风涌）；θe梯度大值区（&gt;4K/100km）对应能量锋区，是强对流触发带。</li><br><li>判读误区：θe高不代表一定降水，需配合抬升条件；θe低不代表干燥，可能是冷空气（冷且干）。</li><br><li>公式记忆：θe ≈ θ exp(0.608q) （近似式，q为比湿）。</li><br><li>联动手册：(详见severe_convection.txt 能量条件)、(详见boundary_layer.txt 湿层厚度)</li><br><br><h4 id="sec_4">假相当位温（Pseudo-Equivalent Potential Temperature, θse）</h4><br><li>物理本质：在相当位温基础上，假设凝结潜热在抬升过程中立即释放并加热空气，θse = θ exp[L_v q_s / (c_p T)]，q_s为饱和比湿。</li><br><li>业务用法：θse垂直梯度（∂θse/∂p）判断对流不稳定：∂θse/∂p&lt;0为对流不稳定，利于强对流；∂θse/∂p&gt;0为对流稳定。θse平流判断气团变性。</li><br><li>判读误区：θse与θe数值接近，但物理假设不同，强对流分析优先用θse；θse对q_s敏感，需准确湿度场。</li><br><li>公式记忆：∂θse/∂p ≈ (R_d/c_p)·(θse/T)·(∂T/∂p - Γ_d) （Γ_d为干绝热直减率）。</li><br><li>联动手册：(详见nwp.txt 对流参数化)、(详见severe_convection.txt 对流抑制)</li><br><br><h4 id="sec_5">对流有效位能（CAPE, Convective Available Potential Energy）</h4><br><li>物理本质：气块从自由对流高度（LFC）到平衡高度（EL）克服浮力做功的积分，CAPE = ∫(R_d(T_v_parcel - T_v_env)/p) dlnp，单位J/kg，表征大气对流潜在能量。</li><br><li>业务用法：CAPE&gt;1000J/kg利于对流；&gt;2500J/kg利于强对流；&gt;3500J/kg利于超级单体/龙卷。CAPE与CIN配合判断对流爆发潜力。</li><br><li>判读误区：CAPE高不代表一定出对流，需配合抬升触发机制（锋面、地形、急流）；CAPE低（&lt;500J/kg）也可能因高湿度或强抬升出现强对流（如暖云暴雨）。</li><br><li>公式记忆：CAPE = ∫_{LFC}^{EL} g (T_v_parcel - T_v_env)/T_v_env dz （垂直积分形式）。</li><br><li>联动手册：(详见severe_convection.txt 雷暴潜势)、(详见nwp.txt 对流参数化)</li><br><br><h4 id="sec_6">对流抑制能量（CIN, Convective Inhibition）</h4><br><li>物理本质：气块从地面抬升到自由对流高度所需克服的负浮力积分，CIN = -∫_{SFC}^{LFC} g (T_v_parcel - T_v_env)/T_v_env dz，单位J/kg，表征对流启动阻力。</li><br><li>业务用法：CIN&gt;50J/kg显著抑制对流；CIN&lt;25J/kg对流易触发。CIN与CAPE比值（CIN/CAPE）判断对流爆发阈值。</li><br><li>判读误区：CIN高时，若白天加热或动力抬升强，仍可能突破抑制爆发对流；CIN低不代表对流一定发生，可能缺乏水汽。</li><br><li>联动手册：(详见severe_convection.txt 对流触发)、(详见boundary_layer.txt 抬升机制)</li><br><br><h4 id="sec_7">抬升凝结高度（LCL, Lifting Condensation Level）</h4><br><li>物理本质：气块干绝热抬升到水汽饱和时的高度，LCL = T - (T - Td)/Γ，Γ为湿绝热直减率近似。近似公式：LCL ≈ 125(T - Td)，单位m。</li><br><li>业务用法：LCL低（&lt;1000m）利于深厚对流；LCL高（&gt;2000m）云底高，对流受限。LCL与LFC差值判断对流启动难度。</li><br><li>判读误区：LCL≠云顶，仅代表云底；云顶由对流上限决定；LCL受地面温湿影响大。</li><br><li>联动手册：(详见cloudmap.txt 云底高度)、(详见severe_convection.txt 对流云发展)</li><br><br><h4 id="sec_8">自由对流高度（LFC, Level of Free Convection）</h4><br><li>物理本质：气块抬升到超过环境温度、获得正浮力开始自发上升的高度。</li><br><li>业务用法：LFC低（接近LCL）对流易爆发；LFC高对流难启动。LFC与EL差值决定CAPE大小。</li><br><li>判读误区：LFC存在不代表对流一定发生，需气块能到达该高度；LFC受环境温湿廓线影响大。</li><br><li>联动手册：(详见severe_convection.txt 对流爆发)、(详见nwp.txt 浮力计算)</li><br><br><h4 id="sec_9">平衡高度（EL, Equilibrium Level）</h4><br><li>物理本质：气块上升过程中温度再次等于环境温度的高度，近似云顶高度。</li><br><li>业务用法：EL高（&gt;10km）利于深对流；EL低（&lt;6km）对流浅薄。强对流可穿透EL形成上冲云顶（OV）。</li><br><li>判读误区：EL受对流强度影响，强对流可穿透EL；EL是理论值，实际云顶可能更高。</li><br><li>联动手册：(详见cloudmap.txt TBB云顶高度)、(详见radar.txt 回波顶高)</li><br><br><h4 id="sec_10">下沉对流有效位能（DCAPE, Downdraft CAPE）</h4><br><li>物理本质：气块从自由下沉高度到地面的负浮力积分，表征下沉气流强度，DCAPE = ∫ g (T_v_env - T_v_parcel)/T_v_env dz。</li><br><li>业务用法：DCAPE&gt;1000J/kg利于强下击暴流；&gt;1500J/kg极端大风风险。与CAPE配合判断对流风暴类型。</li><br><li>判读误区：DCAPE高不代表一定出现下击暴流，需配合干层与蒸发冷却；DCAPE低不代表无大风，可能由阵风锋导致。</li><br><li>联动手册：(详见severe_convection.txt 雷暴大风)、(详见aviation_meteorology.txt 微下击暴流)</li><br><br><h4 id="sec_11">螺旋度（Helicity）</h4><br><li>物理本质：风速切变与涡度点积的体积分，H = ∫(v·ω)dV，单位m²/s²，表征环境风场将水平涡度转化为垂直涡度的能力。</li><br><li>业务用法：0-3km风暴相对螺旋度&gt;150m²/s²利于超级单体；&gt;300m²/s²利于龙卷。与CAPE配合计算能量螺旋度（EHI）。</li><br><li>判读误区：螺旋度高仅代表环境有利，需配合CAPE等能量条件；低螺旋度也可能因局地强抬升出现强对流。</li><br><li>公式记忆：EHI = (CAPE·Helicity)/160000 （经验公式，判断超级单体概率）。</li><br><li>联动手册：(详见severe_convection.txt 中气旋)、(详见radar.txt 速度场旋转)</li><br><br>

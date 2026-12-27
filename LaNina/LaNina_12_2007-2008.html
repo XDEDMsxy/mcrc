@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件12：2007年8月至2008年5月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件12：2007年8月至2008年5月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2007年8月至2008年5月；持续10个月；峰值出现在2008年1月；峰值强度-1.7℃；强度等级：中等；空间类型：东部型。该事件是<span style="color:#ff2222">与2008年初我国南方低温雨雪冰冻灾害直接相关的标志性拉尼娜</span>。<br><br><h4 id="sec_2">发展过程</h4>2007年夏末，赤道东太平洋海温转冷，8月越过阈值，2008年1月达-1.7℃峰值，2008年5月结束。峰值期恰逢2008年1至2月我国南方极端低温雨雪冰冻灾害最严重时段。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常增强，沃克环流加强，遥相关波列清晰。事件期间东亚冬季风异常偏强，冷空气活动频繁且强度大；同时南方暖湿气流活跃，冷暖空气在江南、华南持续交汇，形成大范围持续低温雨雪冰冻的环流配置。<br><br><h4 id="sec_4">全球影响</h4>1.东南亚、澳大利亚北部降水偏多；<br>2.南美沿岸偏干；<br>3.非洲之角干旱；<br>4.大西洋飓风季活跃。<br>本次事件全球影响以典型拉尼娜格局为主。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff2222">2008年1至2月我国南方发生大范围低温雨雪冰冻灾害</span>，，贵州、湖南、江西、广西等省区电网受损、交通中断、农作物大面积受灾，为历史罕见的极端冰冻灾害；<br>2.2007至2008年冬季全国大部气温偏低，南方阶段性极端严寒；<br>3.2008年夏季北方部分流域降水偏多。<br>该事件是拉尼娜年冬季极端灾害影响我国的标志性案例。<br><br><h4 id="sec_6">历史意义</h4>2008年初南方冰冻灾害直接推动了我国低温雨雪冰冻灾害防御体系的全面升级，该事件也因此成为拉尼娜研究、灾害防御与应急管理领域的里程碑案例。<br><br><h4 id="sec_7">补充详析</h4>2008年初冰冻灾害机制展开：2008年1至2月，拉尼娜峰值期与北方强冷空气频繁南下、南方暖湿气流持续活跃相叠加，冷暖空气在江南、华南长期对峙，形成大范围持续低温、雨凇、冻雨与暴雪天气；贵州、湖南、江西、广西等地电线积冰厚度破历史纪录，电网大面积倒塔断线，京广线等交通大动脉受阻，返乡旅客滞留，农作物与林木受灾严重，为历史罕见的极端冰冻灾害。<br>对我国影响补充：2007年冬季北方气温偏低，2008年1月南方气温较常年偏低4℃以上；2008年夏季北方部分流域降水偏多，南方汛情总体平稳。<br>全球影响细化：东南亚、澳大利亚北部降水偏多；南美沿岸偏干；非洲之角干旱；大西洋飓风季活跃。<br>海洋与生态影响：秘鲁渔场丰产；全球海温偏低。<br>历史意义：2008年初南方冰冻灾害直接推动我国低温雨雪冰冻灾害防御体系、电网抗冰标准与应急管理机制全面升级，该事件因此成为拉尼娜研究、灾害防御与公共应急管理领域的里程碑案例，也是“拉尼娜年冬季偏冷且灾害风险高”规律的代表性验证。<br><br></div>
 </div>

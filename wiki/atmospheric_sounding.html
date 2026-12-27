@@ -17,6 +17,39 @@
 </script>
 <title>第一章 大气探测学基础｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 大气探测学基础</b></h3><br><br><h4 id="sec_1">探测学基本任务</h4><li>获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。</li><li>获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。</li><li>获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、冰雪覆盖、地形。</li><li>为数值预报提供初始场<span style="color:#1d4ed8">初始场</span>（通过资料同化融合进背景场）。</li><br><h4 id="sec_2">观测误差与质量</h4><li>仪器误差：传感器精度限制（如温度表±0.1℃、气压表±0.1hPa）。</li><li>代表性误差：单点观测代表一定空间范围，地形/下垫面不均导致代表性不足。</li><li>时间误差：观测采样频率有限，快速变化过程（如雷暴、阵风）可能漏采。</li><li>质量控制(QC)：气候资料需经 QC 流程（如范围检查、阶跃检查、内部一致性检查、邻站对比）剔除可疑值。</li><br><h4 id="sec_3">观测网与分辨率</h4><li>全球观测网：WMO 全球观测系统(GOS)，含地面站、探空站、飞机报、船舶报、卫星。</li><li>区域观测网：国家气象站网（如中国气象站网 CMA）、区域雷达/卫星覆盖。</li><li>空间分辨率：地面站间距数十公里（平原密、高原/海洋疏）；探空站全球约 800+ 个，间距数百至千公里。</li><li>时间分辨率：地面自动站通常 1 分钟~1 小时；探空每日 2 次（00Z/12Z）；雷达/卫星近实时（数分钟至 1 小时）。</li><br>
 <h3 id="sec_4"><b>第二章 地面气象观测</b></h3><br><br><h4 id="sec_5">地面气象站分类</h4><li>基准站：长期稳定、资料均一性好，用于气候序列与基准气候态计算。</li><li>基本站：区域骨干站，观测项目较全，用于天气图与区域分析。</li><li>一般站：补充空间密度，侧重降水量/气温等基本要素。</li><li>自动气象站(AWS)：自动化采集、远程传输，构成现代地面站网主体。</li><br><h4 id="sec_6">基本要素观测仪器</h4><li>气温：百叶箱干球温度表（防辐射、通风）、自动站铂电阻温度计（Pt100，精度±0.1℃）。</li><li>最高气温/最低气温：最高温度表（倒置酒精柱）、最低温度表（酒精柱+游标）；自动站由采样记录极值。</li><li>气压：水银气压表（福丁式/寇乌式，精度±0.1hPa）、空盒气压表/振筒式气压传感器（自动站）。</li><li>湿度：干湿球温度表（通风干湿表，计算相对湿度）、毛发湿度表、电容式湿度传感器（自动站）。</li><li>风：风杯风速计（旋转计数）、风向标（指向）、超声风仪（三维风速，无机械惯性）。</li><li>降水：翻斗式雨量计（每 0.1/0.2/0.5mm 翻斗计数）、称重式雨量计（防冻，可测雪）、雨量筒（人工观测）。</li><li>日照：康培尔-斯托克斯日照计（聚焦灼烧记录）、光电式日照传感器。</li><li>能见度：透射/散射能见度仪、前向散射仪（FSI）、天气现象仪（自动识别雾/霾/雪/冰雹）。</li><li>天气现象：天气现象仪（基于光学/图像识别）、自动天气现象观测系统（AWOS）。</li><br><h4 id="sec_7">地面观测规范</h4><li>观测时次：气象观测标准时次（如每日 24 次/每小时）、气候观测（每日 4 次/6 次）。</li><li>百叶箱：距地 1.25~1.5m，白色通风，防止太阳直射与降水进入。</li><li>观测场：平坦开阔、避开障碍物（如建筑物、树木），符合 WMO/国家规范。</li><li>参考规范：<span style="color:#1d4ed8">QX/T 气象观测规范系列</span>；<span style="color:#1d4ed8">中国气象局地面气象观测规范</span>。</li><br><h4 id="sec_8">地面观测与天气学/气候学联动</h4><li>地面天气图：等压线、温度、风向风速、变压、天气现象，是天气学分析基础。</li><li>气候序列：长期均一化地面观测构成气候态（如 1991-2020 气候平均）。</li><li>与 radar.txt/cloudmap.txt 联动：地面降水/风场与雷达 dBZ、卫星云图叠加分析。</li><br>

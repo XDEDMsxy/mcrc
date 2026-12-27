@@ -17,6 +17,39 @@
 </script>
 <title>2026年09月28日公告｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>2026年09月28日公告</b></h3><br><h4 id="sec_1">总第四期 2026年第四期</h4><br><h4 id="sec_2">“MCRC脉创气象研究中心”更名为“MCRC脉创气象研究基地”的公告</h4><br><br>各位访问MCRC的气象爱好者：<br><br><br>感谢大家一直以来对本站的关注与支持。今天这份公告，需要向大家说明一项关于本站名称调整的重要决定：即日起，“MCRC脉创气象研究基地”将正式更名为“MCRC脉创气象研究基地”。<br><br><br>关于此次更名的具体原因，我们想在此坦诚地向各位做一次详细的解释。<br><br><br>自建站以来，我们致力于整理、分享气象领域的基础知识与学习资料。但在运营过程中，我们发现“研究中心”这一称呼，容易给部分首次到访的访客带来误解。许多朋友看到“中心”二字，会潜意识地认为本站是一个官方气象机构，或者是某个具备官方背景、有实体编制、能够发布权威预报的组织。<br><br><br>然而，事实并非如此。MCRC 自始至终都是一个由气象爱好者（且主要是由一名初中生）自发搭建、独立维护的个人开源科普项目。我们没有任何官方背景，没有专业的业务编制，也不具备发布官方预警和预报的资质。为了消除误解，更准确地澄清本站的非官方爱好者定位，我们决定作出此次更名。<br><br><br>选择“基地”一词，是因为它更契合我们的本质。它不是高高在上的权威机构，而是属于我们气象爱好者的“大本营”与“观测站”。它代表着扎根、纯粹与探索的泥土气，代表着一群普通人仰望天空、记录天气的初心。虽然从“中心”变成了“基地”，但我们仰望天空的姿态和认真记录天气的初衷，从未改变。<br><br><br>在此，我们也向各位爱好者承诺，本次更名不会改变任何实质内容：<br><br><br>✅ 更名仅涉及名称变更。本站“纯文本驱动、极简克制、非官方、无广告、永久免费”的建站理念绝不会改变。<br><br>✅ 全站197个知识库文件、气象研究文档、历年台风汇总、各类研究专题及自制工具，其内容与架构均保持原样，可正常浏览。<br><br>✅ 所有资料的“仅供参考、防灾以官方为准”的免责声明，依然是我们坚守的底线。<br><br>⏳ 此前因开学导致的更新节奏放缓承诺依然有效，我们将在课余时间继续校对、勘误，维护这份属于爱好者的数字档案。<br><br><br>我们非常理解此前名称带来的误会，也请大家谅解我们这次为了“正名”而做出的调整。希望通过这次澄清，能让更多气象爱好者在这里找到纯粹的归属感。<br><br><br>如有未及时修改“中心”为“基地”的位置，请通过邮箱给我们反馈（mcrcmeteo@outlook.com）。<br><br><br>感谢大家一直以来的关注、浏览与交流。<br><br><br>MCRC脉创气象研究基地<br><br>2026年9月28日<br><br><br></div>
 </div>

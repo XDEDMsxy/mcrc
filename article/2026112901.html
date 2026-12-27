@@ -17,6 +17,39 @@
 </script>
 <title>如果不再进行人为治理干预，黄河会不会最终稳定下来？｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>如果不再进行人为治理干预，黄河会不会最终稳定下来？</b></h3><br><h4 id="sec_1">编辑：气象喵探员 审核：薛定谔的猫 发布日期：2026年11月29日</h4><br><h4 id="sec_2">核心结论：最终能稳定，但不是人类想要的稳定</h4><br><span style="color:#b91c1c">那包要出大问题的，就算最终能稳定，也不是人类想要的稳定。</span><br><br>黄河的凶险相信大家是清楚的，历史上黄河有六次影响严重的大改道，每一次大改道对沿岸生物来说都是毁灭性打击。<br><br>直到上世纪，随着水利工程的运用，黄河才相对稳定下来，至少没有再次发生大改道、没有发生群死群伤。现在也才21世纪，就想着撤掉人为干预，其实为时过早。<br><br><br><h4 id="sec_3">所谓的「稳定」与「不再进行人为治理」各指的是什么？</h4><br>我认为回答这个问题还是有难度的，特别是「稳定」这个词，它在不同的语境中，含义可以是完全不同的。<br><br><span style="color:#15803d">大众理解的稳定</span>，是一条相对安分的河，主河道固定不动、河床不再抬高、堤坝再不出事、既不决口也不改道。<br><br>按照这个标准，现在的可以算是稳定的，但这份稳定大多是工程压出来的，是堤坝、险工、控导工程等人为干预手段一层层叠上去的，并不是黄河天生带来的稳定。<br><br>地貌学上的稳定，指的是系统进入一个可以长期重复的均衡状态，河流的比降、断面、输沙能力之间达成动态匹配。<br><br>同时遇到短期扰动时，可以自行回归到统计意义上的常态，这个意义上的稳定，它完全能允许河道发生迁移、改道。<br><br>它主要看的是一条河道的循环，是否是能够运行下来，是偏向于自然概念的，而不是问这条河道对人类的影响大不大，显然题主问题中所指的「稳定」指的是前者。<br><br>再说所谓的「不再进行人为治理干预」，我理解以及本回答实际运用的不治理，指的是一切人为干预全部归零。<br><br>不是少一点的问题，是全部都没有，不再岁修堤坝、不再巡查抢险、不再做水土保持，但原有的干预工程会保留。<br><br><span style="color:#1d4ed8">这么一看，问题很清楚了，在我们彻底撒手之后，黄河在工程尺度以及大众的理解上会迅速失稳，但在地貌学上依然维持稳定，只是这种稳定并不是我们想要的。</span><br><br><br><h4 id="sec_4">短期到中期：先失稳的是工程，终将决口改道</h4><br>在没有人为干预的自然状态下，黄河会发生哪些变动？<br><br><br>在短期到中期，也就是未来几十年到一两百年的时间里，最先出问题的这并不是河流本身，是维持现状的工程。<br><br>堤坝需要持续维护，渗漏、管涌、裂缝、动物巢穴等任何一处失守，在高水位下都有可能直接演变成严重的溃决。<br><br>在停止检修后，堤坝的可靠性会逐年下降，而河流仍在缓慢抬升，水位对堤坝的余量越来越小，风险会逐渐累积，可能几十年相安无事，也可能一场洪水就完蛋了。<br><br>水库的停摆也是有影响的，调水调沙的本质是人造洪峰，把淤在河床河库区的泥沙冲往海里，相当于给河道定期清洗。<br><br>一旦停止，泥沙重新全量下泄并就地淤积，河床抬升的速度会明显加快，原本被水库削平的洪峰变得更加陡峭，下游冲击更大，且水土保持，源头产沙就会回升。<br><br>情况大概是这样的，河床继续抬升，堤坝可靠性逐步下降，洪峰更陡峭，泥沙更多，最终在某场大洪水中决口改道。<br><br>历史上有很多案例，从先秦到民国，黄河发生的改道数以千计，向北夺海河，向南夺淮河，在黄河海平原上反复横扫。<br><br>这些在自然情景下其实并不能算是异常，毕竟对于黄河而言，安安静静是偶然，大闹特闹是常态，现在没有持续发作的原因，仅仅只是我们用人工手段把它压制住了。<br><br><br><h4 id="sec_5">长期千年尺度：摆动循环才是黄河的稳定态</h4><br>然后就是长期的千年乃至万年尺度，答案是毫无疑问的，在地貌学上它依然保持稳定，但同时它也会不断摆动。<br><br>黄淮海平原本来就是黄河搞的，它一次又一次决口、泛滥、改道，把泥沙一层层在华北平原上，把海岸线一点点往外推。<br><br>并在三角洲上弃旧河、开新河，新河道坡度更陡、输沙更顺，能安稳很长一段时间，之后随着淤积的发展，坡度又被逐步垫平，于是再次被迫发生大改道。<br><br>这是一个「淤积→抬升→改道→再淤积」的循环，对于黄河而言，循环本来就是它的稳定态，可以算是它的「工作」，可对于我们人类而言这就是灾难，会死人的那种。<br><br>所以我们可以看到，在没有人为干预的自然状态下，黄河的常态就是比较疯癫的，哪怕是存在弱人工干预的古代，发生不同程度的改道并引起灾难也是常有的事。<br><br>满打满算黄河也才稳定一百多年，现在就想着撤掉人工干预还是太早了。别说是现在，未来百年内能撤掉人工干预的概率依然不算大，除非哪一天大改道对人没有威胁。<br><br><br></div>
 </div>

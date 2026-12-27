@@ -17,6 +17,39 @@
 </script>
 <title>气象学发展史（一）远古至19世纪｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>气象学发展史（一）远古至19世纪</b></h3><br><br><h4 id="sec_1">阅读指南：如何使用本卷</h4><br><br><li>本卷是一部以<span style="color:#0f766e">气象学</span>为对象的通史性教科书，叙述范围从远古人类对天气的经验认知，一直延伸到人工智能气象时代的到来，时间跨度约五千年。</li><br><li>正文中嵌入了统一的颜色标注体系，帮助读者快速识别史实要素，请先熟悉下列图例。</li><br><br><li>颜色图例（全卷通用）</li><br><li><span style="color:#b91c1c">关键年代与日期</span>：出现于年份、日期、时长等时间信息处</li><br><li><span style="color:#1d4ed8">关键人物</span>：出现于对气象学有开创性贡献的人物姓名处</li><br><li><span style="color:#0f766e">核心概念与术语</span>：出现于学科核心概念、机制、理论名称处</li><br><li><span style="color:#9333ea">里程碑事件</span>：出现于改变气象学走向的重大事件、实验、发射、出版处</li><br><li><span style="color:#b45309">中国气象相关内容</span>：出现于中国气象史、中国机构、中国科学家相关叙述处</li><br><li><span style="color:#a16207">名言与引文</span>：出现于历史人物原话、经典著作引文处</li><br><br><li>使用提示</li><br><li>正文中出现的<span style="color:#0f766e">术语</span>标记可视为本卷的"概念词条"，前后文出现相同标记表示同一概念。</li><br><li>各章末尾均设有"本章要点"列表，供快速复习。</li><br><li>附录A为全卷大事年表，附录B为参考来源与延伸阅读链接。</li><br><br><h4 id="sec_2">总序：气象学是什么，它的历史为何值得读</h4><br><br><span style="color:#0f766e">气象学</span>是研究大气现象及其演变规律、并利用这些规律服务人类生产生活的科学。它横跨观测、理论、计算与预报四个层面，研究对象从一粒冰晶、一场雷暴，到绵延数万公里的行星尺度波动，再到以十年百年计的气候演变，尺度跨度之大在自然科学中少有匹敌。<br><br><br>要理解气象学的今天，必须先理解它如何从远古的占卜与经验中一步步走来。本卷认为，气象学的发展史可以概括为<span style="color:#9333ea">五次范式跃迁</span>：<br><br><br><li><span style="color:#0f766e">经验观察</span>：先民通过长期观察积累天气规律，形成物候、节气与天气谚语。</li><br><li><span style="color:#0f766e">仪器实测</span>：16—18世纪，温度计、气压计等仪器把"天气感觉"变成"可测量数据"。</li><br><li><span style="color:#0f766e">物理理论</span>：19—20世纪初，热力学、流体力学进入大气研究，气象学从描述走向解释。</li><br><li><span style="color:#0f766e">计算模拟</span>：20世纪中叶，电子计算机使数值天气预报成为可能，气象学成为一门"可计算的科学"。</li><br><li><span style="color:#0f766e">数据智能</span>：21世纪以来，卫星、雷达与人工智能共同把气象学推向数据驱动的新阶段。</li><br><br>这五次跃迁并非相互替代，而是层层叠加。今天的每一份天气预报，都同时承载着古老的物候智慧、17世纪的仪器、19世纪的锋面理论、20世纪的数值模式与21世纪的卫星数据。理解这条脉络，才能真正理解气象学。<br><br><br>本卷在叙述上坚持三个原则：其一，事实优先，所有年代、人物、事件均有公开史料依据；其二，机制优先，不仅讲"发生了什么"，更讲"为什么发生"；其三，人物优先，气象学史本质上是一代代观察者与思考者接力前行的历史，本卷将尽力还原他们的处境与贡献。<br><br><br><h4 id="sec_3">1.0 第一章导言：从"天气即命运"到"天气可解释"</h4><br><br>在科学诞生之前，天气对人类而言是一种既熟悉又神秘的力量。熟悉，因为每天的冷暖阴晴直接决定狩猎、农耕、航海的成败；神秘，因为其成因完全超出先民的认知。因此，几乎所有古代文明都经历了相似的发展路径：先是积累经验规律，然后把这些规律体系化，最后用神话与哲学去解释。<br><br><br>第一章将沿着这条路径，依次考察史前经验、美索不达米亚与埃及的记录、中国先秦至汉代的观象授时体系，以及古希腊罗马的哲学气象学。这一章的结论是：在<span style="color:#b91c1c">公元前350年</span>前后，亚里士多德把散落的气象知识第一次组织成"学科"，气象学的知识框架由此奠基，此后的两千年，人类基本上是在这个框架内添砖加瓦，直到观测仪器革命才真正突破它。<br><br><br>
 <h3 id="sec_4"><b>第一章 蒙昧与经验：远古至古典时代的气象认知</b></h3><br><br><h4 id="sec_5">1.1 史前人类的气象经验</h4><br><br>气象学最古老的形态不是理论，而是<span style="color:#0f766e">生存技能</span>。在文字诞生之前的漫长岁月里，人类依靠对天象与物候的观察来安排迁徙、采集与狩猎。<br><br><br><li>对季节的感知：原始人类通过太阳高度、昼夜长短、气温冷暖与动植物行为的周期性变化，建立最原始的"年"的概念。旧石器时代遗址中发现的骨刻计数符号，被认为是人类记录时间与季节的最早尝试之一。</li><br><li>对天气征兆的利用：云的变化、风的方向、动物的异常行为，都被先民用作短期天气判断的依据。这些经验虽然缺乏机制解释，却在长期的优胜劣汰中被证明具有相当的正确率，成为后世天气谚语的源头。</li><br><li>神话化的天气观：雷电、暴雨、干旱被普遍人格化为神祇，如古希腊的宙斯、北欧的托尔、中国的雷公电母。天气由"神意"主宰的观念，在很长时期内阻碍了人们对天气成因的科学探索，但也催生了祭祀与历法制度，客观上推动了系统观测。</li><br><br>本章要强调的一点是：经验不等于科学，但科学从不脱离经验。现代气象学的很多核心概念，如<span style="color:#0f766e">物候</span>、<span style="color:#0f766e">节气</span>、<span style="color:#0f766e">天气征兆</span>，都能在史前与上古经验中找到雏形。<br><br><br><h4 id="sec_6">1.2 美索不达米亚与埃及：最早的天气记录</h4><br><br>两河流域与尼罗河流域是最早进入文明社会的地区，也是最早留下系统性天气记录的地区。<br><br><br><li>美索不达米亚（今伊拉克一带）：苏美尔人与巴比伦人在<span style="color:#b91c1c">公元前2000年</span>前后的楔形文字泥板上，记录了降雨、风暴、冰雹、洪水等天气现象。这些记录常常与占卜结合，但其中包含的连续观测习惯，为后世气象记录提供了最早的范式。</li><br><li>古巴比伦的历法：巴比伦人建立了相当精确的阴阳历，并依据天象预测季节转换。他们注意到某些天象与季节天气之间的统计关联，虽然解释是占星式的，但"用先兆预测天气"的思路已经萌芽。</li><br><li>古埃及：尼罗河的定期泛滥直接决定了埃及农业的兴衰。埃及祭司通过观测天狼星偕日升来预报洪水到来的时间，这是古代最成功的长周期"天气预报"实践之一。埃及的降雨记录相对稀少，因为其国土大部分处于干旱气候带，但洪水记录的连续性堪称古代典范。</li><br><br>这些早期记录的意义在于：它们证明，早在气象学成为学科之前，人类已经懂得"用记录对抗遗忘，用规律对抗不确定"。这一朴素信念，正是整个气象科学的出发点。<br><br><br><h4 id="sec_7">1.3 中国先秦至汉代：观象授时与节气体系</h4><br><br>中国是古代气象经验最丰富、记录最系统的文明之一。中国气象学的古代传统，集中体现为<span style="color:#0f766e">观象授时</span>与<span style="color:#0f766e">物候历法</span>两大体系。<br><br><br><li>甲骨文中的天气记录：商代<span style="color:#b91c1c">约公元前14—前11世纪</span>的甲骨卜辞中，有大量关于雨、风、云、雷、虹、雹的记载，并出现了"大雨""小雨""骤雨"等分级描述，是现存最早的中文气象文字记录。甲骨文中还记录了连续十日的天气占卜，说明当时已存在类似"天气日记"的实践。</li><br><li>二十四节气的形成：二十四节气是中国古代气象智慧的集大成者。它萌芽于西周，成型于秦汉。《淮南子·天文训》（约<span style="color:#b91c1c">公元前139年</span>）已完整记载二十四节气名称。二十四节气以太阳黄经为基准，把一年的气候变化划分为二十四个节点，既是历法，也是农业气象预报，其科学性经受了两千年的实践检验。</li><br><li>物候体系的建立：中国先民很早就系统记录动植物随季节变化的现象，形成<span style="color:#0f766e">物候</span>体系。《夏小正》按月记载物候，《礼记·月令》与《吕氏春秋·十二纪》进一步把物候与政令、农事结合。汉代以后，官方与地方志中积累了海量的物候记录，这些记录在二十世纪成为竺可桢重建中国五千年气候史的关键证据。</li><br><li>天气解释的哲学化：先秦思想家尝试用<span style="color:#0f766e">阴阳五行</span>解释天气现象。《黄帝内经》把风、寒、暑、湿、燥、火归结为"六气"，董仲舒提出"天人感应"，虽然其中包含大量非科学成分，但"用统一的物质与运动解释天气"的理性精神，与古希腊气象学异曲同工。</li><br><li>观测制度的萌芽：汉代已设立太史令等官职负责天文历法观测，气象观测虽未独立成科，但为后世<span style="color:#b45309">官方气象记录制度</span>奠定了基础。</li><br><br>本章小结：到汉代为止，中国已经形成了世界上最早、最连续的气象与物候记录传统之一。这一传统在之后两千年中不断发展，使中国成为古代气象记录最丰富的国家，也为近代气象学传入中国后迅速本土化提供了深厚土壤。<br><br><br><h4 id="sec_8">1.4 古希腊与罗马：气象学的哲学奠基</h4><br><br>如果说中国传统的贡献在"记录"，那么古希腊传统的贡献则在"解释"。古希腊人第一次尝试用自然原因而非神意来解释天气，并把气象知识组织为一门学问。<br><br><br><li>前苏格拉底哲学家的自然解释：泰勒斯（约<span style="color:#b91c1c">公元前6世纪</span>）认为万物源于水，并用蒸发与凝结解释降雨；阿那克西米尼认为空气是万物的本原；恩培多克勒提出四元素说（火、气、水、土），成为后世解释天气的基本元素框架。</li><br><li>亚里士多德《气象学》（Meteorologica）：<span style="color:#1d4ed8">亚里士多德</span>在<span style="color:#b91c1c">约公元前350年</span>写成《气象学》，这是世界上第一部气象学专著。书中讨论了降水、风、云、雾、霜、虹、晕、雷电、地震等大气现象，提出"暖湿上升、冷干下沉"的循环模型，并试图用四种基本性质（热、冷、湿、干）的组合解释一切天气。尽管其内容大部分已被现代科学取代，但它确立了气象学的学科形态与研究范式，影响长达两千年。</li><br><li>泰奥弗拉斯托斯的天气征兆学：<span style="color:#1d4ed8">泰奥弗拉斯托斯</span>是亚里士多德的弟子，著有《论风》与《论天气征兆》。他系统收集了数百条天气征兆，如"月亮周围有晕，预示有雨"，开创了<span style="color:#0f766e">天气谚语学</span>的先河。这些征兆中的一部分被后世证明具有统计学意义。</li><br><li>罗马时代的综合：罗马学者继承了希腊传统。塞内加的《自然问题》讨论了雷电与风的成因；老普林尼的《自然史》汇编了包括天气征兆在内的大量自然知识。罗马人对实用气象（如航海风向）的重视，推动了风向观测的实践化。</li><br><li>局限与遗产：古希腊罗马气象学以思辨为主，缺乏定量观测，其解释体系常常错误，但它的两大遗产不可磨灭：其一，确立了"用自然解释自然"的理性原则；其二，建立了"气象学是一门独立学问"的学科意识。直到<span style="color:#b91c1c">17世纪</span>仪器革命之前，欧洲气象学始终在亚里士多德的框架内运行。</li><br><br><h4 id="sec_9">第一章 本章要点</h4><br><br><li>气象学起源于生存经验，经历"经验—记录—解释"三步演进。</li><br><li>美索不达米亚与埃及留下了最早的连续天气记录与洪水预报实践。</li><br><li>中国的甲骨文、二十四节气、物候体系构成古代世界最系统的气象记录传统之一。</li><br><li>亚里士多德《气象学》是第一部气象学专著，确立学科形态。</li><br><li>古代气象学的共同局限：重定性、轻定量，解释依赖哲学思辨而非实测。</li><br><br>

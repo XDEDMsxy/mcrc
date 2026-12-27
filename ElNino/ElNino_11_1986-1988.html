@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件11：1986年8月至1988年2月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件11：1986年8月至1988年2月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1986年8月至1988年2月；持续19个月；峰值出现在1987年8月；峰值强度1.9℃；强度等级：中等；空间类型：东部型。该事件是<span style="color:#ff8822">持续时间最长的中等强度事件之一，横跨1986至1988三个年份</span>。<br><br><h4 id="sec_2">发展过程</h4>1986年夏秋，赤道东太平洋海温稳步增暖，8月越过阈值，事件在1986至1987年冬季持续发展，1987年8月达到1.9℃峰值，其后缓慢衰减，1988年2月结束。峰值强度1.9℃逼近2.0℃强事件门槛，事件总长19个月，属于“长周期、中强度”的东部型事件。<br><br><h4 id="sec_3">环流与海气特征</h4>事件期间沃克环流明显减弱，赤道中东太平洋海温异常偏高约2℃，对流活动显著东移。遥相关波列持续存在，对印度季风、西太平洋副高、东亚冬季风的调制作用贯穿1986至1988年多个季节，是80年代中后期全球气候异常的重要背景。<br><br><h4 id="sec_4">全球影响</h4>1.印度夏季季风再次偏弱，印度多地区干旱，农业受损；<br>2.印度尼西亚、东南亚降水偏少，局部干旱；<br>3.非洲南部降水偏少，干旱蔓延；<br>4.南美沿岸降水偏多，秘鲁局部洪涝；<br>5.澳大利亚东北部偏干。<br>事件持续时间长，使多个区域的干旱呈“跨年累积”特征，灾情在1987至1988年交替放大。<br><br><h4 id="sec_5">对我国影响</h4>1.1986至1987年冬季及1987至1988年冬季全国大部偏暖，北方暖冬明显；<br>2.1987年夏季长江流域及江南降水偏多；<br>3.事件衰减期与1988年拉尼娜发展期衔接，1988年夏季长江中下游出现严重洪涝（当年6至7月梅雨异常偏强），属于厄尔尼诺，拉尼娜快速转换背景下的典型响应；<br>4.1987年东北地区热量条件较好，未出现显著冷害。<br>总体而言，本次事件对我国的影响以暖冬与次年汛期降水偏多为主。<br><br><h4 id="sec_6">历史意义</h4>该事件与随后的1988年强拉尼娜构成一组“冷暖快速转换”的完整案例，为研究ENSO位相转换期间我国夏季降水的跳变机制提供了重要样本，也是“厄尔尼诺次年多雨”规律在东部的又一次验证。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步细化：1986至1987年冬季全国大部偏暖，华北、东北气温明显高于常年；1987年夏季长江流域及江南降水偏多，局地出现洪涝；1987年秋季南方部分地区秋雨偏多。事件衰减期与1988年拉尼娜发展期衔接，使1988年夏季长江中下游出现严重洪涝，，当年梅雨异常偏强、持续偏长，多站超警戒水位，是80年代长江流域最严重的洪涝之一。<br>全球影响补充：本次事件持续19个月，跨1986、1987、1988三个年份，其对印度季风的抑制在1987年达到顶峰，印度当年发生严重干旱；非洲南部干旱在1987至1988年持续累积，南非、津巴布韦等地农业损失严重；澳大利亚东北部降水偏少，牧业受损。<br>海洋与生态影响：东太平洋冷水上翻长期减弱，秘鲁渔场连续数年产量偏低；中太平洋珊瑚礁出现多次白化事件。<br>经济与社会影响：印度干旱与非洲南部干旱叠加，推高国际粮食价格；南美沿岸洪涝造成局部基础设施损失。<br>历史意义补充：该事件与1988年强拉尼娜构成完整的“暖转冷”快速转换案例，其19个月的持续时间为研究长周期事件的演变与衰减机制提供了宝贵数据，也是80年代ENSO业务预报能力提升后的重要验证对象。<br><br></div>
 </div>

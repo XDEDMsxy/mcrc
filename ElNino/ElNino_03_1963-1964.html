@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件3：1963年7月至1964年1月（弱事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件3：1963年7月至1964年1月（弱事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1963年7月至1964年1月；持续7个月；峰值出现在1963年11月；峰值强度1.1℃；强度等级：弱；空间类型：东部型。属于20世纪60年代两次弱事件中的第一例，紧接1962至1964年中性偏冷背景之后出现。<br><br><h4 id="sec_2">发展过程</h4>1963年春夏，赤道中东太平洋海温出现温和正距平，7月达到事件阈值，11月达峰1.1℃后迅速衰减，1964年1月结束。事件整体节奏平稳，无爆发性增暖过程，暖异常核心区域集中在赤道东太平洋，未向西太平洋或副热带明显扩展。<br><br><h4 id="sec_3">环流与海气特征</h4>沃克环流减弱幅度有限，赤道太平洋东西向海温梯度变化不大，大气响应以热带对流活动轻度东移为主。由于强度偏弱，热带外地区的遥相关信号模糊，中高纬度环流几乎未出现可辨识的异常形态，这决定了该事件在全球层面的影响十分有限。<br><br><h4 id="sec_4">全球影响</h4>全球范围内未见与本次事件明确对应的大规模气象灾害。可识别的影响仅包括：印尼群岛局部降水略偏少、秘鲁沿岸降雨略偏多，幅度均在气候波动正常范围之内。非洲、印度、澳大利亚等厄尔尼诺敏感区均未出现显著异常，是一次真正意义上的“温和弱事件”。<br><br><h4 id="sec_5">对我国影响</h4>1963至1964年冬季我国气温总体接近常年，南方降水正常。1963年夏季华北、黄淮等地虽出现局地强降水过程，但主要受中纬度环流与台风活动影响，与本次弱厄尔尼诺的直接关联有限。总体判断：本次事件对我国天气气候的影响微弱，更多属于背景性信号。<br><br><h4 id="sec_6">历史意义</h4>作为弱事件样本，本次事件为研究者提供了“阈值边缘事件”的分析案例：1.1℃的峰值恰好处于弱与中等的分界附近，其影响与中等事件的差异清晰可辨。对它的记录有助于完善ENSO强度，影响关系的统计样本，也提示在业务研判中<span style="color:#ff6622">弱事件不应作为主导预报因子使用</span>。<br><br><h4 id="sec_7">补充详析</h4>分区域影响方面，本次事件期间印度夏季风降水总体正常，未出现大范围干旱；澳大利亚北部仅局部偏干；非洲萨赫勒地区处于常态波动范围；北美与欧洲的冬季气温未出现与事件相关的显著异常。海洋生态方面，赤道东太平洋冷水上翻轻度减弱，秘鲁渔场产量小幅波动，生态影响可忽略。经济与社会层面，本次事件未造成可归因的重大灾害，全球粮食与能源市场均未出现异常波动。<br>机制细节补充：本次事件的暖异常以表层海温为主，赤道次表层暖水异常浅薄，缺乏足够的热含量支撑深层次海气耦合，因此沃克环流减弱幅度有限、遥相关波列无法有效建立，这是其影响微弱的根本原因。从ENSO循环角度看，1963年事件处于1962年中性偏冷背景与1965年中等事件之间的过渡期，其“预热”作用为次年事件的发展提供了海洋热量积累基础。对业务研判的启示：弱事件的发生时间与相位信息有助于判断ENSO循环所处阶段，但预报权重应严格低于中等及以上事件。<br><br></div>
 </div>

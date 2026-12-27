@@ -104,7 +104,13 @@ function parseList(file) {
     const m = raw.trim().match(LINE_RE);
     if (!m) continue;
     const q = m[2].match(/[?&]file=([^&"']+)/);
-    if (q) items.push({ title: m[1], id: q[1] });
+    if (q) {
+      items.push({ title: m[1], id: q[1] });
+      continue;
+    }
+    // 兼容静态链接写法：<id>.html 或 <栏目>/<id>.html
+    const s = m[2].match(/([^/]+)\.html$/);
+    if (s) items.push({ title: m[1], id: s[1] });
   }
   return items;
 }

@@ -101,6 +101,7 @@ SEARCH_PAGE = """<!DOCTYPE html>
 <style>
 __CSS__
 .search-field input{padding-right:44px}
+#headerSearchInput{width:230px}
 .filter-item{display:block;padding:8px 10px;margin-bottom:4px;border-radius:var(--r);color:var(--text-2);font-size:13px;cursor:pointer;transition:background var(--t-fast),color var(--t-fast)}
 .filter-item:hover{background:var(--brand-soft);color:var(--brand)}
 .filter-item.active{background:var(--brand);color:#fff}
@@ -144,6 +145,11 @@ __CSS__
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -159,7 +165,7 @@ __CSS__
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 

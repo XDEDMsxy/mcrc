@@ -17,6 +17,39 @@
 </script>
 <title>第一章 温带天气系统概述｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 温带天气系统概述</b></h3><br><br><h4 id="sec_1">斜压性与温带天气</h4><li>斜压性：中纬度冷暖空气密集交汇，等压面与等温面不平行，存在<span style="color:#7c3aed">斜压不稳定</span>，是温带天气系统发展的能量来源。</li><li>斜压能量转换：有效位能（冷暖对比）转换为动能（风场），驱动气旋发展与锋面活动。</li><li>与正压对比：热带气旋依赖暖心潜热、海温燃料，属正压/弱斜压系统；温带系统依赖斜压能量，属强斜压系统。</li><li>科氏力与地转偏向：中纬度科氏力显著，风场与气压场近似满足<span style="color:#1d4ed8">地转平衡</span>，是分析温带系统的理论基础。</li><li>地转风：平行于等压线，高压在右、低压在左（北半球）；地转风大小与气压梯度成正比。</li><li>梯度风：考虑离心力后的平衡风，适用于弯曲等压线（如气旋、反气旋）。</li><li>地转偏差：实际风与地转风的偏差，是产生垂直运动、天气现象的直接原因。</li><li>主要系统家族：</li><li>锋面（冷锋、暖锋、静止锋、锢囚锋）：不同性质气团的交界面。</li><li>温带气旋（温带低压）与反气旋：中纬度最典型的低压与高压系统。</li><li>高空槽脊（长波、短波）：高空（500hPa/200hPa）的大气波动。</li><li>高空急流（极锋急流、副热带急流）：高空强风带，控制大范围天气。</li><br>
 <h3 id="sec_2"><b>第二章 锋面系统</b></h3><br><br><h4 id="sec_3">锋面基本特征</h4><li>定义：冷暖气团之间的过渡带，水平温度梯度大值区，宽度数十至数百公里。</li><li>空间结构：锋面随高度向冷空气一侧倾斜（冷气团在下，暖气团爬升）；锋区上界（对流层顶）与下界（地面）不重合，形成锋区倾斜结构。</li><li>天气特征：锋面附近云系、降水、大风、温度变化剧烈；锋区斜压性越强，天气越剧烈。</li><li>识别方法：</li><li>地面天气图：等压线密集带、温度梯度大值区、露点梯度大值区、风向风速突变线、变压中心连线。</li><li>高空天气图：等温线与等压线交角大（斜压性）、锋区（温度梯度大值区）随高度倾斜。</li><li>卫星云图：锋面云带（如冷锋后界云带、暖锋层状云系）、云系断裂/扭曲、TBB 梯度大值区。</li><li>雷达回波：锋面线状/带状回波、回波强度梯度大值区、阵风锋回波。</li><br><h4 id="sec_4">冷锋（Cold Front）</h4><li>定义：冷空气主动推进、取代暖空气的界面，锋面坡度较陡（约 1/50~1/100）。</li><li>天气特征：</li><li>锋前：暖湿气流控制，气温高、湿度大、气压略降，可能出现层积云或积云。</li><li>锋区：剧烈天气，窄而强的降水带（雨、雪、雷暴）、大风（风速骤增）、气温骤降、气压骤升、风向突变（如西南转西北）。</li><li>锋后：冷空气控制，天气转晴、气温低、湿度小、气压高、风速减弱。</li><li>分类：</li><li>第一型冷锋（缓行冷锋）：冷空气推进慢，锋面坡度缓，云系与降水分布接近暖锋但次序相反（如 nimbostratus→cumulonimbus）。</li><li>第二型冷锋（急行冷锋）：冷空气推进快，锋面坡度陡，云系与降水集中、狭窄，常伴雷暴、大风、冰雹（强对流特征）。</li><li>雷达特征：</li><li>强回波带呈线状/弓状，伴阵风锋与雷暴大风风险。</li><li>回波顶高较高，dBZ 大值区集中，速度场可见辐合线/中气旋。</li><li>判读误区：</li><li>冷锋过境不等于必然降水：若暖区干燥或抬升不足，可能仅表现为大风与降温。</li><li>冷锋后天气并非立即转晴：锋后可能残留层状云，需待冷空气完全控制。</li><br><h4 id="sec_5">暖锋（Warm Front）</h4><li>定义：暖空气主动推进、沿冷空气上方爬升的界面，锋面坡度较缓（约 1/100~1/300）。</li><li>天气特征：</li><li>锋前：冷空气控制，气温低、气压高，可能出现卷云、卷层云。</li><li>锋区：层状云系宽广，降水范围大、强度相对均匀，常伴持续性小雨/中雨、雾；锋面过境时气温回升、气压下降、风向突变（如东南转西南）。</li><li>锋后：暖空气控制，气温高、湿度大、气压稳定，天气转多云或晴。</li><li>云系演变：卷云→卷层云→高层云→雨层云（典型暖锋云序）。</li><li>雷达特征：</li><li>大片层状回波，强度中等（dBZ 20-40），回波顶高较高但 dBZ 相对偏低。</li><li>速度场可见暖式切变线，无明显强对流特征。</li><li>判读误区：</li><li>暖锋降水强度不如冷锋剧烈，但持续时间长，累计雨量同样可致涝。</li><li>暖锋云系并非总伴随降水：若暖空气干燥，可能仅有云而无降水。</li><br><h4 id="sec_6">静止锋（Stationary Front）</h4><li>定义：冷暖气团势均力敌，锋面位置少动，常呈准静止状态。</li><li>天气特征：</li><li>降水长时间停留在同一区域，是持续性暴雨、低温阴雨的常见成因（如华南前汛期、江淮梅雨中的静止锋）。</li><li>锋面两侧天气差异小，气温、湿度变化平缓，风向风速稳定。</li><li>分类：</li><li>华南静止锋：冬春季华南地区，冷空气南下受阻，与暖湿气流对峙。</li><li>江淮静止锋：6-7 月梅雨期，冷暖气团在江淮流域僵持。</li><li>昆明静止锋：冬半年云贵高原，冷空气经四川盆地南下，受云贵高原阻挡形成。</li><li>判读要点：</li><li>关注锋面附近切变线<span style="color:#db2777">切变线</span>与低空急流配合，二者叠加时暴雨风险显著上升。</li><li>静止锋位置受地形（如云贵高原、南岭）影响明显，需结合地形分析。</li><li>雷达特征：</li><li>大片层状回波，强度中等，持续时间长，回波移动缓慢。</li><li>可能伴间歇性对流回波，尤其是低空急流活跃时。</li><br><h4 id="sec_7">锢囚锋（Occluded Front）</h4><li>定义：冷锋追上暖锋，暖空气被抬离地面，冷暖锋合并形成的复合锋面。</li><li>形成过程：</li><li>初生阶段：锋面上出现波动，冷锋与暖锋分离。</li><li>发展阶段：冷锋移动快于暖锋，逐渐逼近暖锋。</li><li>锢囚阶段：冷锋追上暖锋，暖空气被抬离地面，形成锢囚锋；气旋中心气压最低，降水范围最广。</li><li>衰亡阶段：冷空气全面占据，气旋填塞减弱。</li><li>天气特征：</li><li>兼具冷、暖锋特征，天气复杂，常伴大范围降水与气压谷。</li><li>锢囚点（冷、暖锋交汇点）附近降水最强，风力最大。</li><li>锢囚锋后冷空气控制，天气转晴；锢囚锋前暖空气残留，天气多变。</li><li>分类：</li><li>冷型锢囚锋：追上暖锋的冷空气比被抬升的冷空气更冷，天气更剧烈。</li><li>暖型锢囚锋：追上暖锋的冷空气比被抬升的冷空气更暖，天气相对缓和。</li><li>判读误区：</li><li>锢囚不代表系统消亡：成熟温带气旋锢囚后，仍可维持强风与广泛降水，直至能量耗尽。</li><li>锢囚锋天气并非单一：受冷暖气团属性、地形影响，天气差异大。</li><br>

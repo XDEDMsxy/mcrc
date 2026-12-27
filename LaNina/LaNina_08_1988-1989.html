@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件8：1988年5月至1989年5月（强事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件8：1988年5月至1989年5月（强事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1988年5月至1989年5月；持续13个月；峰值出现在1988年12月；峰值强度-2.1℃；强度等级：强；空间类型：东部型。该事件是<span style="color:#ff2222">1950年以来峰值最强（-2.1℃）的拉尼娜事件</span>，紧接1986至1988厄尔尼诺后形成。<br><br><h4 id="sec_2">发展过程</h4>1986至1988厄尔尼诺于1988年2月结束后，赤道东太平洋海温迅速大幅转冷，1988年5月越过阈值，12月达-2.1℃的历史峰值，1989年5月结束。从厄尔尼诺结束到拉尼娜强峰值仅约10个月，冷暖转换迅猛，冷水异常深厚，为历次拉尼娜之最。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常极强，沃克环流大幅加强，冷水上翻旺盛，赤道东太平洋海温持续深度偏低。遥相关波列强度大，对东亚冬季风、印度季风、西太平洋副高的调制作用显著，是强拉尼娜环流配置的典型样本。<br><br><h4 id="sec_4">全球影响</h4>1.东南亚、澳大利亚大范围严重多雨，局地洪涝；<br>2.非洲之角、南美沿岸干旱；<br>3.印度季风降水偏多；<br>4.大西洋飓风季活跃；<br>5.全球1988至1989年气温相对偏低。<br>本次事件是20世纪后半叶影响最广的拉尼娜之一。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1988年夏季长江中下游发生严重洪涝</span>，，当年梅雨异常偏强，多站超警戒水位，受灾范围广；<br>2.1988至1989年冬季全国大部气温偏低，北方明显偏冷；<br>3.1989年春季北方沙尘偏多。<br>总体呈现“长江流域夏涝+全国冷冬”的强拉尼娜典型格局。<br><br><h4 id="sec_6">历史意义</h4>作为峰值最强的拉尼娜，该事件为研究强冷事件的环流机制与区域响应提供了基准样本，其与1986至1988厄尔尼诺的快速转换也是ENSO位相转换研究的经典案例。<br><br><h4 id="sec_7">补充详析</h4>最强峰值机制展开：1988年12月-2.1℃的峰值是1950年以来拉尼娜强度的极值，其形成与1986至1988长周期厄尔尼诺结束后海洋热含量大幅释放、信风骤然增强有关，冷水上翻之强在观测史上前所未有，赤道东太平洋海温持续深度偏低。<br>对我国影响进一步展开：1988年夏季长江中下游严重洪涝中，梅雨异常偏强、雨带长期停滞，多站超警戒水位，安徽、湖北、江西等省受灾严重；1988至1989年冬季全国大部气温偏低，北方明显偏冷，东北、华北出现阶段性严寒；1989年春季北方沙尘偏多。呈现“长江流域夏涝+全国冷冬”的强拉尼娜典型格局。<br>全球影响细化：东南亚、澳大利亚大范围严重多雨，局地洪涝；非洲之角、南美沿岸干旱；印度季风降水偏多；大西洋飓风季活跃。<br>海洋与生态影响：秘鲁渔场因冷水上翻极强而丰产；全球海温在1988至1989年显著偏低。<br>历史意义：作为峰值最强的拉尼娜，该事件为研究强冷事件的环流机制、区域响应及灾害链提供了基准样本，其与1986至1988厄尔尼诺的快速转换也是ENSO位相转换研究的经典案例，对验证拉尼娜年冬季偏冷规律具有高置信度价值。<br><br></div>
 </div>

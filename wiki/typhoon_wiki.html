@@ -17,6 +17,39 @@
 </script>
 <title>热带气旋基本概念｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>热带气旋基本概念</b></h3><br>热带气旋是诞生于热带、副热带洋面上的暖心低压涡旋系统，<span style="color:#dd4422">暖心结构</span>是它最核心的物理特征，整个系统的能量来自海洋水汽凝结释放的潜热。<br><br>不同海域拥有不同称呼：<br><br><li>西北太平洋、南海：达到热带风暴级别称为台风</li><br><li>大西洋、东北太平洋：称为飓风</li><br><li>北印度洋：气旋风暴</li><br><li>南印度洋、澳洲海域：热带气旋</li><br>本质属于同一类天气系统，仅仅是海域命名差异。<br><br>北半球热带气旋整体呈现逆时针旋转，南半球顺时针旋转；赤道附近地转偏向力几乎为零，几乎无法生成具备完整环流的热带气旋。<br><br><h4 id="sec_1">全球热带气旋活跃海域</h4><br><li>西北太平洋：全球生成数量最多、强系统最多的海域</li><br><li>北大西洋：飓风多发</li><br><li>北印度洋（孟加拉湾、阿拉伯海）</li><br><li>南太平洋、南印度洋</li><br><li>南大西洋、东南太平洋几乎不生成热带气旋</li><br><br>
 <h3 id="sec_2"><b>台风生成的四大必要条件</b></h3><br>想要生成台风，需要同时满足四项基础条件，缺少任意一项，胚胎很难发展成为完整台风。<br><br>第一，<span style="color:#2277bb">表层海温</span>≥26.5℃，并且暖水层要有足够厚度，海水蒸发源源不断供给水汽，相当于台风的“燃料库”。如果暖水层浅薄，台风搅动海水会引发冷水上翻，快速削弱系统。<br><br>第二，存在初始热带扰动，也就是台风胚胎，多数诞生于季风槽、东风波等系统当中，没有初始涡旋，再高海温也无法直接变出台风。<br><br>第三，拥有足够的地转偏向力，生成位置一般距离赤道5个纬度以上，让气流可以发生偏转，构建闭合旋转环流。<br><br>第四，对流层<span style="color:#bb3333">垂直风切变</span>整体偏小，高低空风向风速差异不能过大，避免把台风的对流云系撕碎。<br><br><br><h4 id="sec_3">抑制台风发展的环境因子</h4><br><li>大量干空气侵入，破坏暖心对流</li><br><li>强垂直风切变</li><br><li>海温偏低、暖水层浅薄</li><br><li>陆地摩擦作用</li><br><br>

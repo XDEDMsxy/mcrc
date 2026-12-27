@@ -17,6 +17,39 @@
 </script>
 <title>32个台风刷爆21世纪纪录，这一年到底算多极端？｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>32个台风刷爆21世纪纪录，这一年到底算多极端？</b></h3><br><h4 id="sec_1">编辑：晟曦昀 审核：晟曦昀 发布日期：2026年12月27日</h4><br><h4 id="sec_2">核心结论：纪录是生成端的，代价是登陆端的</h4><br>这个问题很难一句话回答，它很大程度上取决于你数的是台风的名字，还是数落到自己家门口的风雨。<br><br>如果你注重生成数量与极端个例，那2026年算<span style="color:#15803d">破纪录级，21世纪第一</span>；如果你更看重登陆环节和防灾体感，那大致处于<span style="color:#b91c1c">并未暴增，但代价极重</span>的水平，1042.2亿元直接经济损失、235人死亡失踪，这两个数字怎么都不轻。<br><br><span style="color:#1d4ed8">综合来看，我认为给到「异常但未失控」的评级是比较客观全面的</span>，生成端的奇观和陆地端的账单是同时存在的，两者并不矛盾，毕竟台风编号是给气候记录用的，而预警是给人用的。<br><br><h4 id="sec_3">论「多」：32个破的是生成端的纪录</h4><br>先把全年最核心的几组数字摆出来，奠定讨论的基调。<br><br><li>西北太平洋和南海共生成32个编号台风，21世纪以来最多；原纪录是2013年的31个，2004年30个，常年均值约24.3个</li><br><li>生成最少的年份是2010年（14个）和2023年（17个），今年比常年多了近8个，比原纪录还多1个</li><br><li>全年7个台风登陆我国，常年约4.9至6.5个（不同统计口径略有差异），偏多但没跳出波动区间</li><br><li>1月15日第1号台风「洛鞍」生成，比常年1号台风平均日期（3月25日）大幅提前，1至10月逐月连续有台风诞生</li><br><li>全年最强风暴「森拉克」最大风速70米/秒，登陆我国的台风平均强度31.6米/秒，总体偏强</li><br>说一个比较反常识的，广东省气候中心专家明确讲过：今年台风数量属于异常偏多，但登陆我国、登陆广东的台风个数与整体强度，依旧徘徊在常年波动区间。<br><br>传统认知里台风「夏秋爆发、冬春沉寂」，今年被彻底打破，历史上1965年、2015年也有过类似的全年无淡季，但同样属于异常。<br><br>今年台风不仅多，还强、还「长寿」：「巴威」「白海豚」「沙德尔」三个登陆我国的台风生命史都在12天以上，远超多年平均的约6天；9月1日至11月9日生成的9个台风里有6个达到超强台风级。<br><br>就这么说吧，前三季度台风灾害造成全国2031.4万人次受灾、303.3万人次紧急转移安置和需紧急生活救助、倒塌房屋4.1万间、损坏12.1万间、农作物受灾888.2千公顷，直接经济损失占各灾种总损失的五成，是今年最烧钱的灾种。<br><br>一句话概括：生成数量创纪录、强度偏强、生命史偏长、影响范围广，但登陆环节未同步暴增，这正是理解今年所有矛盾体感的钥匙。<br><br><h4 id="sec_4">论「奇」：五个必须单独记录的台风</h4><br>32个台风里，有5个因强度、路径或灾情具备了标志性意义。<br><br>1. 「白海豚」：从日界线附近走来的「远洋巨兽」<br><br>7月27日在约东经176.9度生成，是有气象记录以来生成位置最偏东、也是首个从日界线附近生成并以强台风级登陆我国的台风。生命史超过15天，为普通台风的三倍以上；登陆前路径总长超7000公里，横跨62个经度。<br><br>生成48小时内即从无到有发展为超强台风，巅峰风速65米/秒；眼壁历经五次置换，曾三次由强台风再度升级为超强台风，超强状态累计维持5.5天。<br><br>8月9日先后两次登陆浙江（玉环、乐清），登陆点位与一个多月前的「巴威」高度重合。登陆后没有迅速消散，而是一路西行穿过浙江、福建、江西、湖北，与北方冷空气结合把强风雨送到华北。浙江过程面雨量235.7毫米，位列1949年以来该省登陆台风第一；三门县亭旁镇枧头村日降水量616.6毫米，创浙江登陆台风日雨量纪录；全国21个站点日降水量突破历史极值。8月台风灾害全国880.1万人次受灾、直接经济损失282.6亿元，它是主导因素。<br><br>2. 「沙德尔」：走出「6」字形、还会「死而复生」的异类<br><br>8月28日8时许以12级（35米/秒）登陆浙江玉环坎门街道，按常理该北上减弱，它却掉头向西南一路南下，8月31日从海南万宁近海重新入海，9月1日在南海西北部再度加强为热带风暴，9月3日在福建完成第三次登陆。停编后「复活」再登陆，在我国台风记录中极为罕见，路径在图上活脱脱画出一个「6」字。生命时长为一般台风的两倍多，福建、江西等地较大人员伤亡，10万余间房屋倒损。<br><br>3. 「巴威」：1949年以来7月登陆浙江的最强台风<br><br>7月11日以台风级登陆浙江玉环，随后在温州乐清二次登陆，极大风速打破7月登陆台风纪录。环流尺度约为一般台风的两倍，生命史12天；深入内陆后横穿浙江、安徽、江苏、山东，并通过远距离水汽输送和外围云系，给京津冀及辽宁、吉林带去强降雨洪涝。安徽黄山站日降水量350毫米，刷新当地历史极值。<br><br>4. 「美莎克」：今年伤亡最重的「头号杀手」<br><br>它是首个登陆我国的台风，移速缓慢、陆上维持时间长，给广西带来历史罕见的大范围持续性强降雨，南宁、贵港、钦州、防城港等地降雨量均超600毫米，西江支流5条河流发生有实测资料以来最大洪水，若干中小型水库出现漫顶或坝体缺口险情。仅广西一地就造成176人死亡失踪；广西横州镇龙3小时降水量406毫米，打破我国大陆气象雨量纪录。<br><br>5. 「红霞」：登陆我国的「最强王者」<br><br>以强台风级登陆广东，对水产养殖、道路交通、电力供应等造成严重影响，并在广东、湖南、江西等地局地制造极端降雨。<br><br>此外秋季还有「舒力基」「彩云」「诺洛」「小熊」「蔷琵」「烟花」连续6个台风达到超强台风级，但基本在远洋转向、未登陆我国，主要刷的是生成数与强度纪录。<br><br><h4 id="sec_5">论「点」：玉环50天「三连登」，副高画了条高速通道</h4><br>今年气象圈流传一个说法：上海是「魔都」，重庆是「雾都」，浙江玉环成了新晋「风都」。<br><br>原因很简单，却极不寻常：7月11日「巴威」、8月9日「白海豚」、8月28日「沙德尔」，50天内三个台风接连登陆同一个街道——玉环市坎门街道，且均以台风级及以上强度登陆。可参照的罕见案例只有2010年三个台风登陆福建漳浦、2018年三个台风登陆上海。<br><br>更值得玩味的是，玉环本非高频登陆点。1949至2025年登陆浙江的台风共52个（含二次及以上登陆），温岭8次居首，玉环仅5次（1951、1984、1985、2000、2005年），今年一年就等于过去半个多世纪的总和还多。<br><br>成因并不神秘，核心在于副热带高压的异常稳定：今年副高偏北、偏强，南缘长期维持在浙南至闽北一带，台风生成后顺着副高南侧偏东气流一路向西，玉环恰好正对这条「台风高速通道」；坎门街道三面环海、地势开阔且向东南伸展，更易被西北路径台风瞄准。而副高之所以如此异常，深层推手正是厄尔尼诺的快速发展和维持。<br><br><h4 id="sec_6">论「裂」：生成破纪录，体感却没同步暴增</h4><br>这是今年最值得展开、也最容易被误读的问题。很多沿海居民的真实感受是：新闻里台风名字一个接一个，32个破了世纪纪录，可真正影响到自己家门口的风暴，似乎并没有成倍增加。<br><br>答案指向厄尔尼诺影响的空间分化。厄尔尼诺会让西北太平洋东南部远洋的环境格外「友好」，极利于热带扰动生成并强化为超强台风；但它同时常会抑制南海及西太平洋近岸区域的台风活动。换句话说，它更擅长制造远洋超强台风，却未必能把更多台风送上岸。<br><br>这就解释了今年的数据画像：32个编号台风里，相当一部分在远洋生成、远洋增强、然后转向奔赴日本方向，贡献的是生成数纪录，而非陆地灾害；真正登陆我国、登陆广东的数量与强度仍在常年波动区间内。<br><br>所以「数量创新高」与「体感没那么惨」可以同时成立，二者并不矛盾。理解这一点，才能避免对台风数据产生「要么被夸大、要么被淡化」的两种误读。<br><br><h4 id="sec_7">论「因」：三重buff叠加，厄尔尼诺只是总导演</h4><br>要理解今年为何如此「疯」，得把视线拉远，今年并非单一因素作祟。<br><br>第一重是超强厄尔尼诺。国家气候中心监测显示，赤道中东太平洋2026年5月进入厄尔尼诺状态，9月正式形成超强事件，10月进一步发展为1950年有系统监测以来最强的一次。强在三方面：发展极快，从进入状态到超强仅用5个月，此前三次超强事件用了7至15个月；升温极猛，8至10月Niño3.4区海温距平滑动平均达2.96℃，超过2014至2016年事件的2.8℃峰值，10月指数达3.34℃；背景更暖，叠加了全球持续增暖。它的关键作用在于让台风生成位置大幅偏东，在海上跑得更久、吸热更多，自然又强又长寿。<br><br>第二重是拉尼娜的「余温」打底。2025年10月赤道中东太平洋曾进入拉尼娜状态，虽只维持约4个月，却留下偏暖的西太平洋暖池与南海基底，保障年初至春夏菲律宾以东一带能不断「孵化」台风。拉尼娜刚退场、厄尔尼诺即接棒，近乎无缝衔接，才有1至10月月月有台风的奇特图景。<br><br>第三重是全球变暖这个「放大器」。海温整体抬升、暖水层增厚，今年7至9月西北太平洋部分海域海温一度超过30℃。需要澄清的是，目前没有证据表明西北太平洋台风频数存在逐年增多的长期趋势，但强度呈增强趋势、1980年后尤为显著，今年正是这一趋势的鲜明注脚。<br><br>当然，厄尔尼诺的「超强」是强度分级，不等于灾害预告，它改变的是各地极端天气的发生概率与风险水平，而非意味着每个地区都遭遇百年一遇灾害。同时它的影响有明显滞后性，国家气候中心预计峰值持续至2027年初、2月起逐步衰减，真正更严峻的考验可能在2027年春夏：东部地区涝重于旱，长江流域降水明显偏多，可能有较重汛情。<br><br><h4 id="sec_8">论「水」：最致命的从来不是风</h4><br>热闹的数据背后，是1042亿元损失、数百个逝去的生命，以及被反复冲击的无数家庭，复盘的意义在于把代价转化为认知。<br><br><li>别只盯着风，水才是头号杀手。「美莎克」坏就坏在移动慢、雨下不停；残余环流深入内陆与冷空气结合，往往能在远离海岸数百公里的地方制造极端暴雨，安徽黄山、河南平顶山、湖北襄阳今年都录得极端降雨，内陆居民切忌因「台风离我很远」而放松警惕</li><br><li>停编不等于结束。「沙德尔」停编后尚能「复活」再登陆，残余环流引发的山洪、滑坡、泥石流往往比台风本体更隐蔽、更致命</li><br><li>「防了却没登陆」不是白防。预报本身存在不确定性，撤离、停工停课是为安全争取窗口的科学举措，绝非「狼来了」，「宁可十防九空」值得全社会理解与包容</li><br><li>把预警落到「最后一公里」。今年多地通过「递进式预警」「叫应机制」「十户联防」实现灾害「零伤亡」避险，精准预报叠加基层治理的有效传导，能实实在在减少损失</li><br><li>沿海居民务必熟悉撤离路线与避难场所。住低洼、山边、海边的居民，清楚最近的应急避难所在哪、撤离路线怎么走，比任何事后补救都更关键</li><br><h4 id="sec_9">别把「破纪录」读成「更惨」，也别把「没暴增」读成「白防」</h4><br>2026年的台风季，用「魔幻」与「极端」来形容并不为过：32个编号台风刷爆21世纪纪录，玉环被「三连击」成「风都」，「白海豚」横跨半个地球登陆，「沙德尔」走出「6」字还「死而复生」。<br><br>但剥开戏剧性的外壳，内核相当严肃：这是一个被「史上最强厄尔尼诺」与全球变暖共同改写的年份，是气候异常从科学模型走进现实生活的一年。文中数据截至2026年12月下旬，具体以官方最新发布为准。<br><br>台风不会因为被写进记录就变得温柔。能做的，是少一点「看热闹」的心态，多一点对预警的敬畏、对次生灾害的警觉、对身边高风险人群的关照。毕竟，当下一次台风来临，希望每一个读到这里的你，都能平平安安。<br><br><br></div>
 </div>

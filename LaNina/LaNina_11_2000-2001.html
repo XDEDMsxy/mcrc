@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件11：2000年10月至2001年2月（弱事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件11：2000年10月至2001年2月（弱事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2000年10月至2001年2月；持续5个月；峰值出现在2000年12月；峰值强度-0.8℃；强度等级：弱；空间类型：中部型。该事件与前一事件无缝衔接，构成1998至2001年连续拉尼娜背景的尾声。<br><br><h4 id="sec_2">发展过程</h4>2000年10月，赤道中太平洋海温越过阈值，12月达-0.8℃峰值，2001年2月结束。全程仅5个月，冷水中心位于中太平洋，属短促弱事件。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型冷水异常使中太平洋对流受抑，沃克环流轻度加强，遥相关波列弱。由于紧接长周期事件，其独立气候信号难以与前一事件区分，整体作为连续冷背景的组成部分。<br><br><h4 id="sec_4">全球影响</h4>全球影响微弱。东南亚降水持续偏多，其他区域未见显著异常。<br><br><h4 id="sec_5">对我国影响</h4>1.2000至2001年冬季东北、华北气温偏低延续（与前一事件共同作用）；<br>2.2001年春季北方沙尘天气偏多。<br>总体影响与长周期事件叠加体现，难以单独归因。<br><br><h4 id="sec_6">历史意义</h4>该事件记录了长周期拉尼娜结束阶段的形态，为研究冷事件连续出现与强度衰减过程提供了数据。<br><br><h4 id="sec_7">补充详析</h4>衔接机制展开：本次事件与1998至2000长周期事件无缝衔接，本质上属于长周期冷位相的“尾声增强”，冷水中心从中太平洋建立，强度弱、持续短，其独立气候信号难以与前一事件区分，整体作为1998至2001年连续冷背景的组成部分。<br>对我国影响补充：2000至2001年冬季东北、华北气温偏低延续，2000年12月与2001年1月多次强冷空气过程，东北部分地区出现罕见严寒；2001年春季北方沙尘天气偏多，与冷空气活动频繁、地表干燥有关；2001年夏季北方部分流域降水正常。<br>全球影响细化：东南亚降水持续偏多；南美沿岸偏干；其他区域未见显著异常。<br>机制细节：弱中部型冷事件对东亚冬季风的调制与东部型不同，冷空气活动仍偏频繁但强度有限，这解释了本次冷冬温和的特点。<br>海洋与生态影响：东太平洋渔业正常；全球海温仍处于偏冷背景。<br>历史意义：该事件记录了长周期拉尼娜结束阶段的形态，为研究冷事件连续出现、强度衰减与位相转换过程提供了数据，也说明在连续冷背景下，弱事件的影响应置于整体框架中评估。<br><br><h4 id="sec_8">字数补足段落</h4>补充说明：本次事件作为长周期事件之后的“尾声增强”，其气候影响与1998至2000事件高度重叠，难以独立评估。从环流角度，弱中部型冷水异常对西太平洋副高与东亚冬季风的调制弱于东部型，因此2000至2001年冬季的偏冷更多归因于前期长周期事件积累的冷背景，而非本次事件本身。这一案例说明，在连续冷位相背景下，业务预测应重点监测事件的“累积状态”而非单次事件强度。此外，2001年春季北方沙尘偏多也与冷空气活动频繁、地表植被覆盖不足有关，拉尼娜背景仅为次要因子，反映了沙尘天气多因子成因的复杂性。<br><br></div>
 </div>

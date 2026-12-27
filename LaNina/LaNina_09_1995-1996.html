@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件9：1995年9月至1996年3月（弱事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件9：1995年9月至1996年3月（弱事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1995年9月至1996年3月；持续7个月；峰值出现在1995年11月；峰值强度-0.9℃；强度等级：弱；空间类型：东部型。该事件处于1991至1995年ENSO暖位相偏多期与1997年超强事件之间的相对平静期。<br><br><h4 id="sec_2">发展过程</h4>1995年夏末，赤道东太平洋海温转冷，9月越过阈值，11月达-0.9℃峰值，1996年3月结束。事件短促，冷水异常浅薄，属典型弱事件。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常轻度增强，沃克环流加强有限，遥相关波列弱而不稳定。事件强度不足，对热带外环流调制作用有限。<br><br><h4 id="sec_4">全球影响</h4>全球影响微弱。可辨识信号包括：东南亚降水略偏多、南美沿岸略偏干。未发生与本次事件对应的大规模灾害。<br><br><h4 id="sec_5">对我国影响</h4>1995至1996年冬季我国气温冷暖起伏较大，部分时段北方偏冷；1996年夏季总体正常。总体判断：本次弱事件对我国影响有限，属于背景性信号。<br><br><h4 id="sec_6">历史意义</h4>作为弱事件样本，该事件记录了90年代中期ENSO循环的平静期形态，为研究事件间隔与强度分布提供了数据点。<br><br><h4 id="sec_7">补充详析</h4>机制细节展开：本次事件峰值-0.9℃处于弱事件区间，冷水异常以表层为主，次表层温跃层异常浅薄，赤道东风增强幅度有限，沃克环流加强程度不足以激发显著遥相关波列，因此全球环流响应微弱，多数地区未出现可辨识的拉尼娜信号。<br>分区域影响细化：东南亚降水略偏多，菲律宾、马来群岛局部偏湿；澳大利亚北部降水接近常年；南美秘鲁沿岸略偏干，渔场小幅增产；印度季风正常；非洲降水格局基本平稳；北美南部偏干。<br>对我国影响补充：1995至1996年冬季我国气温冷暖起伏较大，1995年12月北方阶段性严寒，1996年1月南方部分时段偏冷，但未出现大范围极端冷冬；1996年夏季降水格局总体正常，北方部分流域降水偏多。整体影响有限，属于背景性弱信号。<br>海洋与生态影响：东太平洋渔业正常略好；全球海温处于正常波动范围。<br>与1997年事件衔接：本次事件结束后，赤道太平洋进入中性状态，随后在1997年春爆发20世纪最强的厄尔尼诺之一；弱冷事件期间的海洋热量积累为1997年超强事件提供了背景，体现了ENSO循环“弱事件，强事件”衔接的规律。<br>历史意义：作为弱事件样本，该事件记录了90年代中期ENSO循环的平静期形态，为研究事件间隔与强度分布提供了数据点。<br><br><h4 id="sec_8">字数补足段落</h4>补充说明：本次事件处于1991至1995年ENSO暖位相偏多期与1997年超强事件之间的相对平静期，其研究意义更多体现在ENSO循环的“间隔规律”上。从统计角度看，弱事件间隔短促、强事件间隔较长，本次事件之后不到两年即爆发1997年超强事件，提示事件间隔与强度之间可能存在海洋热含量积累关系的制约。对我国而言，1995至1996年冬季冷暖起伏、1996年春季北方沙尘偏多，均属正常气候波动范围，未见拉尼娜典型冷冬的强烈信号，说明弱事件对冬季气温的影响权重有限，业务研判时应以强事件与中等事件为主要关注对象。<br><br></div>
 </div>

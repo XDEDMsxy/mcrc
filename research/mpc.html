@@ -17,6 +17,39 @@
 </script>
 <title>MCRC台风强度等级标准（MPC Scale）研究｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>MCRC台风强度等级标准（MPC Scale）研究</b></h3><br><br>本文档为MCRC（脉创气象）自制台风强度等级标准（MPC Scale）的研究记录，标准编号MCRC-MPC-001，2026年制定，首席预报员：吃肉不吃洋葱。<br><br><br>本标准仅供圈内交流，防灾请以CMA、JTWC等官方机构发布为准。<br><br><br><h4 id="sec_1">标准概述</h4><br><br>MPC Scale（MCRC Pacific Cyclone Scale）是MCRC为西北太平洋热带气旋制定的自制强度评级标准，将热带气旋从扰动到超强台风划分为MPC-0至MPC-8共9个等级。<br><br><br>核心参数：<br><br><br><li>风速单位：米每秒（m/s），采用2分钟平均最大风速</li><br><li>级差：恒定+7.0 m/s（除MPC-0下限为3.0 m/s、MPC-8为开放上限≥59.0 m/s）</li><br><li>评级依据：平均风速（非阵风），阵风仅作参考</li><br><li>适用海域：西北太平洋（含南海、菲律宾以东洋面）</li><br><br><h4 id="sec_2">等级标准详解</h4><br><br><h4 id="sec_3">MPC-0：热带扰动（Tropical Disturbance）</h4><br><br><li>平均风速范围：3.0 – 9.9 m/s</li><br><li>对应CMA强度概念：—（未编号）</li><br><li>对应SSHWS等级：—</li><br><li>详细说明：卫星云图上表现为松散的对流云团，低层环流中心（LLCC）不明显或不存在。此阶段尚未获得热带低压（TD）编号，如早期的97W（"菜鸡期"）。无法产生有组织的旋转风场。</li><br><br><h4 id="sec_4">MPC-1：低级环流（Weak LLC）</h4><br><br><li>平均风速范围：10.0 – 16.9 m/s</li><br><li>对应CMA强度概念：—（未编号）</li><br><li>对应SSHWS等级：—</li><br><li>详细说明：低层环流中心（LLCC）初步显现，但结构松散、未完全闭合。近中心风速微弱，尚未达到热带低压（TD）的命名门槛（10节/约5.1 m/s持续风）。气象机构可能给予Invest编号（如Invest 98W）进行跟踪。</li><br><br><h4 id="sec_5">MPC-2：中级环流（Developing LLC）</h4><br><br><li>平均风速范围：17.0 – 23.9 m/s</li><br><li>对应CMA强度概念：热带低压（TD）</li><br><li>对应SSHWS等级：—</li><br><li>详细说明：环流结构较为明显，中心趋于闭合，近中心风速接近或达到热带低压标准（10–15节）。RSMC（区域专责气象中心）可能给予TD编号，但名称尚未确定。处于"随时可能命名"的临界状态。</li><br><br><h4 id="sec_6">MPC-3：高级环流（Mature LLC / Pre-TD）</h4><br><br><li>平均风速范围：24.0 – 30.9 m/s</li><br><li>对应CMA强度概念：热带低压（TD）</li><br><li>对应SSHWS等级：—</li><br><li>详细说明：闭合环流清晰可辨，低层环流中心（LLCC）结构高度组织化。近中心风速已稳定达到热带低压标准，处于即将升格为热带风暴（TS）并获得国际命名的前一刻。如巴威（BAVI）前身97W的成熟末期。</li><br><br><h4 id="sec_7">MPC-4：一级气旋（Tropical Cyclone 1）</h4><br><br><li>平均风速范围：31.0 – 37.9 m/s</li><br><li>对应CMA强度概念：热带风暴（TS）</li><br><li>对应SSHWS等级：一级（Cat-1）</li><br><li>详细说明：正式获得命名，成为热带风暴（TS）。螺旋雨带初步形成，外围风速开始对沿岸产生影响。风眼尚未形成或极模糊。CMA给予中文命名（如"巴威"），JTWC给予国际编号（如26W）。</li><br><br><h4 id="sec_8">MPC-5：二级气旋（Tropical Cyclone 2）</h4><br><br><li>平均风速范围：38.0 – 44.9 m/s</li><br><li>对应CMA强度概念：强热带风暴（STS）</li><br><li>对应SSHWS等级：二级（Cat-2）</li><br><li>详细说明：强度进入强热带风暴（STS）至台风下限。环流结构显著增强，螺旋雨带紧密包裹中心。风眼可能初步显现但不稳定。对近岸区域的破坏性开始变得明显，需发布相应预警。</li><br><br><h4 id="sec_9">MPC-6：三级气旋（Tropical Cyclone 3）</h4><br><br><li>平均风速范围：45.0 – 51.9 m/s</li><br><li>对应CMA强度概念：台风（TY）</li><br><li>对应SSHWS等级：三级（Cat-3）</li><br><li>详细说明：达到台风（TY）级别，风眼清晰可见，眼墙对流旺盛。环流范围显著扩大，外围风圈可覆盖数百公里。中心最低气压通常低于980 hPa。具有明确的破坏力，近中心区域需高度警惕。</li><br><br><h4 id="sec_10">MPC-7：四级气旋（Tropical Cyclone 4）</h4><br><br><li>平均风速范围：52.0 – 58.9 m/s</li><br><li>对应CMA强度概念：强台风（STY）</li><br><li>对应SSHWS等级：四级（Cat-4）</li><br><li>详细说明：强台风（STY）级别，风眼深邃且陡峭，眼墙结构极为紧密。属于超强台风的门槛区间，中心最低气压可达940 hPa甚至更低。具有极强的破坏力，近中心区域可造成严重灾害。阵风可轻易超过64 m/s。</li><br><br><h4 id="sec_11">MPC-8：五级气旋（Tropical Cyclone 5）</h4><br><br><li>平均风速范围：≥59.0 m/s</li><br><li>对应CMA强度概念：超强台风（Super TY）</li><br><li>对应SSHWS等级：五级（Cat-5）</li><br><li>详细说明：顶级超强台风（Super TY），为西北太平洋热带气旋强度的巅峰。风眼极小且极清晰，环流范围可覆盖半个东亚（如巴威的646万km²云层）。中心最低气压可低至900 hPa以下，平均风速≥59 m/s（≥116 kt），阵风可超过70 m/s。历史个例包括2013年海燕（Haiyan）、2020年天鹅（Goni）等。</li><br><br><h4 id="sec_12">与CMA/SSHWS对照总表</h4><br><br>MPC Scale与CMA（中国气象局）和SSHWS（萨菲尔-辛普森飓风等级）的对照关系如下：<br><br><br><li>MPC-0（3.0–9.9 m/s）：CMA无对应，SSHWS无对应 — 热带扰动</li><br><li>MPC-1（10.0–16.9 m/s）：CMA无对应，SSHWS无对应 — 低级环流</li><br><li>MPC-2（17.0–23.9 m/s）：CMA热带低压（TD），SSHWS无对应 — 中级环流</li><br><li>MPC-3（24.0–30.9 m/s）：CMA热带低压（TD），SSHWS无对应 — 高级环流</li><br><li>MPC-4（31.0–37.9 m/s）：CMA热带风暴（TS），SSHWS一级（Cat-1）</li><br><li>MPC-5（38.0–44.9 m/s）：CMA强热带风暴（STS），SSHWS二级（Cat-2）</li><br><li>MPC-6（45.0–51.9 m/s）：CMA台风（TY），SSHWS三级（Cat-3）</li><br><li>MPC-7（52.0–58.9 m/s）：CMA强台风（STY），SSHWS四级（Cat-4）</li><br><li>MPC-8（≥59.0 m/s）：CMA超强台风（Super TY），SSHWS五级（Cat-5）</li><br><br><h4 id="sec_13">评级示例</h4><br><br><h4 id="sec_14">台风巴威（BAVI，2609）</h4><br><br><li>平均风速：35 m/s → MPC-4（一级气旋/热带风暴）</li><br><li>阵风：54 m/s → 触及MPC-7门槛（四级气旋/强台风）</li><br><li>云层面积：646万km² → 属大型台风</li><br><li>说明：巴威在发展过程中平均风速达到MPC-4级别，阵风已触及MPC-7门槛，云层覆盖范围极为广阔，是典型的大型台风案例。</li><br><br><h4 id="sec_15">标准说明与备注</h4><br><br><li>本标准采用平均风速（2分钟平均）作为评级依据，阵风仅作参考，不用于定级</li><br><li>级差恒定为+7.0 m/s，从MPC-0到MPC-7每级跨度7 m/s，MPC-8为开放上限</li><br><li>MPC-0至MPC-3为热带低压及以下阶段，侧重环流结构发展程度的描述</li><br><li>MPC-4至MPC-8为命名热带气旋阶段，与CMA和SSHWS等级有明确对应关系</li><br><li>本标准为MCRC自制评级体系，与CMA、JTWC等官方机构标准无隶属关系，仅供圈内交流参考</li><br><li>五级气旋阈值：≥59.0 m/s（约116 kt）</li><br><li>MCRC ©2026 保留所有权利</li><br><br></div>
 </div>

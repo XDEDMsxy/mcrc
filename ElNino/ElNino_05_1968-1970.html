@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件5：1968年10月至1970年2月（弱事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件5：1968年10月至1970年2月（弱事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1968年10月至1970年2月；持续17个月；峰值出现在1969年2月；峰值强度1.1℃；强度等级：弱；空间类型：中部型。该事件是<span style="color:#88ddff">现代观测中较早被明确识别的中部型（Modoki型）厄尔尼诺</span>，持续时间长但强度弱。<br><br><h4 id="sec_2">发展过程</h4>1968年秋季，赤道中太平洋海温率先出现正距平，10月越过阈值，暖异常在1969年2月达到1.1℃峰值。此后事件在高位震荡维持近一年，直到1970年2月才彻底结束。暖中心始终停留在赤道中太平洋，赤道东太平洋增暖有限，是典型的中部型发展形态。<br><br><h4 id="sec_3">环流与海气特征</h4>与东部型不同，中部型事件中沃克环流的东西向减弱幅度较小，而是表现为对流活动在中太平洋的局地增强。其遥相关波列的传播路径与东部型存在明显差异，对印度季风区的直接影响偏弱，但对太平洋岛屿、澳大利亚北部及部分中纬度地区的降水影响具有独特形态。<br><br><h4 id="sec_4">全球影响</h4>1.萨赫勒地区与非洲之角在此期间处于长期干旱背景下，1968至1970年前后西非萨赫勒旱灾持续恶化，与同期气候异常叠加，是20世纪非洲最严重的饥荒期之一（注：萨赫勒干旱成因复杂，ENSO为背景因子之一）；<br>2.印度尼西亚、澳大利亚北部降水略偏少；<br>3.赤道东太平洋沿岸（秘鲁等）增暖有限，沿岸影响弱于东部型事件。<br>整体而言，本次事件全球影响以区域降水异常为主，未出现大范围极端灾害。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1969年夏季我国东北出现严重低温冷害</span>，，中国气象局历史分析明确将1969年列为东北范围较大的严重低温冷害年；<br>2.1968至1969年及1969至1970年两个冬季，我国北方气温总体偏低偏冷；<br>3.南方降水季节分布不均，局部秋旱。<br>该事件对我国的显著影响体现在东北冷夏上，与中部型事件“对东亚影响偏间接”的总体特征基本一致。<br><br><h4 id="sec_6">历史意义</h4>1968至1970事件为早期中部型厄尔尼诺研究提供了重要样本。现代研究（如中国科学院大气物理研究所分类）将1968/1969年明确归为中部型（CP型）事件，其在热带太平洋的空间型态与1982/1983等东部型超强事件形成鲜明对照，是理解“两类厄尔尼诺”概念的重要早期案例。<br><br><h4 id="sec_7">补充详析</h4>分区域影响进一步展开：萨赫勒地区（西非）在1968至1970年前后正处于20世纪最严重的长期干旱期，降水持续偏少导致农作物绝收、牧区草场退化，引发大规模饥荒与人口迁移。需要强调，萨赫勒干旱的成因复杂，涉及海温异常、土地利用变化与年代际变率，本次中部型厄尔尼诺仅提供部分背景强迫，不能单独归因。东非地区同样降水偏少，非洲之角旱情加剧。<br>海洋与生态影响：中部型事件对东太平洋渔场影响有限，秘鲁渔业基本正常；中太平洋珊瑚礁受增暖影响出现轻度白化。机制细节：中部型事件的对流增强区位于日界线附近，其激发的大气开尔文波与罗斯贝波传播路径与东部型不同，对东亚的影响以间接为主，这解释了本次事件对我国影响有限的原因。<br>与1965年事件对比：1965年东部型事件导致印度大旱，而1968年中部型事件对印度季风影响明显偏弱，两类事件的“影响不对称性”在此得到直观体现。对我国而言，1969年东北冷夏的出现表明，即便中部型弱事件，在特定环流配置下仍可能与东北低温相关，但关联强度低于东部型事件。<br><br></div>
 </div>

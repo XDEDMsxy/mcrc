@@ -17,6 +17,39 @@
 </script>
 <title>第一章 气象卫星轨道与观测几何（物理深度）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 气象卫星轨道与观测几何（物理深度）</b></h3><br><br><h4 id="sec_1">静止轨道力学（地球同步轨道）</h4><li>轨道参数：高度35786km，倾角≈0°，周期=恒星日（23h56m4s）；星下点经度固定，相对地面静止</li><li>观测几何：天顶角（VZA）在星下点为0°，向边缘增大至&gt;70°；VZA越大，路径越长，大气吸收越强，空间分辨率越低</li><li>投影畸变：等经纬度投影下，高纬地区像素拉伸、形状扭曲；VZA&gt;60°区域数据需慎用</li><li>业务星座：</li><li>FY-4B（133°E）：覆盖亚太，中国主业务星</li><li>Himawari-9（140.7°E）：覆盖西北太平洋，日本主业务星</li><li>GOES-16（75°W）：覆盖美洲，美国东海岸主业务星</li><li>GOES-18（137°W）：覆盖太平洋，美国西海岸主业务星</li><li>MTG（0°）：覆盖欧非，EUMETSAT新一代静止星</li><br><br><h4 id="sec_2">极轨轨道力学（太阳同步近极轨道）</h4><li>轨道参数：高度800-1000km，倾角98°-99°，降交点地方时（DNT）固定（如13:30、10:30）</li><li>太阳同步：轨道平面进动角速度与地球公转角速度一致，确保每日同一地方时过境，光照条件稳定</li><li>观测覆盖：单星每日对同一地点过境1-2次（升轨+降轨）；全球每日覆盖2-4次</li><li>扫描方式：跨轨扫描（如AVHRR）、圆锥扫描（如AMSU）、推扫式（如MODIS、VIIRS）</li><li>业务星座：</li><li>FY-3E（晨昏轨道，05:30 DNT）：填补晨昏观测空白</li><li>NOAA-20/21（SNPP后继）：美国极轨业务星</li><li>MetOp-B/C：欧洲极轨业务星</li><br><br><h4 id="sec_3">观测几何与辐射路径（深度）</h4><li>大气质量数（AMF）：AMF = 1/cos(VZA)；VZA越大，辐射穿过大气的路径越长，吸收/散射越强</li><li>星下点分辨率：FY-4A可见光500m，红外2km；Himawari-8可见光500m，红外2km；GOES-16可见光500m，红外2km</li><li>边缘分辨率：VZA=70°时，分辨率下降约3倍（如2km→6km）；高纬地区数据“糊”的物理根源</li><li>观测时间差：静止卫星全圆盘扫描需10-15分钟；极轨卫星过境扫描需数分钟；云图非“快照”，而是时间积分结果</li><br><br>
 <h3 id="sec_4"><b>第二章 辐射传输物理与通道原理（方程级深度）</b></h3><br><br><h4 id="sec_5">辐射传输方程（RTE）基础形式</h4><li>基本方程：L(λ) = ε(λ)B(λ,T)τ(λ) + ∫[β(λ,θ,φ)B(λ,T')]dτ + L₀(λ)</li><li>物理意义：</li><li>L(λ)：传感器接收到的波长λ辐射亮度</li><li>ε(λ)：地表/云顶发射率</li><li>B(λ,T)：普朗克函数，描述黑体在温度T下的辐射强度</li><li>τ(λ)：大气透过率，与吸收气体（H₂O、CO₂、O₃）浓度相关</li><li>β(λ,θ,φ)：散射相位函数，描述气溶胶、云粒子散射特性</li><li>L₀(λ)：大气路径辐射（散射+发射）</li><li>简化形式（晴空海面）：L(λ) ≈ ε(λ)B(λ,T_s)τ(λ) + L_path(λ)</li><br><br><h4 id="sec_6">普朗克函数与维恩位移定律</h4><li>普朗克函数：B(λ,T) = (2hc²/λ⁵) / (e^(hc/λkT)-1)</li><li>h：普朗克常数，c：光速，k：玻尔兹曼常数</li><li>维恩位移定律：λ_max = b/T，b≈2897μm·K</li><li>地球辐射峰值：λ_max≈10μm（T=288K）</li><li>太阳辐射峰值：λ_max≈0.5μm（T=5800K）</li><li>应用：</li><li>红外通道（10μm）探测地球长波辐射，对应地表/云顶温度</li><li>可见光通道（0.5μm）探测太阳短波反射，对应地表/云反射率</li><br><br><h4 id="sec_7">大气窗区与吸收带（光谱深度）</h4><li>大气窗区：大气透过率τ≈1的波段，辐射几乎无衰减穿过大气</li><li>可见光窗区：0.4-0.7μm（τ&gt;0.8）</li><li>红外窗区：10.3-12.5μm（τ&gt;0.7），业务主力10.8μm</li><li>微波窗区：6-300GHz（τ&gt;0.5），穿透云雨</li><li>吸收带：特定气体强吸收波段，τ&lt;&lt;1</li><li>水汽吸收带：6.3μm、1.38μm、1.87μm</li><li>CO₂吸收带：15μm、4.3μm</li><li>臭氧吸收带：9.6μm、0.3μm</li><li>氧气吸收带：60GHz、118GHz</li><br><br><h4 id="sec_8">非局域热力平衡（NLTE）效应</h4><li>定义：高层大气（&gt;50km）中，碰撞频率低于辐射跃迁频率，能级分布偏离玻尔兹曼分布</li><li>影响：15μm CO₂通道在平流层顶以上出现NLTE，辐射亮度不再单纯由温度决定</li><li>应用：NLTE修正是高层温度反演、臭氧监测的关键；忽略NLTE会导致平流层温度偏差&gt;5K</li><br><br>

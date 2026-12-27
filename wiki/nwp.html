@@ -17,6 +17,39 @@
 </script>
 <title>第一章 数值天气预报（NWP）基本原理｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 数值天气预报（NWP）基本原理</b></h3><br><br><h4 id="sec_1">大气运动方程组（控制方程）</h4><br><li>运动方程（动量方程）：描述风场受气压梯度力、科氏力、摩擦力、惯性力共同驱动，是预报风场的核心。</li><br><li>水平运动方程：x、y 方向动量方程，决定风速与风向演变。</li><br><li>垂直运动方程：静力平衡近似下，垂直气压梯度力与重力平衡，简化计算。</li><br><li>连续方程：描述大气质量守恒，空气既不凭空产生也不凭空消失；在静力平衡下简化为水平散度与垂直速度的关系。</li><br><li>热力学方程：描述热量收支，含辐射加热/冷却、潜热释放（凝结、冻结、融化）、感热输送（地表与大气热交换）、平流输送（冷暖空气水平移动）。</li><br><li>水汽方程：描述水汽平流、蒸发（地表向大气供水）、凝结（云与降水形成）、降水沉降、湍流输送。</li><br><li>状态方程（理想气体定律）：将气压、温度、密度三者联系起来，是连接动力场与热力场的基础。</li><br><li>数值求解：将上述偏微分方程组离散化，在时间步长上逐步积分，得到未来各时刻的大气状态。</li><br><li>空间离散：将连续大气划分为三维网格（经向、纬向、垂直层）。</li><br><li>时间离散：采用时间差分方案（欧拉法、龙格-库塔法等）向前积分。</li><br><li>稳定性条件：受 CFL 条件约束，时间步长必须小于波速与网格距的比值，否则计算发散。</li><br><br><h4 id="sec_2">初始场与边界条件</h4><br><li>初始场：模式启动所需的“当前大气状态”，是预报的起点。</li><br><li>观测来源：全球探空站、无线电探空仪、卫星（辐射率、云顶温度、风场）、飞机报（AIREP/AMDAR）、船舶报、自动气象站、风廓线雷达、GPS 掩星等。</li><br><li>资料同化<span style="color:#1d4ed8">资料同化</span>：将不同来源、不同精度、不同分布的观测数据，按误差权重融合进背景场（如模式前一时刻预报场），生成最优初始分析场。</li><br><li>同化方法：三维变分（3D-Var）、四维变分（4D-Var）、集合卡尔曼滤波（EnKF）。</li><br><li>同化难点：观测误差、代表性误差、背景场误差、观测稀疏区（如海洋、高原）的估计。</li><br><li>边界条件：约束模式计算域的边界值。</li><br><li>侧边界：全球模式无侧边界；区域模式需从全球模式或再分析资料中引入侧边界条件（如谱边界、松弛边界）。</li><br><li>下边界：海温<span style="color:#16a34a">SST</span>、地形高度、地表反照率、植被覆盖、土壤湿度等，影响地表通量（感热、潜热、动量）。</li><br><li>上边界：顶界辐射条件，假设顶界无垂直速度，辐射通量平衡。</li><br><br><h4 id="sec_3">模式分辨率与物理过程参数化</h4><br><li>水平分辨率：用格距（如 9km、25km、0.25°）衡量，格距越小分辨率越高，越能刻画中小尺度系统（如对流、地形降水）。</li><br><li>全球模式：通常 10~25km（如 ECMWF 9km、GFS 13km）。</li><br><li>区域模式：可达 1~3km（如 CMA-MESO 3km、HRRR 3km）。</li><br><li>垂直分层：通常分 30~137 层，低层加密以刻画边界层与对流过程。</li><br><li>边界层：近地面 1~2km，物理过程复杂（湍流、对流、辐射、地表交换）。</li><br><li>对流层：从边界层顶至对流层顶（约 10~15km），是天气现象主要发生层。</li><br><li>平流层：对流层顶以上，对天气影响较小，但影响长波辐射与臭氧。</li><br><li>物理过程参数化：对次网格尺度过程（无法被模式网格直接解析的过程）进行近似表达。</li><br><li>云微物理参数化：描述云滴、雨滴、冰晶、雪、霰、冰雹的形成、增长、转化与降水过程。</li><br><li>对流参数化：描述深对流（积云对流）的触发、发展与降水，在分辨率不足时尤为重要（如 Kain-Fritsch、Betts-Miller 方案）。</li><br><li>边界层参数化：描述湍流混合、动量、热量、水汽的垂直输送（如 YSU、MYJ 方案）。</li><br><li>辐射参数化：描述短波（太阳辐射）与长波（地球辐射）的传输、吸收、散射、反射（如 RRTM、CAM 方案）。</li><br><li>陆面过程参数化：描述土壤温度、湿度、植被、积雪与大气的相互作用（如 Noah、CLM 方案）。</li><br><br><h4 id="sec_4">预报不确定性来源</h4><br><li>初始场误差：观测本身有误差（仪器误差、代表性误差），同化后的初始场仍非“真实大气”，微小误差随时间指数放大。</li><br><li>模式误差：物理过程参数化是近似表达，无法完全模拟真实大气；模式分辨率有限，无法解析所有尺度过程。</li><br><li>混沌特性：大气是混沌系统，对初始条件极度敏感（<span style="color:#dc2626">蝴蝶效应</span>），导致预报存在上限（可预报性极限）。</li><br><li>中纬度天气：确定性预报可信度约 7~10 天。</li><br><li>热带天气（如台风）：路径预报可信度略高，强度预报不确定性更大。</li><br><li>集合预报<span style="color:#7c3aed">集合预报</span>：通过引入初始场与模式物理方案的微小扰动，生成一组（如 50~100 个）可能的大气演化路径，量化预报不确定性。</li><br><br>
 <h3 id="sec_5"><b>第二章 主流全球与区域数值模式</b></h3><br><br><h4 id="sec_6">全球模式（Global Models）</h4><br><li>ECMWF IFS（欧洲中心）：以高分辨率、先进同化系统（4D-Var）、高质量预报著称，常作为全球模式参考基准。</li><br><li>分辨率：目前确定性预报约 9km，集合预报约 18km。</li><br><li>产品：提供<span style="color:#0891b2">确定性预报</span>（HRES）、<span style="color:#7c3aed">集合预报</span>（ENS）、再分析资料（ERA5）。</li><br><li>特点：对大尺度环流（如副高、槽脊）与温带气旋预报优势明显，但对热带气旋强度与中小尺度对流存在一定偏差。</li><br><li>GFS（美国 NCEP）：全球预报系统，免费开放，更新频繁（每 6 小时一次），是爱好者最常用的全球模式之一。</li><br><li>分辨率：目前约 0.25°（模式原生约13km，分发格点赤道约28km），垂直 127 层。</li><br><li>产品：确定性预报、集合预报（GEFS）、再分析资料（NARR）。</li><br><li>特点：数据获取便捷，对北美天气预报优势明显，对东亚天气（如台风、梅雨）预报能力逐步提升。</li><br><li>CMA-GFS / CMA-GEPS（中国气象局）：中国自主研发的全球模式与集合预报系统，逐步提升对东亚天气的刻画能力。</li><br><li>分辨率：CMA-GFS 约 25km，CMA-GEPS 约 50km。</li><br><li>产品：确定性预报、集合预报、台风集合预报。</li><br><li>特点：针对东亚复杂地形（青藏高原、东亚季风）优化，对西北太平洋台风、中国区域降水预报有本土优势。</li><br><li>JMA GSM / EPS（日本气象厅）：全球谱模式与集合系统，对西北太平洋台风路径预报有长期积累。</li><br><li>分辨率：GSM 约 20km，EPS 约 60km。</li><br><li>产品：确定性预报、集合预报、台风最佳路径<span style="color:#0891b2">最佳路径</span>。</li><br><li>特点：台风路径预报精度全球领先，对东亚降水与温带气旋预报有区域优势。</li><br><br><h4 id="sec_7">区域/中尺度模式（Mesoscale Models）</h4><br><li>CMA-MESO（中国气象局中尺度模式）：重点刻画中国区域的中小尺度天气，分辨率可达公里级，适合强对流、暴雨等局地过程。</li><br><li>分辨率：目前业务运行约 3km，覆盖中国及周边区域。</li><br><li>产品：逐小时降水、风场、温度、湿度、CAPE、PW 等。</li><br><li>特点：对中国地形（如青藏高原东侧、华南丘陵）与东亚季风系统的刻画能力较强，是强对流与暴雨预警的重要参考。</li><br><li>WRF（Weather Research and Forecasting）：科研与业务广泛使用的中尺度模式，灵活可配置，常用于个例研究与教学。</li><br><li>分辨率：可配置为 1~10km，适合对流尺度模拟。</li><br><li>物理方案：支持多种微物理、边界层、对流、辐射、陆面方案组合。</li><br><li>特点：开源免费，灵活性高，但预报质量高度依赖配置与初始场，爱好者需谨慎使用。</li><br><li>HRRR（美国 NCEP）：高分辨率快速循环区域模式，专注北美对流尺度预报，更新频繁（每 1 小时一次）。</li><br><li>分辨率：3km，覆盖美国本土。</li><br><li>产品：反射率、径向速度、CAPE、CIN、PW、风暴相对螺旋度等。</li><br><li>特点：对对流 initiation（触发）、雷暴组织化、强对流参数化有较好表现，是北美强对流预报的重要工具。</li><br><br><h4 id="sec_8">集合预报（Ensemble Forecast）深度解析</h4><br><li>原理：从初始场和模式物理方案中引入微小扰动，生成一组（如 50~100 个）可能的大气演化路径，反映大气的不确定性。</li><br><li>产品形态：</li><br><li>集合均值：所有集合成员的平均，代表最可能的发展趋势。</li><br><li>集合离散度<span style="color:#ca8a04">离散度</span>：各成员间的标准差，反映预报不确定性；离散度小→各成员收敛，预报置信度高；离散度大→各成员分歧大，预报不确定性高。</li><br><li>概率预报：如降水概率（≥0.1mm、≥10mm、≥25mm）、大风概率（≥10.8m/s、≥17.2m/s）、CAPE 概率等，表示某一事件发生的可能性。</li><br><li>集合极端成员：如最大/最小降水、最强/最弱风力的成员，反映极端天气的可能性。</li><br><li>判读意义：</li><br><li>集合均值与离散度结合：均值代表趋势，离散度代表可信度。</li><br><li>概率产品：直接给出事件发生的可能性，比确定性预报更直观。</li><br><li>集合极端成员：用于评估极端天气风险，但需谨慎解读（极端成员不代表最可能情况）。</li><br><br>

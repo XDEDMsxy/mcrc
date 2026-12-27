@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件6：1972年5月至1973年3月（强事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件6：1972年5月至1973年3月（强事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1972年5月至1973年3月；持续11个月；峰值出现在1972年11月；峰值强度2.1℃；强度等级：强；空间类型：东部型。该事件是<span style="color:#ff4444">20世纪70年代最强的厄尔尼诺，也是全球渔业与粮食市场剧烈震荡的标志性事件</span>。<br><br><h4 id="sec_2">发展过程</h4>1972年春，赤道东太平洋海温快速增暖，5月越过阈值后加速发展，11月达到2.1℃峰值，其后缓慢衰减，1973年3月结束。事件发展速度明显快于60年代各次事件，暖异常深厚、覆盖面广，峰值强度已突破2.0℃强事件门槛，是1970至1975年间ENSO循环由冷转暖的巅峰时刻。<br><br><h4 id="sec_3">环流与海气特征</h4>本次事件中沃克环流大幅减弱，赤道太平洋对流活动强烈东移，秘鲁沿岸海温异常显著偏高，冷水上翻几乎完全被抑制。遥相关波列强度大，对印度洋、西太平洋副热带高压、东亚冬季风均产生显著调制，是全球性影响事件的典型环流配置。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff2222">秘鲁鳀鱼渔业崩溃</span>，，1972年秘鲁沿岸暖水彻底替代冷水上翻，鳀鱼种群急剧衰退，捕鱼量暴跌，直接引发全球鱼粉价格飙升；<br>2.印度夏季季风大幅偏弱，印度多地区发生严重干旱，粮食减产；<br>3.澳大利亚东部严重干旱，农业损失巨大；<br>4.1972至1973年全球粮食价格大幅上涨（同期叠加多区域干旱），成为当年全球粮食市场紧张的重要气候背景；<br>5.南美沿岸多国出现暴雨与洪涝。<br>该事件以“渔业崩溃+全球粮价上涨”的连锁效应载入气候与经济史。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">1972年夏季我国东北出现严重低温冷害</span>，属于中国气象局明确的东北冷害重灾年；<br>2.<span style="color:#ff8822">1972年我国华北发生大范围春夏连旱</span>，京津地区供水紧张，为历史著名的北方大旱年，与厄尔尼诺发展年北方降水偏少的规律高度吻合；<br>3.1972至1973年冬季全国大部偏暖。<br>本次事件是我国“东北冷夏+北方大旱”组合效应最典型的厄尔尼诺年之一。<br><br><h4 id="sec_6">历史意义</h4>1972至1973事件深刻改变了国际社会对厄尔尼诺经济影响的认识。秘鲁鳀鱼业的崩溃促使海洋学界系统研究ENSO对上升流渔场的影响机制，也为后来“ENSO，粮食安全”研究提供了教科书级案例，是连接气候学与全球经济史的关键事件。<br><br><h4 id="sec_7">补充详析</h4>经济与社会影响链条详述：1972年秘鲁鳀鱼渔获量从常年的1200万吨量级骤降至不足200万吨，全球鱼粉供应锐减，鱼粉价格飙升数倍，直接推高全球养殖业与饲料成本；同期印度、澳大利亚干旱导致粮食减产，叠加1972至1973年苏联粮食进口激增，全球小麦、玉米等大宗粮食价格在1972至1974年大幅上涨，形成战后最严重的全球粮食危机之一。本次事件是“气候异常，渔业崩溃，粮价暴涨”连锁效应的经典教科书案例。<br>海洋生态影响：秘鲁沿岸暖水彻底替代冷水上翻，鳀鱼种群近乎崩溃，以鳀鱼为食的海鸟（如秘鲁鲣鸟）种群数量暴跌，生态链出现断层；多年后鳀鱼种群才逐步恢复。<br>与1982年事件对比：1972年事件峰值2.1℃低于1982年的2.7℃，但因其发生在全球粮食供需本就紧张的背景下，经济冲击反而更为尖锐。对我国而言，1972年华北春夏连旱与东北冷夏同时出现，形成“南涝北旱”之外的“北旱东北冷”特殊格局，对当年农业生产影响显著，也是我国气象部门早期ENSO业务研究的重要案例。<br><br></div>
 </div>

@@ -17,6 +17,39 @@
 </script>
 <title>第一章 海洋气象基础｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 海洋气象基础</b></h3><br><br><h4 id="sec_1">海洋与大气的耦合关系</h4><br><li>热容量差异：单位质量海水比热容约为空气的4倍；按单位体积计算，海水热容量比空气大近三千倍。海洋响应慢、记忆长（数月到数十年）；大气响应快（数日到数周）。</li><br><li>热量交换：海洋向大气输送感热<span style="color:#ca8a04">感热</span>、潜热<span style="color:#0891b2">潜热</span>（蒸发）、长波辐射；暖海面是大气的重要热源（如暖池区）。</li><br><li>动量交换：海面风应力驱动洋流与 Ekman 输运，改变海温分布与环流；大气环流（如信风、季风）受海温异常调制。</li><br><li>水汽交换：海洋是大气水汽的主要来源（蒸发），水汽通过潜热释放加热大气（如热带暖池对流）。</li><br><li>耦合系统：海气耦合系统（如 ENSO、IOD、PDO）是年际至年代际气候变率的主导机制。</li><br><br><h4 id="sec_2">海洋观测要素</h4><br><li>海面温度<span style="color:#16a34a">SST)：海洋气象核心变量；观测手段包括卫星红外/微波辐射计、浮标(浮标</span>、船舶报、Argo 浮标剖面。</li><br><li>海面风场：卫星散射计<span style="color:#1d4ed8">散射计</span>（如 QuikSCAT、ASCAT、HY-2）反演海面风矢量；用于台风强度/路径、风暴潮、海浪预报。</li><br><li>海面高度<span style="color:#7c3aed">SSH)：卫星测高(测高</span>（如 Jason、Sentinel、HY-2）监测海平面异常(SLA)，反映海洋环流/热含量变化。</li><br><li>海冰：卫星微波/可见光识别海冰范围/浓度/厚度；北极海冰面积<span style="color:#0891b2">海冰</span>是气候监测关键指标。</li><br><li>海洋盐度：卫星(如 SMOS、Aquarius)与 Argo 浮标观测，反映淡水通量（降水-蒸发-径流）与海冰融化。</li><br><br><h4 id="sec_3">海洋气象与现有手册联动</h4><br><li>climate_science.txt：ENSO/IOD/PDO 等海气耦合模态是气候学核心内容；海洋气象补充物理机制与观测。</li><br><li>typhoon_wiki.txt：台风生成/强度/路径受海温/海面风切变/海洋热含量调制；风暴潮是台风+天文潮的海洋响应。</li><br><li>cloudmap.txt：卫星识别海温(SST)、海冰、海雾、台风结构；海洋气象补充卫星反演物理。</li><br><br>
 <h3 id="sec_4"><b>第二章 海气热交换</b></h3><br><br><h4 id="sec_5">感热通量（Sensible Heat Flux）</h4><br><li>定义：海洋与大气间由温度差驱动的分子热传导（湍流输送）；公式 H = ρcp·CH·U·(Ts-Ta)（Ts海面温度、Ta气温、CH感热交换系数、U风速）。</li><br><li>特征：海面温度高于气温时（如暖洋面/冷平流），感热由海洋输向大气（加热大气）；反之海洋吸热。</li><br><li>意义：高纬度（如冬季西北太平洋、北大西洋）冷平流过暖海面，感热释放强烈，驱动对流/气旋发展（如"炸弹气旋"爆发性发展）。</li><br><li>判读：卫星/再分析感热通量场（如 ERA5、OAFlux），暖海面+冷平流=强感热释放区。</li><br><br><h4 id="sec_6">潜热通量（Latent Heat Flux）</h4><br><li>定义：海洋蒸发消耗的热量（水汽化潜热）；公式 E = ρ·CE·U·(qs(Ts)-qa)（qs海面饱和比湿、qa空气比湿、CE潜热交换系数）。</li><br><li>特征：潜热通量通常远大于感热通量（热带海洋潜热可达感热的5-10倍）；是海洋向大气输送热量的主要形式。</li><br><li>意义：暖池区（如西太平洋暖池、印度洋暖池）强潜热释放驱动深对流/沃克环流；热带气旋通过强风增强蒸发，潜热释放是台风 intensification 的能量来源。</li><br><li>判读：卫星/再分析潜热通量场，强潜热区对应暖海面+强风（如台风路径、季风槽）。</li><br><br><h4 id="sec_7">动量通量（Wind Stress）</h4><br><li>定义：海面风对海面的拖曳力（切向应力）；公式 τ = ρ·CD·U²（CD阻力系数）。</li><br><li>特征：风应力驱动海面 Ekman 输运（北半球 Ekman 输送向右偏90°），形成 Ekman 泵吸(Ekman pumping)（辐合下沉/辐散上升）。</li><br><li>意义：信风应力驱动赤道太平洋东向/西向流（如南赤道流、北赤道逆流）；季风风应力驱动印度洋/南海季风环流。</li><br><li>应用：风应力旋度决定 Ekman 泵吸，影响温跃层/海温异常（如 ENSO 发展阶段）。</li><br><br><h4 id="sec_8">海气热交换与天气/气候</h4><br><li>暖海面加热大气：促进对流/云发展，释放潜热进一步加热大气（正反馈）；如热带暖池对流、台风 intensification。</li><br><li>冷海面冷却大气：稳定大气，抑制对流；如东太平洋冷舌、本格拉寒流/秘鲁寒流区少雨（沙漠/干旱）。</li><br><li>海气反馈：海温异常→大气环流异常→风应力/热通量异常→海温进一步异常（正反馈，如 ENSO 正反馈）；负反馈可终止异常（如 ENSO 衰退）。</li><br><br>

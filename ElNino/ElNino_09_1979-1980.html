@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件9：1979年9月至1980年1月（弱事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件9：1979年9月至1980年1月（弱事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1979年9月至1980年1月；持续5个月；峰值出现在1980年1月；峰值强度0.6℃；强度等级：弱；空间类型：东部型。该事件是<span style="color:#88ddff">全部22次厄尔尼诺中持续时间最短、峰值强度最低的事件</span>，属于“勉强达标”的边缘事件。<br><br><h4 id="sec_2">发展过程</h4>1979年秋季，赤道东太平洋海温缓慢增暖，9月越过阈值，峰值0.6℃迟至1980年1月才出现，随即在2月退出事件标准，全程仅5个月。海温异常始终浅薄，未形成系统的暖水池，属于典型的弱而短促事件。<br><br><h4 id="sec_3">环流与海气特征</h4>0.6℃的峰值仅略高于事件判定阈值，沃克环流几乎未发生可辨识的减弱，热带对流活动东移微弱，遥相关波列无法建立。从环流角度看，本次事件更像一次“接近中性状态的弱扰动”，其气候影响极其有限。<br><br><h4 id="sec_4">全球影响</h4>全球范围内未发现与本次事件对应的大范围气候异常。印尼、澳大利亚、南美等敏感区的降水均处于正常波动范围，未出现显著干旱或洪涝。事件结束后，赤道太平洋迅速回到中性状态，随后在1981至1982年酝酿下一次更强事件。<br><br><h4 id="sec_5">对我国影响</h4>1979至1980年冬季我国气温总体接近常年，局部地区偏冷；1980年夏季长江中下游等地出现局地洪涝，但主要受梅雨锋与中纬度环流影响，与本次弱事件的关联缺乏明确证据。总体判断：本次事件对我国气候影响可忽略。<br><br><h4 id="sec_6">历史意义</h4>作为“阈值边缘事件”的极端样本，0.6℃峰值、5个月持续的事件形态为判定标准的边界研究提供了案例。它同时是1982年超强事件爆发前的“平静前奏”，，<span style="color:#ff6622">弱事件结束后的海洋热量积累与位相调整，往往是下一次强事件的重要背景</span>。<br><br><h4 id="sec_7">补充详析</h4>机制细节展开：本次事件峰值0.6℃仅比判定阈值高出0.1℃，其暖异常本质上属于“中性偏暖”状态，赤道次表层温跃层几乎无异常，缺乏形成海气正反馈的基础。这也解释了为何事件虽维持5个月，但全球环流几乎无响应。<br>边界意义：作为全部22次事件中强度最低、持续时间最短的样本，本次事件为ENSO事件判定标准的边界检验提供了关键案例，，若阈值设为0.6℃，事件可能被排除；0.5℃阈值则纳入。不同机构（NOAA按ONI±0.5℃持续5个月）对该时段的认定也存在差异，反映了判定标准对事件统计的敏感影响。<br>海洋热量角度：1980至1981年，赤道太平洋次表层开始积累异常暖水，为1982年超强事件的爆发埋下伏笔。事后分析表明，1982年事件之所以爆发如此迅猛，部分原因正是1979至1980年弱事件期间海洋热量并未充分释放，而是持续蓄积。这提示研究者：弱事件结束后的海洋热含量状态，是预判下一次强事件的重要指标。对我国而言，1979至1980年冬季总体接近常年，1980年夏季长江中下游局地洪涝主要受梅雨锋影响，本次弱事件未留下显著气候印迹。<br><br></div>
 </div>

@@ -17,6 +17,39 @@
 </script>
 <title>第一章 概念与分级｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 概念与分级</b></h3><br><h4 id="sec_1">什么是冷空气</h4><li>冷空气：较冷且密度较大的气团（多为极地/大陆气团），在其下方经向环流作用下向南爆发、侵袭中低纬地区的天气现象。</li><li>本质：水平温度梯度驱动的冷平流过程；伴随降温、大风、雨雪（相态复杂），是我国冬半年最主要灾害性天气之一。</li><li>天气学载体：冷高压（蒙古-西伯利亚高压）、冷锋、高空槽脊与急流耦合。</li><li>时间尺度：一次过程通常3-7天，从"酝酿-爆发-南下-影响-东移入海"完整生命周期。</li><h4 id="sec_2">什么是寒潮</h4><li>定义（国家标准 GB/T 20484-2017《冷空气等级》）：某地区冷空气过境后，日最低气温24小时内下降8℃以上（或48小时下降10℃以上、72小时下降12℃以上），且最低气温不高于4℃的冷空气活动。</li><li>核心三要素：降温幅度（8/10/12℃阶梯）+ 时间窗（24/48/72h）+ 低温阈值（≤4℃）。三者同时满足才称"寒潮"。</li><li>注意：标准针对"一次冷空气活动"，不是单站瞬时极值；实际业务中常按过程最低温、降温幅度、影响范围综合判定。</li><li>与冷空气关系：寒潮是冷空气的"强事件"子集；强冷空气、较强冷空气不一定达到寒潮标准。</li><h4 id="sec_3">寒潮分级（国家标准）</h4><li>寒潮：24h降温≥8℃ 且 最低≤4℃；或48h≥10℃ 且 ≤4℃；或72h≥12℃ 且 ≤4℃。</li><li>强寒潮：24h降温≥10℃ 且 最低≤2℃；或48h≥12℃ 且 ≤2℃；或72h≥14℃ 且 ≤2℃。</li><li>超强寒潮（特强寒潮）：24h降温≥12℃ 且 最低≤0℃；或48h≥14℃ 且 ≤0℃；或72h≥16℃ 且 ≤0℃。</li><li>区域差异：南方丘陵、华南对降温更敏感，地方标准常设更严的补充阈值（如广东、广西的寒潮标准较宽松）。</li><h4 id="sec_4">相关概念辨析</h4><li>寒潮 ≠ 强降温：必须有明确的冷空气平流背景与24/48/72h降温阶梯，单纯局地热对流冷却不算。</li><li>寒潮 ≠ 寒流："寒流"是海洋学名词（洋流），与大气寒潮无关，切勿混淆。</li><li>寒潮 ≠ 低温：寒潮强调"过程性快速降温+大风"，持续低温（如冷涌后的低温寡照）属另一类。</li><li>冷空气 ≠ 冷锋：冷锋是冷空气推进的前沿界面（锋面），冷空气是气团本身；一次寒潮常含一次或多次冷锋过境。</li>
 <h3 id="sec_5"><b>第二章 冷空气源地与路径</b></h3><br><h4 id="sec_6">主要冷空气源地</h4><li>新地岛以东洋面（巴伦支海-喀拉海）：北方路径冷空气的重要补充源地，气团经海面变性后仍可南下。</li><li>泰米尔半岛-中西伯利亚（俄罗斯中部）：经典"西伯利亚冷库"，冬季稳定冷高压堆积区。</li><li>蒙古-西伯利亚（关键源地）：全球最冷大陆性气团源地之一，冬季地面辐射冷却形成蒙古高压（亚洲高压），是入侵我国冷空气的"总阀门"。</li><li>鄂霍次克海-堪察加：东北路径冷空气来源，常经东北影响我国华北、华东。</li><h4 id="sec_7">影响我国的四条路径（天气学分类）</h4><li>西北路径（中路）：源地→蒙古→河套→华北→长江流域。降温快、影响范围广、大风显著，是我国寒潮最主要路径。</li><li>北方路径（东路）：源地→贝加尔湖→东北→华北。常经渤海、黄海南下，带来华北、华东沿海大风降温。</li><li>西方路径（西路）：源地→中亚→新疆→河西走廊→河套。前期新疆、西北降温明显，后期并入中路影响华北。</li><li>东北路径（倒灌路径）：源地→鄂霍次克海→东北。多造成东北、华北持续低温，冬季偏多时全国偏冷。</li><h4 id="sec_8">路径的天气学判别</h4><li>500hPa 环流型：西伯利亚高压脊发展、乌拉尔山阻塞高压建立、东亚大槽加深，引导冷空气沿脊前西北气流南下。</li><li>地面气压场：蒙古高压中心强度（常≥1040-1050hPa）、冷高压南下速度、3h/24h变压（正变压中心）反映爆发强度。</li><li>锋面结构：冷锋过境前后温度、露点、风向突变（西北转北风）、气压涌升、风速加大。</li><h4 id="sec_9">地形对路径的调制</h4><li>大兴安岭-太行山：迫使冷空气在华北堆积，山脉以东降温更强（冷空气"漏斗效应"）。</li><li>青藏高原：阻挡冷空气直接南下南亚，使其绕流至我国东部；高原北侧（河西走廊）是西路冷空气通道。</li><li>秦岭-淮河：我国气候分界线，也是冷空气南下强度的天然屏障；强寒潮可翻越秦岭影响四川盆地、江汉。</li><li>东北平原：开口朝北，冷空气易"灌入"并堆积，使东北成为全国冬季最冷区域之一。</li>

@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件10：1998年7月至2000年6月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件10：1998年7月至2000年6月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1998年7月至2000年6月；持续24个月；峰值出现在2000年1月；峰值强度-1.6℃；强度等级：中等；空间类型：东部型。该事件是<span style="color:#ff4444">有记录以来持续时间最长的拉尼娜（24个月）</span>，紧接1997至1998超强厄尔尼诺后形成。<br><br><h4 id="sec_2">发展过程</h4>1997至1998超强厄尔尼诺于1998年4月结束后，赤道东太平洋海温迅速大幅转冷，1998年7月越过阈值，事件持续发展，2000年1月达-1.6℃峰值，2000年6月结束。全程24个月，横跨1998至2000三个年份，是历次拉尼娜中生命史最长的。<br><br><h4 id="sec_3">环流与海气特征</h4>连续两年冷水异常使沃克环流长期维持加强状态，赤道东风异常持续，西太平洋对流长期活跃。长周期拉尼娜对全球环流的累积调制效应显著，东亚冬季风在1998至2000年连续冬季偏强。<br><br><h4 id="sec_4">全球影响</h4>1.东南亚、澳大利亚北部持续多雨；<br>2.非洲之角干旱延续；<br>3.美国西南部干旱；<br>4.大西洋飓风季连续活跃；<br>5.全球气温在1999至2000年相对回落。<br>长周期冷事件使区域气候异常呈累积放大特征。<br><br><h4 id="sec_5">对我国影响</h4>1.<span style="color:#ff8822">2000年拉尼娜导致2000/2001年冬季东北、华北气温明显偏低</span>，部分地区出现少见严寒；<br>2.1999年夏季我国北方降水偏多；<br>3.1998至1999年冬季全国大部气温偏低；<br>4.2000年春季北方沙尘天气偏多。<br>本次事件是长周期拉尼娜影响我国冷冬的典型样本。<br><br><h4 id="sec_6">历史意义</h4>作为持续最长的拉尼娜，该事件为研究长周期冷事件的演变、结束机制及其对后续ENSO循环的影响提供了最重要样本，也是“拉尼娜年冬季偏冷”规律的高置信度案例。<br><br><h4 id="sec_7">补充详析</h4>长周期机制展开：1998年7月至2000年6月长达24个月的冷事件，其形成与1997至1998超强厄尔尼诺后海洋热含量的大规模释放有关；事件期间赤道东风异常长期维持，冷水上翻持续旺盛，沃克环流长期加强，使全球环流连续两年处于拉尼娜型配置，区域气候异常呈累积放大特征。<br>对我国影响进一步展开：1999年夏季北方降水偏多，华北、东北部分流域出现洪涝；1998至1999年冬季全国大部气温偏低；2000年拉尼娜导致2000/2001年冬季东北、华北气温明显偏低，部分地区出现少见严寒，东北多地气温创同期新低；2000年春季北方沙尘天气偏多。长周期冷事件使我国连续两年冬季偏冷，是“拉尼娜年冬季偏冷”规律的高置信度案例。<br>全球影响细化：东南亚、澳大利亚北部持续多雨；非洲之角干旱延续；美国西南部干旱；大西洋飓风季连续活跃；全球气温在1999至2000年相对回落。<br>海洋与生态影响：秘鲁渔场连续丰产；全球海温持续偏低。<br>历史意义：作为持续最长的拉尼娜，该事件为研究长周期冷事件的演变、结束机制及其对后续ENSO循环的影响提供了最重要样本，也是检验长周期事件预测能力的基准案例。<br><br></div>
 </div>

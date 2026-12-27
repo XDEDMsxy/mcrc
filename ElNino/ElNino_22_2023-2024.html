@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件22：2023年10月至2024年5月（强事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件22：2023年10月至2024年5月（强事件，东部型）</b></h3><br><h4 id="sec_1">基本档案</h4><br>起止时间：2023年10月至2024年5月（2023年5月进入厄尔尼诺状态，10月正式形成事件）；峰值出现在2023年12月；峰值强度约2.0℃（中国口径，各机构分级略有差异）；强度等级：强；空间类型：东部型。该事件是<span style="color:#ff2222">紧随2020至2023“三重”拉尼娜之后的强暖事件</span>，也是全球气温再破纪录的直接推手。<br><br><br><h4 id="sec_2">发展过程</h4><br>2020至2023年“三重”拉尼娜于2023年1月结束，赤道太平洋迅速转暖：2023年5月进入厄尔尼诺状态，10月正式形成事件，2023年12月达峰，2024年4至5月结束。事件发展速度极快，从拉尼娜结束到厄尔尼诺达峰不足一年，冷暖位相转换之快为近年罕见。<br><br><br><h4 id="sec_3">环流与海气特征</h4><br>研究显示，本次事件主要由<span style="color:#4488ff">前期拉尼娜堆积的西太平洋暖水热含量释放驱动</span>，海洋动力过程贡献显著，而非经典的Bjerknes风，海温正反馈机制主导，其增暖空间型态与1997/1998、2015/2016极端事件存在差异。事件期间沃克环流明显减弱，全球热带外环流出现系统性异常。<br><br><br><h4 id="sec_4">全球影响</h4><br>1.<span style="color:#ff2222">与全球变暖叠加，推动2024年成为有记录以来最暖年（较工业化前偏高约1.54℃）</span>；<br><br>2.全球多地出现极端高温、干旱与暴雨：南美、东南亚、非洲等多区域气候异常；<br><br>3.大西洋与太平洋多个洋区海温异常偏高，珊瑚白化风险上升；<br><br>4.2023年成为此前全球最暖年（后为2024年超越），全球连续破纪录。<br><br>本次事件是“强ENSO+全球变暖”复合效应的最新样本。<br><br><br><h4 id="sec_5">对我国影响</h4><br>1.2024年汛期我国长江流域及南方降水明显偏多，多地江河超警、局地严重洪涝；<br><br>2.2023年夏季我国北方出现极端高温过程（华北多地突破历史极值）；<br><br>3.2023至2024年冬季全国大部偏暖，南方冬季多雨；<br><br>4.2024年西北太平洋台风生成数偏少，符合厄尔尼诺年特征；<br><br>5.2024年夏季南方高温范围广、强度大。<br><br>本次事件影响横跨2023至2024年，再次验证厄尔尼诺“发展年暖冬+次年南方多雨”的中国响应模式。<br><br><br><h4 id="sec_6">历史意义</h4><br>该事件为研究“拉尼娜，厄尔尼诺快速转换”“海洋动力主导型强事件”以及全球变暖背景下ENSO影响的放大效应提供了最新样本，也是2024年全球最暖纪录的核心气候背景，具有重要的科学与业务双重意义。<br><br><br></div>
 </div>

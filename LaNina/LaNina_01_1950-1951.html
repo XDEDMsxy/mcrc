@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件1：1950年1月至1951年2月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件1：1950年1月至1951年2月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1950年1月至1951年2月；持续12个月；峰值出现在1950年1月；峰值强度-1.4℃；强度等级：中等；空间类型：东部型。该事件是<span style="color:#88ddff">现代系统海洋观测记录的最早一次拉尼娜</span>，也是ENSO编年档案冷事件部分的开篇。<br><br><h4 id="sec_2">发展过程</h4>1950年初，赤道东太平洋海温即处于显著偏低状态，1月以-1.4℃的峰值强度直接越过事件阈值，此后冷水异常持续约一年，1951年2月结束。峰值即起点，随后高位维持，属于“起步即巅峰”的中等东部型事件。事件结束后赤道太平洋进入中性状态，并在1951年后期转入厄尔尼诺位相。<br><br><h4 id="sec_3">环流与海气特征</h4>拉尼娜期间赤道东风异常增强，沃克环流加强，冷水上翻加剧，赤道东太平洋海温持续偏低。热带对流活动受抑制并西移至暖池区，激发出的遥相关波列与厄尔尼诺相反，对热带外环流产生反向调制。本次事件强度中等，遥相关信号清晰但范围有限。<br><br><h4 id="sec_4">全球影响</h4>1.印度尼西亚、东南亚、澳大利亚北部降水明显偏多，局地洪涝；<br>2.南美秘鲁沿岸降水偏少，渔场冷水上翻增强、渔业增产；<br>3.北美南部、非洲之角降水偏少；<br>4.大西洋飓风活动趋于活跃。<br>整体而言，本次事件影响以“西太平洋多雨、东太平洋偏干”的典型拉尼娜格局为主，未造成大范围极端灾害。<br><br><h4 id="sec_5">对我国影响</h4>1950年我国气象观测网络尚不完善，可参考记录有限。从拉尼娜一般规律推演，冬季北方偏冷概率较大，南方降水偏少。由于当时观测资料稀疏，本次事件对我国的具体影响难以精确量化，更多作为历史背景参考。<br><br><h4 id="sec_6">历史意义</h4>作为冷事件编年的第一条记录，本次事件确立了拉尼娜事件的现代观测起点。其与1951年厄尔尼诺的紧密衔接，构成早期ENSO循环“冷转暖”的完整样本，为研究ENSO位相转换的时间尺度提供了基线记录。<br><br><h4 id="sec_7">补充详析</h4>机制细节展开：本次事件峰值出现在1950年1月，即事件一开始便处于最强状态，此后冷水异常缓慢衰减，表明其在1950年初已由前期积累的深厚次表层冷水支撑；赤道东风异常增强使秘鲁沿岸冷水上翻旺盛，海温偏低幅度在东部型事件中具有代表性。<br>分区域影响细化：印度尼西亚、菲律宾、澳大利亚北部降水明显偏多，局地出现洪涝；印度季风降水正常偏多；非洲之角降水偏少，东非旱情显现；北美南部偏干；欧洲冬季部分时段偏冷。<br>海洋与生态影响：秘鲁渔场因冷水上翻增强而渔获量上升，海鸟种群繁盛；东太平洋海温偏低有利于冷水性物种扩展。<br>观测局限性说明：1950年我国气象观测站点稀疏，ENSO监测主要依赖欧美与南美的有限台站与船舶观测，事件起止与强度存在一定不确定性；对我国影响的描述基于拉尼娜一般规律的科学推演，具体量化缺乏当时资料支撑。<br>与1951年厄尔尼诺的衔接：本次事件于1951年2月结束后，赤道太平洋仅经历半年左右中性状态便转入暖位相，早期ENSO循环“冷转暖”转换之快为研究位相转换时间尺度提供了基线参考。<br><br></div>
 </div>

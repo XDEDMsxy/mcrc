@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件13：2010年6月至2011年5月（中等事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件13：2010年6月至2011年5月（中等事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2010年6月至2011年5月；持续12个月；峰值出现在2010年12月；峰值强度-1.6℃；强度等级：中等；空间类型：东部型。该事件紧接2009至2010厄尔尼诺后形成，与随后2011至2012弱事件构成连续拉尼娜。<br><br><h4 id="sec_2">发展过程</h4>2009至2010厄尔尼诺于2010年4月结束后，赤道东太平洋海温迅速转冷，2010年6月越过阈值，12月达-1.6℃峰值，2011年5月结束。冷暖转换迅速，冷水异常深厚，峰值期横跨2010至2011年冬季。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常增强，沃克环流加强，遥相关波列清晰稳定。对东亚冬季风、西太平洋副高的调制作用显著，冷空气活动频繁。<br><br><h4 id="sec_4">全球影响</h4>1.<span style="color:#ff8822">澳大利亚2010至2011年遭遇严重洪涝</span>，，昆士兰州发生历史性大洪水，多座城市被淹；<br>2.东南亚降水偏多；<br>3.非洲之角严重干旱，引发粮食安全危机；<br>4.南美沿岸偏干。<br>本次事件全球影响以澳大利亚洪水与非洲之角干旱最突出。<br><br><h4 id="sec_5">对我国影响</h4>1.2010年汛期我国南方出现多轮强降水，长江中下游、华南多流域超警，局地严重洪涝；<br>2.2010至2011年冬季全国大部气温偏低，北方明显偏冷；<br>3.2011年春季北方沙尘偏多。<br>总体呈现“汛期多雨+冬季偏冷”的拉尼娜典型格局。<br><br><h4 id="sec_6">历史意义</h4>该事件与2009至2010厄尔尼诺的快速转换，为研究“厄尔尼诺，拉尼娜转换期”中国汛期降水跳变提供了重要样本，其与澳大利亚洪水的关联也丰富了拉尼娜全球影响研究。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步展开：2010年汛期我国南方多轮强降水，长江中下游、华南多流域超警，江西、福建、广东、湖南等地出现严重洪涝与山洪地质灾害；2010年5至7月南方多轮暴雨过程密集；2010至2011年冬季全国大部气温偏低，北方明显偏冷；2011年春季北方沙尘偏多。总体呈现“汛期多雨+冬季偏冷”的拉尼娜典型格局。<br>全球影响细化：澳大利亚2010至2011年夏季（南半球）昆士兰州遭遇历史性大洪水，多座城市被淹，数十人死亡，经济损失巨大；非洲之角2011年发生严重干旱并引发饥荒，索马里等地粮食安全危机；东南亚降水偏多；南美沿岸偏干。<br>机制细节：事件期间西太平洋异常气旋抑制水汽北上，长江下游、淮河流域降水偏多；同时东亚冬季风偏强，冷空气频繁。<br>海洋与生态影响：秘鲁渔场增产；澳大利亚大堡礁受洪水径流影响出现局部白化。<br>历史意义：该事件与2009至2010厄尔尼诺的快速转换，为研究“厄尔尼诺，拉尼娜转换期”中国汛期降水跳变提供了重要样本，其与澳大利亚洪水、非洲之角饥荒的关联也丰富了拉尼娜全球影响研究。<br><br></div>
 </div>

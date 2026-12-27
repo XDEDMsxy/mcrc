@@ -17,6 +17,39 @@
 </script>
 <title>拉尼娜事件3：1964年5月至1965年1月（弱事件，东部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>拉尼娜事件3：1964年5月至1965年1月（弱事件，东部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：1964年5月至1965年1月；持续9个月；峰值出现在1964年11月；峰值强度-1.0℃；强度等级：弱；空间类型：东部型。该事件是20世纪60年代的两次弱拉尼娜之一，处于1963年弱厄尔尼诺与1965年中等厄尔尼诺之间的转换窗口。<br><br><h4 id="sec_2">发展过程</h4>1964年春季，赤道东太平洋海温转冷，5月越过阈值，11月达-1.0℃峰值，1965年1月结束。事件短促，冷水异常浅薄，属典型的弱东部型事件。事件结束后，海温迅速转暖，直接衔接1965年5月爆发的厄尔尼诺事件。<br><br><h4 id="sec_3">环流与海气特征</h4>赤道东风异常轻度增强，沃克环流加强有限，冷水上翻偏弱，遥相关波列弱而不稳定。事件强度不足，对热带外环流的调制作用十分有限，多数地区未出现可辨识的拉尼娜信号。<br><br><h4 id="sec_4">全球影响</h4>全球影响微弱。可辨识信号包括：东南亚降水略偏多、南美沿岸略偏干，幅度均在正常波动范围。未发生与本次事件对应的大规模气象灾害。<br><br><h4 id="sec_5">对我国影响</h4>1964至1965年冬季我国气温总体接近常年，局部偏冷；1964年夏季北方部分流域降水偏多。总体判断：本次弱事件对我国气候影响有限，属于背景性信号，未出现显著冷冬或重大降水异常。<br><br><h4 id="sec_6">历史意义</h4>作为弱事件样本，该事件与前后两次厄尔尼诺的快速衔接，为研究“弱冷事件作为ENSO循环过渡阶段”提供了案例。其峰值-1.0℃的强度也定义了弱事件与中性状态的边界形态。<br><br><h4 id="sec_7">补充详析</h4>机制细节展开：本次事件峰值-1.0℃仅略高于弱事件判定阈值下限，冷水异常以表层为主，次表层温跃层异常浅薄，赤道东风增强幅度有限，沃克环流加强程度不足以激发显著遥相关波列，这是其影响微弱的根本原因。<br>分区域影响细化：东南亚降水略偏多，菲律宾、马来群岛局部偏湿；澳大利亚北部降水接近常年；南美秘鲁沿岸略偏干，渔场产量小幅上升；印度季风正常；非洲降水格局基本平稳。<br>海洋与生态影响：东太平洋渔业正常略好；全球珊瑚礁未出现显著冷胁迫事件。<br>对我国影响补充：1964至1965年冬季我国气温总体接近常年，东北、华北部分时段偏冷；1964年夏季北方部分流域降水偏多；1964年秋季华西秋雨正常。整体未出现极端冷暖或重大旱涝，属背景性弱信号。<br>与1964年拉尼娜的对比补充：本次事件紧接1963年弱厄尔尼诺，是1960年代两次弱事件中的第一例，其与1965年中等厄尔尼诺的快速衔接，展示了弱事件在ENSO循环中“过渡角色”的定位。<br>历史意义：作为弱事件样本，该事件为研究弱冷事件对东亚气候的有限影响提供了数据点，也验证了拉尼娜“冬季偏冷概率”统计规律中的例外情形，，弱事件偏冷信号并不显著。<br><br></div>
 </div>

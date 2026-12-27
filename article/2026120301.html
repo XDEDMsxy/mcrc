@@ -17,6 +17,39 @@
 </script>
 <title>专家称2027年或成史上最热一年，背后的成因是什么？影响大吗？｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>专家称2027年或成史上最热一年，背后的成因是什么？影响大吗？</b></h3><br><h4 id="sec_1">编辑：气象喵探员 审核：薛定谔的猫 发布日期：2026年12月03日</h4><br><span style="color:#1d4ed8">这极有可能是真的，明年确实将成为有记录以来最热的一年。</span><br><br>全球变暖是主因，但今年的超强厄尔尼诺显然加了一把火，现在赤道中东太平洋有大片暖水，局部表层偏高6℃以上。<br><br>其中暖水核心位于100米左右，最大偏高幅度超过了10℃，这是极其强悍的。明年在全球变暖和超强厄尔尼诺的叠加下，气候风险显著上升，南方需警惕大洪水和高温。<br><br><br><h4 id="sec_2">赤道中东太平洋表层与次表层暖水气温年年在升高，破纪录本来就是一件必然的事</h4><br>其实全球变暖是有稳定的速率的，自本世纪以来的长期趋势大约是每十年升温0.3℃，也就是每年约升温0.03℃。<br><br>这个数字很小，小到一两年的变暖不足以让体感察觉到，但由于温室气体还在上升，它是单方面增加的，没有回退趋势。<br><br>目前我们已经把这个基准抬高约1.3℃，这就决定了「最热一年」不需要非常极端的事件就能触发，是随着时间推移必然的结局，极端事件只能让这个突破的时间提前。<br><br><br>也有人会问：既然年年都开更热，为什么不是每年都破纪录呢？因为气温变化不是一条直线，是带有锯齿的斜线。<br><br>全球变暖是大背景，长期来看确实是升温，但是也有自然波动，比如厄尔尼诺、拉尼娜之类的，这会影响到短期气温。<br><br>此外太阳活动和气溶胶和也能小幅拉扯，趋势决定了斜线的斜率，波动决定了锯齿的深浅，所谓的「最热年」就是某一年恰好锯齿的峰值撞上了正在抬升的趋势线。<br><br><br>所以说最热年纪录本身就是被不断突破的，这毋庸置疑，我们可以看看这几年的升温数据，这是非常好的证据。<br><br>2023年全球气温大幅跃升，远超趋势线，2024年在此基础上继续向上，成为有气象记录以来首个突破1.5℃的年份。<br><br>去年和今年气温稍微向下，没有打破2024年创下的记录，明年距离24年刚好三年，而在23年之前旧记录是2020年和2016年，规律上就是每3~5年会突破一次记录。<br><br><br><h4 id="sec_3">今年的超强厄尔尼诺，在升温趋势下又踩了一脚油门</h4><br>自然年际变率中最强大的一项就是ENSO（厄尔尼诺-南方涛动），它足以把某一年的全球气温大幅抬高或压低。<br><br>机制很简单，正常情况下赤道太平洋盛行东风，会把暖水往西推，堆在西太平洋一侧和印尼，东太平洋表层海水温度会偏低。<br><br>厄尔尼诺发生时，信风会大幅减弱甚至反向为西风，西侧堆积的暖水会向东回流，东太平洋表层迅速变暖，同时压制深层冷水的上游，结果就是出现大片异常暖水。<br><br><br>众所周知，<span style="color:#15803d">海洋是地球上最大的热量仓库，全球变暖所产生的额外热量有90%以上最终都会储存到海洋中</span>。<br><br>当这片暖水区形成时，面向大气释放的热量和水汽都会增加，感热加热直接抬升气温，潜热释放则会给大气提供更多水汽，成云致雨的过程中也会改变大气环流。<br><br>所以厄尔尼诺年不只是海水热，连同整个热带大气环流都会被加热，再通过遥相关（比如大气波列）把影响传播到中高纬度地区，让全球大气环流都受其严重影响。<br><br><br>今年这一轮就很典型，它是在今年春季末发展起来的，已在今年11月成为有气象记录以来最强的厄尔尼诺事件。<br><br>目前它已经达到峰值状态，随着时间的推移后续它会逐步减弱，并可能会在明年后半年变为中性或转为拉尼娜。<br><br>可真正的影响其实还没到来，海气作用和大气遥相关需要一定的时间，厄尔尼诺事件发生的次年也就是2027年，往往才是影响最为剧烈，实际升温最为猛烈的时候。<br><br><br>还有一点就是，拉尼娜虽然能够压低全球平均气温，可拉尼娜的强度往往不高，目前还没有出现过超强拉尼娜。<br><br>而且在全球变暖持续加剧的背景下，拉尼娜压低气温的能力越来越弱，2021年和2022年全球依然很热，2025年也是，年末的拉尼娜状态，并没有贡献多少降温。<br><br>这能说明温室气体积累所产生的升温速度，已经超过了拉尼娜事件能够抵消掉的幅度，哪怕是强拉尼娜只能在上升的楼梯中让人歇一歇，而不是我们想要的大幅往下走。<br><br><br><h4 id="sec_4">明年成为历史最热一年后，我们需要关注哪些影响？</h4><br>重中之重还是高温问题，模式认为明年的全球平均气温大概会在1.7℃左右，但这还并不是明年气温的极限。<br><br>为什么呢？因为这张图的图表展示上限就只有1.8℃，我们可以看到，那根线是把上限给顶破了，是有机会超过1.8℃的。<br><br>这是非常危险的，因为极端高温的频率和平均气温呈正相关，如果明年成为有气象记录以来最热的一年，那么明年的极端高温的强度以及频率都可能会比较严重。<br><br><br>目前全球应对极端高温的能力依然偏弱，大片国家（特别是非洲等欠发达地区）有效空调覆盖率达不到30%。<br><br>并不是所有人想吹空调就能吹空调，甚至部分地区穷人连电风扇都没有，这在高温下是很致命的，因此明年与高温热浪有关的超额死亡人数可能也会出现峰值。<br><br>同时过高的气温会影响作物的光合作用，会使作物减产，甚至直接摧毁作物，像非洲北部以及南亚一带的部分作物（如玉米），明年出现减产的概率是比较高的。<br><br><br>然后是降水的问题，厄尔尼诺能够扰动全球大气环流，明年作为衰减年，全球降水格局会发生明显的改变。<br><br>由于上升区的转移，菲律宾、印尼以及澳大利亚的降水大概率是偏少的，我国南方地区可能有较大幅度的增多。<br><br>历史上的三次超强厄尔尼诺，都使得长江中下游流域出现洪水，1998年更是出现了全流域特大洪水，明年大概率也不例外，南方地区需要高度警惕强降水和洪水风险。<br><br><br>再者就是海洋和生态的影响，这个偏长期，一次超强厄尔尼诺足以引发海洋热浪，会让珊瑚礁白化变得更严重。<br><br>事实上全球热带珊瑚礁已经在去年突破临界点，成为有记录以来第一个突破的气候临界点，在明年它们的情况会更糟。<br><br>同时过高的全球平均气温会让冰川消融，明年北极海冰和南极冰盖的范围有可能会迎来低值，高温干旱也会让野火季拉长，北美以及澳大利亚是相对的高风险区域。<br><br><br>就从当下的情况来说，明年成为有气象记录以来最热的一年是一个极高概率甚至是必定的结果，全球变暖叠加超强厄尔尼诺，是特别糟糕且不得了的组合。<br><br><span style="color:#b91c1c">明年的气候风险必然会很高，国内和全球方面都需要得到关注。我国南方地区要关注高温和洪水，北方地区则需要关注高温以及阶段性干旱，都是一些难缠的玩意。</span><br><br><br></div>
 </div>

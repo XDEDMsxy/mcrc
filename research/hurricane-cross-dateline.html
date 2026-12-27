@@ -17,6 +17,39 @@
 </script>
 <title>北太平洋热带气旋跨国际日期变更线身份转换与结构演变研究｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>北太平洋热带气旋跨国际日期变更线身份转换与结构演变研究</b></h3><br>标签：热带气旋,飓风,台风,日界线,跨洋气旋,MCRC研究<br><br>时间：2026‑10‑08<br><br>作者：MCRC<br><br>简介：研究飓风/台风跨越180°国际日期变更线的身份判定、环流条件、结构演变、典型案例与预报误区，厘清跨线气旋命名与定级规则，分析该类长距离远洋气旋的科研意义与业务预报痛点。<br><br><br>
 <h3 id="sec_1"><b>概述</b></h3><br>热带气旋本身不存在气象本质上的“台风”与“飓风”的区别，二者完全属于同一类暖心低压天气系统，名称差异来源于全球不同海域的气象机构管辖分工。国际日期变更线大致沿180°经线穿行北太平洋中部，这片远离大陆的远洋海域，正是东北‑中太平洋飓风与西北太平洋台风两大监测责任区的地理分界线。<br><br><br>日界线以东的中太平洋、东北太平洋海域，由美国中太平洋飓风中心CPHC、美国国家飓风中心NHC负责系统监测、分析定级与飓风命名；日界线以西的西北太平洋，则由日本气象厅RSMC东京作为区域专业气象中心，承担台风编号、定级与报文发布工作，同时中国气象局也会同步开展监测分析与国内预警业务。<br><br><br>当一个热带气旋的环流中心完整越过180°经线，就会发生跨海域身份切换：向西穿越日界线，飓风转变为台风；向东穿越日界线，台风转变为飓风。这类跨线气旋属于十分罕见的路径类型，需要大尺度环流条件精准配合，往往拥有远超普通热带气旋的生命时长，同时也带来命名规则、强度比对、路径预报上一系列特殊问题。<br><br><br>本文将从海域管辖边界、官方身份判定规则、大尺度环流触发条件、云系内核结构演变、真实历史案例复盘、业务预报难点、爱好者常见认知误区以及科研价值多个维度，完整剖析飓风/台风跨越国际日期变更线的整套过程，为MCRC知识库提供系统性参考材料。本文内容仅为气象爱好者研究整理，实际防灾决策请以各国官方气象机构发布产品为准。<br><br><br>

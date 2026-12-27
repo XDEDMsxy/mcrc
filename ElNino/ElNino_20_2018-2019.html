@@ -17,6 +17,39 @@
 </script>
 <title>厄尔尼诺事件20：2018年9月至2019年6月（弱事件，中部型）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>厄尔尼诺事件20：2018年9月至2019年6月（弱事件，中部型）</b></h3><h4 id="sec_1">基本档案</h4>起止时间：2018年9月至2019年6月；持续10个月；峰值出现在2018年11月；峰值强度1.0℃；强度等级：弱；空间类型：中部型。该事件与随后的2019至2020事件构成连续两次弱事件，是2018至2020年全球气候背景的重要组成部分。<br><br><h4 id="sec_2">发展过程</h4>2018年秋季，赤道中太平洋海温越过阈值，11月即达1.0℃峰值，随后高位震荡至2019年春季，6月结束。暖中心位于中太平洋，峰值强度弱但持续时间近一年，属于“长周期弱事件”。<br><br><h4 id="sec_3">环流与海气特征</h4>中部型弱事件，对流活动在中太平洋轻度增强，遥相关波列中等偏弱。对印度季风的直接影响有限，但对澳大利亚、东南亚降水有一定调制。事件期间全球海温总体偏高，与全球变暖背景叠加，2019年成为当时有记录以来第二热年份（仅次于2016年）。<br><br><h4 id="sec_4">全球影响</h4>1.印度2019年季风降水偏少，部分地区干旱；<br>2.澳大利亚2019年高温干旱，当年成为澳大利亚有记录以来最热年之一，2019至2020年山火季（“黑色夏季”）极端严重；<br>3.非洲之角降水偏少；<br>4.南美沿岸影响有限。<br>本次事件全球影响以澳大利亚极端干旱与山火最为突出。<br><br><h4 id="sec_5">对我国影响</h4>1.2019年夏季我国南方降水偏多，江南、华南局地洪涝；<br>2.2018至2019年冬季我国气温总体偏高；<br>3.2019年秋季南方部分地区秋旱。<br>总体影响温和，未出现全流域性灾害，符合弱事件特征。<br><br><h4 id="sec_6">历史意义</h4>该事件为“弱中部型事件与澳大利亚极端干旱”的关联研究提供了样本，也再次显示全球变暖背景下，即便弱ENSO事件叠加气候增暖，仍可能放大区域极端事件强度。<br><br><h4 id="sec_7">补充详析</h4>对我国影响进一步细化：2019年夏季我国江南、华南降水偏多，湖南、江西、广西等地出现局地洪涝；2019年秋季南方部分地区出现秋旱；2018至2019年冬季全国气温总体偏高，华北、东北偏暖明显，未出现极端严寒。<br>全球影响补充：澳大利亚2019年成为有记录以来最热年之一，年降水量创历史新低，旱情从2018年持续蔓延至2019年，牧区草场枯竭、农业大幅减产；2019至2020年夏季（南半球）爆发“黑色夏季”特大山火，过火面积创纪录，数十亿动物受影响，烟霾甚至飘散至新西兰；印度2019年季风降水偏少，多地旱情；东非降水偏少，非洲之角旱情持续。<br>机制细节：弱事件对沃克环流的扰动有限，但全球变暖背景使大气持水能力增强、极端高温概率上升，弱事件与增暖背景叠加即可放大澳大利亚等敏感区的干旱与山火风险。<br>海洋与生态影响：中太平洋珊瑚礁轻度白化；澳大利亚大堡礁在2019至2020年再次出现大规模白化。<br>历史意义：该事件为研究“弱ENSO事件在全球变暖背景下的放大效应”提供了最新样本，也再次说明区域极端事件的评估必须置于全球增暖框架之下。<br><br></div>
 </div>

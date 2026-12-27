@@ -17,6 +17,39 @@
 </script>
 <title>1987年中国气候概况｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>1987年中国气候概况</b></h3>本文档对1987年1月1日至12月31日中国地区气候概况进行系统总结，涵盖四季气候、气温、降水、极端天气气候事件、大气环流背景及气候影响评估等内容。数据来源：国家气候中心、《气象》期刊年度气候述评、《中国气象年鉴》。数据发布时间：1988年初。<br><h4 id="sec_1">一、全年气候总体特征</h4><h4 id="sec_2">核心特征总结</h4><li>1987年我国大部地区年降水量基本正常，气温总体正常或偏高，光热条件较好，是气候偏暖背景下旱涝并存、局地灾害较重的一年。</li><li>气温：全国大部地区年平均气温正常或偏高，南方冬、春旱和北方伏、秋旱范围较大，仅四川、贵州、广西、内蒙古等地旱情较重。</li><li>降水：全国大部地区年降水量基本正常，汛期雨带摆动较大，各大江河水势较平稳，未发生严重水灾，但部分地区雨涝灾害较重。</li><li>冬季：1986年12月至1987年2月为建国以来最暖冬天，1月除东北外普遍比常年同期偏高2—4℃，华南、西南、江南、西北及华北大部气温偏高持续达3个月。</li><li>台风：登陆我国的台风个数比常年偏少，影响相对较轻。</li><li>风雹：全年风雹天气频繁，局地致灾较重。</li><li>环流背景：500hPa西太平洋副热带高压持续偏强，位置偏西、偏南；青藏高原高度场偏高；欧亚地区纬向环流占优势，极涡面积偏小、强度偏强；夏季100hPa南亚高压中心强度偏强。</li><li>气候年景判断：总体偏差，旱涝并存、局地灾害较重，南方冬春旱与北方伏秋旱范围较大，风雹频繁，但大江大河水势平稳。</li><h4 id="sec_3">二、四季气候概况</h4><h4 id="sec_4">冬季（1986年12月—1987年2月）</h4><li>气温方面：全国大部气温持续偏高，1月除东北外普遍比常年同期偏高2—4℃；华南、西南、江南、西北及华北大部气温偏高持续达3个月，为建国以来最暖的冬天。</li><li>冷空气活动：冬季侵入我国南方的强冷空气和寒潮常年同期平均为2.5次，该冬季没有出现寒潮过程，冷空气活动异常偏弱。</li><li>降水方面：冬季降水总体偏少，冬旱范围较大，1987年3月5日人民日报报道了冬旱范围大的情况。</li><li>区域差异：东北气温接近常年或略偏低，全国其余大部地区以显著偏暖为主。</li><li>环流特征：欧亚地区纬向环流占优势，中高纬冷空气活动偏弱，极涡面积偏小、强度偏强，西伯利亚高压偏弱，冬季风偏弱，是暖冬形成的主要环流背景。</li><h4 id="sec_5">春季（3—5月）</h4><li>气温方面：全国大部地区气温正常或偏高，光热条件较好，有利于春播和越冬作物返青。</li><li>降水方面：南方冬、春旱范围较大，四川、贵州、广西等地旱情较重；北方部分地区降水偏少，出现阶段性干旱。</li><li>主要天气过程：风雹天气频繁，局地出现雷暴大风、冰雹等强对流天气，造成农作物和农业设施受损。</li><li>主要天气过程：部分南方地区出现低温阴雨天气，对早稻育秧和水稻生产造成一定影响。</li><h4 id="sec_6">夏季（6—8月）</h4><li>气温方面：全国大部地区气温正常或偏高，光热条件较好，有利于作物生长发育。</li><li>降水方面：汛期雨带摆动较大，主要雨带位于江淮流域（29—33°N），各大江河水势较平稳，未发生严重水灾。</li><li>主要天气过程：部分地区出现雨涝灾害，雨带摆动导致局地降水集中，江淮流域部分地区出现暴雨洪涝。</li><li>主要天气过程：北方伏旱范围较大，内蒙古等地旱情较重，华北及东北降水偏少。</li><li>台风过程：登陆我国的台风个数比常年偏少，但个别台风仍造成较大影响，如第10号台风"Cary"于8月22日登陆海南三亚，造成较大风灾损失。</li><h4 id="sec_7">秋季（9—11月）</h4><li>气温方面：全国大部地区气温正常或偏高，秋高气爽的天气较多。</li><li>降水方面：北方秋旱范围较大，华北及东北降水偏少；长江以南降水增多，呈北少南多的空间分布格局。</li><li>主要天气过程：部分地区出现秋雨偏多的情况，局地出现连阴雨天气，对秋收秋种造成一定影响。</li><li>区域差异：秋季降水总体呈现北少南多特征，与超强厄尔尼诺发展期的气候异常背景相吻合。</li><h4 id="sec_8">三、气温详细分析</h4><h4 id="sec_9">年平均气温</h4><li>年平均气温：全国大部地区年平均气温正常或偏高，光热条件较好，热量资源较为充足。</li><li>区域分布：全国大部地区气温偏高，华南、西南、江南、西北及华北大部气温偏高幅度较大，东北部分地区接近常年。</li><li>逐季气温：冬季显著偏高（建国以来最暖）；春季正常或偏高；夏季正常或偏高；秋季正常或偏高。</li><h4 id="sec_10">极端高温</h4><li>极端高温：该年度此项缺公开统计资料。</li><li>高温过程：该年度此项缺公开统计资料。</li><h4 id="sec_11">极端低温与寒潮</h4><li>极端低温：该年度此项缺公开统计资料。</li><li>寒潮过程：1986年12月至1987年2月整个冬季没有寒潮过程影响我国南方，为常年同期平均（2.5次）的显著偏少。</li><li>冷空气活动：冬季侵入我国南方的强冷空气显著偏少，冷空气势力弱，是暖冬形成的重要原因。</li><h4 id="sec_12">四、降水详细分析</h4><h4 id="sec_13">年降水量</h4><li>年降水量：全国大部地区年降水量基本正常，空间分布总体呈北少南多格局。</li><li>降水分布：华北及东北降水减少，长江以南降水增多，呈北少南多的空间分布特征，与超强厄尔尼诺发展期的气候异常背景相吻合。</li><li>区域差异：四川、贵州、广西、内蒙古等地旱情较重，江淮流域部分地区降水偏多。</li><h4 id="sec_14">季降水量</h4><li>季降水量：该年度此项缺公开统计资料。</li><li>冬季降水偏少，冬旱范围较大；春季南方部分地区降水偏少，旱情持续；夏季江淮流域雨带摆动较大；秋季北方偏少、南方偏多。</li><h4 id="sec_15">主要雨季特征</h4><li>华南前汛期：该年度此项缺公开统计资料。</li><li>梅雨季：夏季主要雨带位于江淮流域（29—33°N），雨带摆动较大，江淮地区降水过程较多。</li><li>华北雨季：北方降水偏少，华北及东北夏季降水减少，伏旱范围较大。</li><li>华西秋雨：该年度此项缺公开统计资料。</li><h4 id="sec_16">主要暴雨过程</h4><li>主要暴雨过程：汛期雨带摆动较大，部分地区出现雨涝灾害，江淮流域局地暴雨洪涝较重。</li><li>主要暴雨过程：各大江河水势较平稳，未发生严重水灾，但局地暴雨仍造成较重灾情。</li><li>主要暴雨过程：该年度此项缺逐次暴雨过程公开统计资料。</li><h4 id="sec_17">五、极端天气气候事件</h4><h4 id="sec_18">高温事件</h4><li>全国大部地区气温正常或偏高，但缺少逐次高温过程的公开统计资料。</li><li>南方部分地区夏季出现阶段性高温天气，对农业和人体健康造成一定影响。</li><h4 id="sec_19">暴雨洪涝事件</h4><li>汛期雨带摆动较大，部分地区出现雨涝灾害，局地灾情较重。</li><li>各大江河水势较平稳，未发生严重水灾，但江淮流域部分地区暴雨洪涝造成农田被淹和财产损失。</li><li>四川、贵州、广西等地因前期干旱与后期局地强降水交替，出现旱涝急转现象。</li><h4 id="sec_20">台风事件</h4><li>全年登陆我国的台风个数比常年偏少，总体影响较轻。</li><li>第10号台风"Cary"于8月22日登陆海南三亚，中心附近最大风力12级（35米/秒），陵水县遭遇12级以上大风持续5小时，三亚极大风速达40米/秒（13级），造成12人受伤、房屋损坏近万间、经济损失约1.41亿元。</li><li>该年度此项缺完整台风逐次统计资料。</li><h4 id="sec_21">沙尘事件</h4><li>该年度此项缺公开统计资料。</li><h4 id="sec_22">寒潮与大风事件</h4><li>1986年12月至1987年2月整个冬季没有寒潮过程影响我国南方，为建国以来最暖冬天。</li><li>全年风雹天气频繁，局地出现大风、冰雹等强对流天气，造成农作物受损。</li><h4 id="sec_23">强对流与干旱事件</h4><li>全年风雹天气频繁，雷暴大风、冰雹等强对流天气在部分地区造成较重灾情。</li><li>南方冬、春旱和北方伏、秋旱范围较大，仅四川、贵州、广西、内蒙古等地旱情较重，全国受旱率约17.2%。</li><li>1987年为全国干旱范围较大的年份，山西出现夏秋冬连旱，全省出现近百年一遇的径流枯年。</li><h4 id="sec_24">六、大气环流背景</h4><h4 id="sec_25">ENSO演变</h4><li>ENSO演变：1987—1988年为一次超强厄尔尼诺事件，1987年处于发展期，1988年进入衰减期。</li><li>赤道海温：1986—1987年厄尔尼诺事件使赤道中、东太平洋海水表面温度比常年平均偏高约2℃，为本次超强事件的发展阶段。</li><li>气候影响：在厄尔尼诺发展年，我国夏季呈现北少南多的降水格局，华北南部、华中北部、华东中部等地气温易偏高，北方季风区秋冬季降水偏少，易形成气象干旱。</li><h4 id="sec_26">西太平洋副热带高压</h4><li>西太平洋副热带高压：500hPa西太平洋副热带高压持续偏强，位置偏西、偏南，是1987年夏季我国雨带位置偏南、北方干旱的重要环流背景。</li><li>副高异常：副高偏强偏西偏南有利于暖湿水汽向长江以南地区输送，造成长江以南降水增多、北方降水减少的北少南多格局。</li><h4 id="sec_27">东亚夏季风</h4><li>东亚夏季风：夏季风活动与副热带高压异常偏强相配合，主要雨带位于江淮流域（29—33°N），雨带摆动较大。</li><li>季风异常：厄尔尼诺发展期东亚夏季风偏弱，水汽向北输送减弱，北方地区出现大范围干旱。</li><h4 id="sec_28">极涡与中高纬环流</h4><li>极涡与中高纬环流：冬季极涡面积偏小、强度偏强，欧亚地区纬向环流占优势，中高纬冷空气活动偏弱，是暖冬形成的重要环流条件。</li><li>环流综合作用：青藏高原高度场偏高，100hPa南亚高压中心强度偏强，西太平洋副热带高压持续偏强且位置偏西偏南，共同塑造了1987年我国暖干与局地强降水并存的气候格局。</li><h4 id="sec_29">七、气候影响评估</h4><h4 id="sec_30">对农业的影响</h4><li>有利方面：全国大部地区光热条件较好，热量资源充足，有利于作物生长发育和产量形成。</li><li>不利方面：南方冬、春旱和北方伏、秋旱范围较大，四川、贵州、广西、内蒙古等地旱情较重，对农业生产造成不利影响。</li><li>洪涝影响：部分地区雨涝灾害较重，江淮流域局地暴雨造成农田被淹和农业设施损毁。</li><li>风雹影响：全年风雹天气频繁，局地冰雹和大风造成农作物倒伏、减产和农业设施损坏。</li><h4 id="sec_31">对水资源的影响</h4><li>有利方面：长江以南地区降水增多，水资源总量有所增加，有利于缓解前期水资源偏紧局面。</li><li>不利方面：北方伏、秋旱范围较大，华北及东北降水偏少，部分地区水资源供需偏紧。</li><li>区域差异：江淮流域部分地区降水偏多，局地出现洪涝；北方和西南部分地区干旱导致水资源短缺。</li><h4 id="sec_32">对能源的影响</h4><li>该年度此项缺公开统计资料。</li><li>定性描述：冬季显著偏暖使采暖耗能有所降低，但夏季部分地区高温仍对电力负荷形成一定压力。</li><h4 id="sec_33">对人体健康的影响</h4><li>有利方面：冬季显著偏暖使低温冻害和寒冷相关疾病风险降低。</li><li>不利方面：夏季部分地区高温天气增加中暑和心脑血管疾病风险；干旱地区沙尘和扬尘天气对人体呼吸系统健康造成不利影响。</li><h4 id="sec_34">对大气环境的影响</h4><li>该年度此项缺公开统计资料。</li><li>定性描述：北方地区干旱少雨，沙尘和扬尘天气增多，大气颗粒物浓度可能升高；南方降水偏多有利于大气污染物湿沉降。</li><h4 id="sec_35">八、总结与展望</h4><h4 id="sec_36">主要气候异常特征</h4><li>1987年我国气候最突出的异常特征是冬季为建国以来最暖冬天、南方冬春旱与北方伏秋旱范围较大、汛期雨带摆动大且局地雨涝较重、风雹天气频繁、登陆台风偏少。</li><li>全国大部地区年平均气温正常或偏高，年降水量基本正常，但空间分布不均，呈北少南多格局。</li><li>主要异常表现为南方冬春连旱、北方伏秋连旱、江淮流域雨带摆动大、风雹频繁、暖冬显著。</li><li>环流背景上，超强厄尔尼诺事件处于发展期、西太平洋副热带高压持续偏强偏西偏南、极涡面积偏小强度偏强、东亚夏季风偏弱，共同塑造了1987年我国暖干与局地强降水并存的气候格局。</li><h4 id="sec_37">展望1988年</h4><li>展望1988年：1987—1988年超强厄尔尼诺事件将在1988年进入衰减期，预计其将通过影响西太平洋副热带高压和东亚季风，对我国夏季雨带位置和降水分布产生显著影响，需重点关注长江流域及其以南地区降水偏多的可能性。</li><li>预计1988年我国极端天气气候事件仍将较为频繁，需重点关注区域性暴雨洪涝、干旱、台风和强对流天气的阶段性风险。</li><li>防灾减灾方面，应持续强化气象监测预报预警、流域防汛调度、农业灾害风险管理和水资源调配，提升对复合型极端事件的应对能力。</li><br></div>
 </div>

@@ -17,6 +17,39 @@
 </script>
 <title>第一章 航空气象基础｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 航空气象基础</b></h3><br><br><h4 id="sec_1">航空与气象的关系</h4><br><li>起飞/着陆阶段：最易受近地面天气影响（低空风切变、能见度、跑道积冰、侧风）。</li><br><li>巡航阶段：主要受高空急流、晴空颠簸、火山灰云、雷暴（对流层顶附近）影响。</li><br><li>进近/复飞阶段：受低云、低能见度、风切变、地形<span style="color:#db2777">地形</span>影响显著。</li><br><li>气象情报链：观测→预报→告警→AFTN/数据链分发→管制/签派→ATIS/数据链播发→机组决策→规避/备降。</li><br><br><h4 id="sec_2">航空器与气象危险天气</h4><br><li>动力系统：发动机进气/压气机结冰、火山灰侵蚀/堵塞、雷击/电晕放电。</li><br><li>气动性能：机翼/尾翼积冰改变翼型（升力↓、阻力↑、失速速度↑）、阵风/风切变导致空速骤变。</li><br><li>结构与载荷：颠簸导致结构疲劳/瞬时过载、冰雹/沙尘侵蚀机体与风挡。</li><br><li>仪表/导航：风切变/阵风导致空速不可靠、雷暴电磁干扰、GPS/惯性导航受空间天气影响。</li><br><br><h4 id="sec_3">飞行阶段与气象风险矩阵</h4><br><li>地面滑行：侧风、低能见度、跑道积水/积雪/积冰、沙尘。</li><br><li>起飞滑跑/初始爬升：低空风切变（微下击暴流）、侧风、低云/能见度、雷暴<span style="color:#dc2626">雷暴</span>。</li><br><li>爬升/巡航：晴空颠簸<span style="color:#7c3aed">晴空颠簸</span>、急流<span style="color:#1d4ed8">高空急流</span>颠簸、火山灰云、雷暴（尤其热带地区）、结冰<span style="color:#ca8a04">飞机积冰</span>。</li><br><li>下降/进近/着陆：低空风切变、低云/低能见度、跑道视程<span style="color:#0891b2">RVR</span>、侧风、地形波、下击暴流。</li><br><br>
 <h3 id="sec_4"><b>第二章 低空风切变与微下击暴流</b></h3><br><br><h4 id="sec_5">低空风切变（Low-Level Wind Shear，LLWS）</h4><br><li>定义：近地面（通常600m以下）风矢量在短距离（水平/垂直）内的剧烈变化；0-1km风矢量差&gt;10kt为航空风险阈值。</li><br><li>类型：</li><br><li>水平风切变：风向/风速沿水平方向突变（如锋面/海陆风/城市冠层边界/雷暴外流边界）。</li><br><li>垂直风切变：风速/风向随高度剧烈变化（如夜间急流/边界层顶急流）。</li><br><li>微下击暴流（Microburst）：下沉气流触地后向四周辐散形成的强外流（水平尺度&lt;4km，生命史&lt;10-15分钟）；地面外流阵风常达45m/s以上（≈85kt+），中心区风速切变极强。</li><br><br><h4 id="sec_6">微下击暴流（Microburst）</h4><br><li>物理机制：降水粒子蒸发/融化/升华冷却产生负浮力（下沉气流），下沉气流触地后向四周辐散，形成地面强风与外流边界（阵风锋）。</li><br><li>干型微下击暴流：降水少、风大（中高层干空气侵入，蒸发冷却强）；常见于干环境/夏季午后/热带地区。</li><br><li>湿型微下击暴流：伴随强降水、风大；常见于湿对流/台风外围雨带/热带飑线。</li><br><li>危害机制：起飞/着陆阶段飞机穿越微下击暴流时，先遇逆风（空速增大）→穿越下沉区（空速骤降）→遇顺风（空速进一步下降），可能导致失速/高度损失/偏离跑道。</li><br><br><h4 id="sec_7">风切变识别与预警</h4><br><li>雷达识别：多普勒天气雷达径向速度零速度线扭曲/中气旋、阵风锋回波、速度谱宽增大、三体散射<span style="color:#7c3aed">TBSS</span>。</li><br><li>地面观测：LLWAS（低空风切变报警系统）、TDWR（终端多普勒天气雷达）、机场风廓线雷达、自动站阵风记录。</li><br><li>模式产品：CAPE<span style="color:#ca8a04"> CAPE</span>≥2000J/kg（中等偏强以上，口径同dynamic_meteorology.txt）+ DCAPE≥1000J/kg + 中高层（约-10~-30℃层）有明显干层（露点递减大）= 下击暴流/微下击暴流高风险；三者叠加时微下击暴流概率显著升高。</li><br><li>机组告警：机载风切变告警系统（如 windshear warning）、PIREP（飞行员报告）确认。</li><br><br><h4 id="sec_8">风切变规避原则</h4><br><li>起飞前：获取 METAR/TAF/SIGMET，关注风切变告警；若报有风切变/雷暴，评估推迟或备降。</li><br><li>起飞/着陆中遇风切变：按机型手册执行风切变改出程序（如 TOGA 推力、保持构型、跟随飞行指引）；不盲目增加/减少推力。</li><br><li>复飞/备降：进近遇风切变/强阵风/低空能见度恶化，果断复飞或备降。</li><br><br>

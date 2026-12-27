@@ -17,6 +17,39 @@
 </script>
 <title>第一章 降水形成的宏观物理机制（深度）｜MCRC脉创气象研究基地</title>
 <style>
+/* search-entry */
+.header-search{display:flex;align-items:center;position:relative;flex:none;margin-left:auto;}
+.header-search,.header-search *{box-sizing:border-box;}
+.header-search input{
+width:230px;height:38px;border:1px solid var(--line);border-radius:19px;
+padding:0 42px 0 15px;font-size:13px;color:var(--text);background:var(--page-bg);
+outline:none;transition:border-color var(--t-fast),background var(--t-fast),box-shadow var(--t-fast);
+-webkit-appearance:none;appearance:none;
+}
+.header-search input::placeholder{color:var(--text-3);}
+.header-search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,103,196,.12);}
+.header-search button{
+position:absolute;right:4px;top:50%;transform:translateY(-50%);
+width:30px;height:30px;border:none;border-radius:50%;background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast);
+}
+.header-search button:hover{background:var(--brand-dark);}
+.header-search svg{width:15px;height:15px;}
+.nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
+.nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
+.nav-inner > a.nav-search.active{background:var(--brand-deep);}
+.nav-inner > a.nav-search::before{
+content:"";width:13px;height:13px;margin-right:6px;flex:none;
+background:currentColor;
+-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:900px){
+.header-inner{flex-wrap:wrap;}
+.header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-search input{width:100%;height:40px;}
+}
+
 :root{
 --brand:#1667c4;
 --brand-dark:#0e4f9c;
@@ -353,6 +386,11 @@ font-size:13px;
 <span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
 </span>
 </a>
+<form class="header-search" action="/search.html" method="get" role="search">
+<label class="sr-only" for="headerSearchInput">全站搜索</label>
+<input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
+<button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+</form>
 </div>
 </header>
 
@@ -368,7 +406,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a href="/search.html" data-nav="/search.html">搜索</a>
+<a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
 
@@ -392,7 +430,7 @@ font-size:13px;
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 </button>
 </div>
-<div class="search-hint">输入关键词即时检索本章节库</div>
+<div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 降水形成的宏观物理机制（深度）</b></h3><br><br><h4 id="sec_1">水汽条件（物质基础与输送机制）</h4><br>大气中必须含有足以凝结成水的气态水，且具备持续输送通道。<br><br><li>热带洋面：海温≥26.5℃（TC生成阈值），蒸发旺盛，是全球热带气旋、季风降水的主要水汽源地；潜热释放是热带系统维持的关键。</li><br><li>夏季风环流：我国夏季降水的水汽主要来自西北太平洋（副高南侧东风）、孟加拉湾（西南季风）和南海，通过低空急流（LLJ, Low-Level Jet）输送；LLJ脉动决定暴雨的"列车效应"。</li><br><li>锋面水汽辐合：暖湿气流沿锋面爬升，水汽在锋区集中释放，形成大范围持续性降水；锋面坡度决定降水效率。</li><br><li>水汽通量散度（整层积分）：负值区（辐合）对应水汽聚集，正值区（辐散）对应水汽流失；强降水区通常对应强水汽辐合中心（&lt;-5×10⁻⁵ g·cm⁻²·s⁻¹）。</li><br><li>可降水量（PWAT）：整层大气柱水汽总量，≥50mm通常对应强降水潜势；PWAT异常偏高的"大气河流（AR）"可引发极端降水。</li><br><li>比湿与相对湿度：比湿（q）表征绝对水汽含量，相对湿度（RH）表征饱和程度；RH接近100%（饱和）是云形成的必要条件。</li><br><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://www.cma.gov.cn">中国气象局：东亚夏季风水汽输送</a><br><br><h4 id="sec_2">冷却条件（相变动力与上升机制）</h4><br>水汽需要冷却至露点以下，才能凝结成液态水或凝华成固态水；冷却速率决定云滴谱与降水效率。<br><br><li><span style="color:#dc2626">绝热冷却</span>：空气上升膨胀，对外做功，内能减少，温度降低，是云和降水最主要的冷却机制；干绝热直减率（Γd≈9.8K/km）、湿绝热直减率（Γm≈4-7K/km）决定云底高度（LCL）与云厚。</li><br><li><span style="color:#ca8a04">辐射冷却</span>：地面或云顶夜间向外辐射长波，温度下降，常见于辐射雾、层云及夜间层状云降水；云顶辐射冷却可增强层云稳定性。</li><br><li><span style="color:#0891b2">平流冷却</span>：暖空气流经冷表面，通过湍流混合降温，常见于平流雾及冷锋后部的层云降水；冷平流强度决定冷却速率。</li><br><li><span style="color:#7c3aed">混合冷却</span>：不同温度气团混合，达到饱和凝结，常见于锋面附近及云内夹卷过程；夹卷混合是云顶冷却的重要机制。</li><br><li>抬升凝结高度（LCL）：气块绝热上升至饱和的高度，决定云底；自由对流高度（LFC）决定对流能否自发发展。</li><br><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://glossary.ametsoc.org">抬升凝结高度与自由对流高度,AMS Glossary</a><br><br><h4 id="sec_3">凝结核条件（相变界面与气溶胶效应）</h4><br>水汽需要依附在微小的悬浮颗粒上才能凝结，否则难以自发成核；气溶胶浓度与性质直接决定云微物理过程。<br><br><li>吸湿性核：如海盐粒子、硫酸盐气溶胶，容易吸附水汽，在低饱和度（&lt;100%）下即可激活，是海洋性降水的主要核；海盐核半径通常&gt;0.1μm。</li><br><li>非吸湿性核：如尘埃、烟粒、花粉、沙尘，需要较高的相对湿度（&gt;100%，过饱和）才能成为有效凝结核，是大陆性降水的重要核；沙尘核可充当冰核（IN）。</li><br><li>云凝结核（CCN）：控制云滴数浓度（NCCN）；CCN浓度高→云滴数多→云反照率增加（Twomey效应）→降水效率降低（"气溶胶抑制降水"）。</li><br><li>冰核（IN）：控制冰晶数浓度；IN稀缺→冰晶少→贝格隆过程缓慢→冷云降水延迟；IN丰富→冰晶多→降水效率高。</li><br><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://www.ipcc.ch">气溶胶‑云‑降水相互作用,IPCC AR6</a><br><br>
 <h3 id="sec_4"><b>第二章 云内微物理过程（降水形成的核心细节）</b></h3><br><br><h4 id="sec_5">凝结—碰并增长（暖云降水机制）</h4><br>适用于云体温度高于0℃的暖云（我国夏季常见，尤其华南前汛期）。<br><br><li>凝结增长：云滴通过水汽扩散凝结在核上，半径缓慢增大（~0.01→0.02mm），但难以直接长成雨滴（需数十分钟至数小时）；受水汽供应与扩散速率限制。</li><br><li>重力碰并：大云滴下降速度更快，捕获并吞并路径上的小云滴，体积指数增长；碰并效率（E）受滴谱分布、电荷、湍流影响。</li><br><li>自动转化：当云滴半径≥100μm时，重力作用显著，开始以雨滴形式下落；自动转化率（Paut）是暖云参数化的关键参数。</li><br><li>连续碰并：雨滴下落过程中继续碰并云滴，进一步增大；雨滴破碎（&gt;5mm）可产生更多小滴，维持滴谱。</li><br><li>影响因素：云滴谱分布（宽谱有利碰并）、上升气流强度（强上升抑制降水）、云水含量（含水量高有利）、湍流增强碰并效率。</li><br><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://www.wmo.int">暖云降水机制,WMO云物理</a><br><br><h4 id="sec_6">冰相过程（冷云降水机制）</h4><br>适用于云体温度低于0℃的冷云，是**中高纬度及强对流降水的主要机制**；我国北方暴雨、江淮梅雨常以冷云过程为主，台风降水中冷云与暖云过程共同作用。<br><br><li>贝格隆过程（冰晶效应）：冷云上部存在"过冷水+冰晶"混合区，冰晶饱和水汽压低于过冷水，水汽在冰晶上凝华增长，过冷水蒸发，冰晶迅速长大；是冷云降水的核心机制。</li><br><li>凇附增长：冰晶、雪花在下降过程中碰冻过冷水滴，形成凇附结构（如霰、冰雹胚胎）；凇附率（Vrim）决定冰相粒子增长速率。</li><br><li>繁生过程：冰晶、霰粒碰撞破碎，产生更多小冰晶，加速降水形成（如Riming‑Splintering过程，即Hallett‑Mossop机制）；繁生效率在-3℃至-8℃最高。</li><br><li>融化过程：冰晶、雪花、霰粒下降至0℃层以下，融化成雨滴；融化层厚度影响降水形态（雨/雪/雨夹雪）。</li><br><br><a style="color:var(--brand);text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://www.wmo.int">冷云微物理过程,WMO</a><br><br><h4 id="sec_7">混合相云与相变热力学</h4><br><li>混合相区：云体中同时存在过冷水、冰晶、雪晶的区域（-10℃至0℃），是降水形成的"主战场"；相变潜热释放影响云内热力结构。</li><br><li>潜热释放：凝结潜热（~2.5×10⁶ J/kg）、冻结潜热（~3.34×10⁵ J/kg）、凝华潜热（~2.83×10⁶ J/kg）；潜热释放增强浮力，促进对流发展。</li><br><li>相变平衡：冰晶与过冷水之间的水汽交换受温度、过饱和度、冰面/水面饱和水汽压差控制；贝格隆过程本质是水汽的"冰面优先"分配。</li><br><br>
