@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = [
+    ".",            # 站点根目录（首页的栏目导航卡片）
     "article",
     "wiki",
     "research",
@@ -54,8 +55,9 @@ def parse_list(path: Path):
 def main():
     total = 0
     for section in SECTIONS:
-        page = ROOT / section / "index.html"
-        list_file = ROOT / section / "list.txt"
+        base = ROOT if section == "." else ROOT / section
+        page = base / "index.html"
+        list_file = base / "list.txt"
         if not page.exists() or not list_file.exists():
             print(f"[跳过] {section}")
             continue
