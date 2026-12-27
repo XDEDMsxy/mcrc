@@ -117,6 +117,14 @@ SEARCH_PAGE = """<!DOCTYPE html>
 <meta property="og:url" content="__BASE__search.html">
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <link rel="canonical" href="__BASE__search.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <title>全站搜索｜MCRC脉创气象研究基地</title>
 <style>
 __CSS__
