@@ -40,11 +40,14 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 ├── announcement/           # 站点公告
 ├── mcrc-fy/                # 台风路径 / 云图外部存档的跳转页
 │
+├── search.html             # 全站搜索页（纯前端）
+├── search-index.json       # 全站搜索索引（自动生成）
 ├── robots.txt              # 搜索引擎抓取规则
 ├── sitemap.xml             # 站点地图
 └── tools/
     ├── gen_sitemap.py      # 站点地图生成脚本
-    └── prerender.js        # 文章静态页生成脚本
+    ├── prerender.js        # 文章静态页生成脚本
+    └── build_search.py     # 搜索索引与搜索页生成脚本
 ```
 
 每个内容栏目的结构都是一致的：
@@ -110,7 +113,8 @@ python3 -m http.server 8000
 3. 需要配图就放进 `article/photo/`，正文里用 `"文件名.png,说明"` 引用；
 4. 生成该篇的静态页：`node tools/prerender.js`（会按 `list.txt` 重新生成全部文章页）；
 5. 重新生成站点地图：`python3 tools/gen_sitemap.py`；
-6. 本地 `python3 -m http.server` 预览确认，提交并推送。
+6. 重建搜索索引：`python3 tools/build_search.py`；
+7. 本地 `python3 -m http.server` 预览确认，提交并推送。
 
 其它栏目同理，把 `article/` 换成对应目录即可。
 
@@ -138,6 +142,25 @@ python3 tools/gen_sitemap.py # 重建 sitemap.xml
 ```
 
 站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
+
+## 全站搜索
+
+站内搜索是**纯前端**实现，不需要数据库、后端服务或第三方搜索服务：
+
+- `search.html`：搜索页，导航栏右侧「搜索」进入，支持 `?q=关键词` 直接分享搜索结果；
+- `search-index.json`：索引文件，由 `tools/build_search.py` 从各栏目 `list.txt` + `txt/` 正文生成，每条包含标题、栏目、静态页地址与正文纯文本；
+- 检索方式：中文按二元组（bigram）、英文数字按词切分打分，标题命中权重最高，多个关键词用空格分隔（同时命中才返回），结果按相关度排序并高亮关键词、给出上下文摘要；
+- 侧栏可按栏目筛选，首屏不预加载索引，只有真正输入关键词时才拉取 `search-index.json`（约 2 MB，gzip 后约 600 KB，浏览器会缓存）。
+
+单篇进入索引的正文上限是 6000 字（超长文只收前 6000 字，标题与全文仍可点进原文查看），用于控制索引体积；需要调整时改 `tools/build_search.py` 里的 `BODY_LIMIT`。
+
+搜索页本身标了 `noindex,follow`，且不写进 `sitemap.xml`——它只是工具页，不参与收录。
+
+新增或修改文章后，除了静态页与站点地图，记得重建索引：
+
+```bash
+python3 tools/build_search.py   # 重建 search-index.json（并补齐各页导航入口）
+```
 
 ## 参与贡献
 
