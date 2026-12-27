@@ -435,12 +435,12 @@ let currentSearchKw = "";
 
 function updateSeo(title, rawText){
 if(!title) return;
-document.title = title + "｜MCRC脉创气象";
+document.title = title + "｜MCRC脉创气象研究基地";
 const plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
 const desc = plain.slice(0,120);
 const setMeta = (sel, attr, val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
 if(desc) setMeta('meta[name="description"]','content',desc);
-setMeta('meta[property="og:title"]','content',title);
+setMeta('meta[property="og:title"]','content',title + "｜MCRC脉创气象研究基地");
 setMeta('meta[property="og:description"]','content',desc || "气象爱好者开源科普知识库。");
 setMeta('meta[property="og:url"]','content',location.origin + location.pathname + location.search);
 setMeta('link[rel="canonical"]','href',location.origin + location.pathname + location.search);

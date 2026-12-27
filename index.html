@@ -476,7 +476,9 @@ if(!match) throw new Error("格式错误！必须是 \"标题\",\"描述\"");
 const pageTitle = match[1];
 titleEl.textContent = pageTitle;
 descEl.textContent = match[2];
-document.title = pageTitle + "｜" + match[2];
+document.title = pageTitle === "MCRC脉创气象研究基地"
+? pageTitle + "｜" + match[2]
+: pageTitle + "｜MCRC脉创气象研究基地";
 }catch(e){
 clearTimeout(timer);
 console.warn("读取title.txt失败，沿用页面内置标题：",e);
