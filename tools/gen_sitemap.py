@@ -42,9 +42,14 @@ def parse_list(path: Path):
         if not m:
             continue
         href = m.group(2)
+        # 兼容两种写法：老链接 article.html?file=ID 与新静态链接 ID.html
         q = re.search(r"[?&]file=([^&\"']+)", href)
         if q:
             items.append((m.group(1), q.group(1)))
+            continue
+        s = re.search(r"([^/]+)\.html$", href)
+        if s and s.group(1) not in ("article", "index"):
+            items.append((m.group(1), s.group(1)))
     return items
 
 
@@ -64,7 +69,7 @@ def main() -> int:
         for _title, file_id in parse_list(list_file):
             urls.append(
                 (
-                    f"{BASE_URL}{section}/article.html?file={file_id}",
+                    f"{BASE_URL}{section}/{file_id}.html",
                     str(priority),
                     "monthly",
                 )

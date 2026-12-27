@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+/**
+ * 为每篇文章生成静态页：<栏目>/<id>.html
+ *
+ * 为什么需要：
+ *   详情页原本靠 JS 读取 txt 再渲染，搜索引擎能否拿到正文要看它愿不愿意执行 JS。
+ *   这里把同一份 txt 用站点自己的渲染器（直接调用 article.html 里的 parseRawText）
+ *   预先渲染成 HTML，写进静态页，爬虫不执行 JS 也能读到完整正文。
+ *
+ * 用法：node tools/prerender.js
+ * 依赖：仅 Node.js，无第三方包；渲染逻辑始终取自 article.html，不会与线上实现分叉。
+ */
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const BASE_URL = "https://mcrc.de5.net/";
+const SITE = "MCRC脉创气象研究基地";
+
+const SECTIONS = [
+  "article",
+  "wiki",
+  "research",
+  "last-year-climate",
+  "lasttyphoon",
+  "ElNino",
+  "LaNina",
+  "announcement",
+];
+
+/* ---------- 1. 从 article.html 里取出渲染器 ---------- */
+
+const templatePath = path.join(ROOT, "article.html");
+const template = fs.readFileSync(templatePath, "utf8");
+const scriptMatch = template.match(/<script>([\s\S]*?)<\/script>/);
+if (!scriptMatch) throw new Error("article.html 中找不到内联脚本");
+
+// 一个什么都能点、什么都不报错的假 DOM，只为了让脚本能在 Node 里跑起来
+function stub() {
+  const target = function () {
+    return stub();
+  };
+  return new Proxy(target, {
+    get(_t, key) {
+      if (key === "length") return 0;
+      if (key === Symbol.iterator) return function* () {};
+      if (key === "matches") return false;
+      if (key === "dataset") return {};
+      if (key === "textContent" || key === "innerHTML" || key === "value") return "";
+      return stub();
+    },
+    set() {
+      return true;
+    },
+    apply() {
+      return stub();
+    },
+    has() {
+      return true;
+    },
+  });
+}
+
+const sandbox = {
+  document: stub(),
+  window: stub(),
+  location: { search: "", pathname: "/", origin: BASE_URL.replace(/\/$/, ""), hash: "" },
+  history: stub(),
+  console,
+  URLSearchParams,
+  AbortController,
+  setTimeout,
+  clearTimeout,
+  requestAnimationFrame: (fn) => fn && fn(),
+  matchMedia: () => ({ matches: false }),
+};
+sandbox.globalThis = sandbox;
+
+vm.createContext(sandbox);
+try {
+  vm.runInContext(scriptMatch[1], sandbox);
+} catch (e) {
+  // 末尾的 DOM 绑定会抛错，忽略即可；渲染函数在此之前已经定义好了
+}
+
+const parseRawText = sandbox.parseRawText;
+const stripBom =
+  sandbox.stripBom ||
+  ((s) => (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s));
+if (typeof parseRawText !== "function") {
+  throw new Error("未能从 article.html 取得 parseRawText，渲染器结构可能已变动");
+}
+
+/* ---------- 2. 读列表、渲染、写静态页 ---------- */
+
+const LINE_RE = /\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)/;
+
+function parseList(file) {
+  const items = [];
+  const text = stripBom(fs.readFileSync(file, "utf8"));
+  for (const raw of text.split(/\r?\n/)) {
+    const m = raw.trim().match(LINE_RE);
+    if (!m) continue;
+    const q = m[2].match(/[?&]file=([^&"']+)/);
+    if (q) items.push({ title: m[1], id: q[1] });
+  }
+  return items;
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, description }) {
+  const url = `${BASE_URL}${section}/${id}.html`;
+  const fullTitle = `${docTitle}｜${SITE}`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: docTitle,
+    description,
+    url,
+    inLanguage: "zh-CN",
+    isPartOf: { "@type": "WebSite", name: SITE, url: BASE_URL },
+    publisher: { "@type": "Organization", name: SITE, url: BASE_URL },
+  };
+
+  let html = template;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`);
+  html = html.replace(
+    /<meta name="description" content="[\s\S]*?">/,
+    `<meta name="description" content="${esc(description)}">`
+  );
+  html = html.replace(
+    /<meta property="og:title" content="[\s\S]*?">/,
+    `<meta property="og:title" content="${esc(fullTitle)}">`
+  );
+  html = html.replace(
+    /<meta property="og:description" content="[\s\S]*?">/,
+    `<meta property="og:description" content="${esc(description)}">`
+  );
+  html = html.replace(
+    /<meta property="og:url" content="[\s\S]*?">/,
+    `<meta property="og:url" content="${url}">`
+  );
+  html = html.replace(
+    /<meta property="og:type" content="[\s\S]*?">/,
+    `<meta property="og:type" content="article">`
+  );
+  html = html.replace(
+    /<link rel="canonical" href="[\s\S]*?">/,
+    `<link rel="canonical" href="${url}">`
+  );
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>`
+  );
+
+  // 让页面知道该渲染哪篇（无 JS 时下面预渲染的内容直接可见）
+  html = html.replace("<body>", `<body data-file="${esc(id)}">`);
+
+  // 侧栏目录与正文：替换掉模板里的占位块
+  const sidebarPlaceholder =
+    '<div class="sidebar-list" id="sidebarBox"><div class="load-tip">目录加载中…</div></div>';
+  const contentPlaceholder =
+    '<div class="content-area" id="contentBox"><div class="load-tip">正在读取文档 …</div></div>';
+  if (!html.includes(sidebarPlaceholder) || !html.includes(contentPlaceholder)) {
+    throw new Error("模板占位块已变动，请同步更新 tools/prerender.js");
+  }
+  html = html.replace(sidebarPlaceholder, `<div class="sidebar-list" id="sidebarBox">${sidebarHtml}</div>`);
+  html = html.replace(
+    contentPlaceholder,
+    `<div class="content-area" id="contentBox">${sectionsHtml}</div>`
+  );
+
+  // 正文已经预渲染，去掉“需要 JavaScript”的提示块
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>\n?/, "");
+
+  return html;
+}
+
+let total = 0;
+for (const section of SECTIONS) {
+  const dir = path.join(ROOT, section);
+  const listFile = path.join(dir, "list.txt");
+  if (!fs.existsSync(listFile)) {
+    console.warn(`[跳过] ${section}：没有 list.txt`);
+    continue;
+  }
+
+  const items = parseList(listFile);
+  for (const item of items) {
+    const txtFile = path.join(dir, "txt", `${item.id}.txt`);
+    if (!fs.existsSync(txtFile)) {
+      console.warn(`[跳过] ${section}/${item.id}：缺少 txt`);
+      continue;
+    }
+    const raw = stripBom(fs.readFileSync(txtFile, "utf8"));
+    const parsed = parseRawText(raw);
+    if (!parsed.length) {
+      console.warn(`[跳过] ${section}/${item.id}：正文解析为空`);
+      continue;
+    }
+
+    const docTitle = parsed[0].title || item.title;
+    const sectionsHtml = parsed.map((s) => s.html).join("\n");
+    const sidebarHtml = parsed
+      .filter((s) => s.title)
+      .map(
+        (s) =>
+          `<div class="sidebar-item"><a href="#${s.id}" role="button" data-sec-id="${s.id}">${esc(
+            s.title
+          )}</a></div>`
+      )
+      .join("");
+    const plain = sectionsHtml
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const plainBody = plain.startsWith(docTitle) ? plain.slice(docTitle.length).trim() : plain;
+    const description =
+      (plainBody || plain).slice(0, 120) || `${docTitle} —— ${SITE}收录的气象科普与档案资料。`;
+
+    const html = buildPage({
+      section,
+      id: item.id,
+      docTitle,
+      sectionsHtml,
+      sidebarHtml,
+      description,
+    });
+    fs.writeFileSync(path.join(dir, `${item.id}.html`), html, "utf8");
+    total += 1;
+  }
+  console.log(`[完成] ${section}：${items.length} 篇`);
+}
+console.log(`共生成 ${total} 个静态页`);

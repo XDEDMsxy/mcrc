@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e4f9c">
+<meta name="description" content="文档前言夏季我国北方很多区域性暴雨、突发性强对流灾害，并非单一系统造成，而是西太平洋副热带高压与中高纬冷涡相互耦合的直接产物(中国气象数...)。冷涡提供中层干冷扰动与抬升动力，副热带高压负责向北方输送源源不断的暖湿水汽，两套系统的相对位置">
+<meta property="og:title" content="副热带高压与冷涡协同致雨的环流机理与天气特征研究｜MCRC脉创气象研究基地">
+<meta property="og:description" content="文档前言夏季我国北方很多区域性暴雨、突发性强对流灾害，并非单一系统造成，而是西太平洋副热带高压与中高纬冷涡相互耦合的直接产物(中国气象数...)。冷涡提供中层干冷扰动与抬升动力，副热带高压负责向北方输送源源不断的暖湿水汽，两套系统的相对位置">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mcrc.de5.net/research/subhigh_coldvortex_rain.html">
+<meta property="og:site_name" content="MCRC脉创气象研究基地">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://mcrc.de5.net/research/subhigh_coldvortex_rain.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"副热带高压与冷涡协同致雨的环流机理与天气特征研究","description":"文档前言夏季我国北方很多区域性暴雨、突发性强对流灾害，并非单一系统造成，而是西太平洋副热带高压与中高纬冷涡相互耦合的直接产物(中国气象数...)。冷涡提供中层干冷扰动与抬升动力，副热带高压负责向北方输送源源不断的暖湿水汽，两套系统的相对位置","url":"https://mcrc.de5.net/research/subhigh_coldvortex_rain.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
+</script>
+<title>副热带高压与冷涡协同致雨的环流机理与天气特征研究｜MCRC脉创气象研究基地</title>
+<style>
+:root{
+--brand:#1667c4;
+--brand-dark:#0e4f9c;
+--brand-deep:#0a3c78;
+--brand-soft:#eaf2fc;
+--bg:#ffffff;
+--page-bg:#f4f6f9;
+--text:#333333;
+--text-2:#666666;
+--text-3:#999999;
+--title:#1f2d3d;
+--line:#e3e8ef;
+--line-light:#eef1f5;
+--card-bg:#ffffff;
+--sidebar-bg:#ffffff;
+--error:#c0341a;
+--r:4px;
+--shadow-sm:0 1px 2px rgba(31,45,61,.06);
+--shadow-md:0 4px 14px rgba(31,45,61,.10);
+--content-font-size:15px;
+--ease:cubic-bezier(0.2,0.8,0.2,1);
+--t-fast:0.15s var(--ease);
+--t-base:0.22s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+min-height:100vh;background:var(--page-bg);color:var(--text);
+font-family:"Microsoft YaHei",system-ui,-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+font-size:var(--content-font-size);line-height:1.8;
+-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none;transition:color var(--t-fast);}
+a:hover{color:var(--brand-dark);}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select{font-family:inherit;font-size:inherit;color:inherit;}
+img{max-width:100%;height:auto;display:block;}
+pre,code,table{max-width:100%;}
+pre,table{overflow-x:auto;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+.top-bar{background:var(--brand-dark);font-size:12px;line-height:1;color:rgba(255,255,255,.72);}
+.top-bar-inner{height:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.top-links a{color:rgba(255,255,255,.85);font-size:12px;}
+.top-links a:hover{color:#fff;text-decoration:underline;}
+.top-links .sep{color:rgba(255,255,255,.35);}
+.top-meta{color:rgba(255,255,255,.65);white-space:nowrap;}
+
+.site-header{background:var(--bg);border-bottom:1px solid var(--line);}
+.header-inner{
+min-height:74px;display:flex;align-items:center;gap:16px;
+padding-top:12px;padding-bottom:12px;
+}
+.site-logo-link{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+width:44px;height:44px;border-radius:var(--r);
+object-fit:contain;flex:none;
+}
+.logo-txt{display:flex;flex-direction:column;line-height:1.25;}
+.logo-cn{font-size:20px;font-weight:700;color:var(--title);letter-spacing:.5px;white-space:nowrap;}
+.logo-cn .accent{color:var(--brand);}
+.logo-en{font-size:11px;color:var(--text-3);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+
+.main-nav{
+background:var(--brand);
+box-shadow:0 2px 6px rgba(14,79,156,.18);
+position:sticky;top:0;z-index:50;
+}
+.nav-inner{
+display:flex;align-items:stretch;flex-wrap:nowrap;
+overflow-x:auto;-webkit-overflow-scrolling:touch;
+scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;white-space:nowrap;}
+
+.nav-inner > a{
+position:relative;padding:0 26px;height:44px;
+display:flex;align-items:center;
+font-size:15px;font-weight:600;color:#fff;letter-spacing:.5px;
+transition:background var(--t-fast);
+}
+.nav-inner > a:hover{background:var(--brand-dark);color:#fff;}
+.nav-inner > a.active{background:var(--brand-dark);}
+.nav-inner > a.active::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;background:#fff;}
+
+.crumb{
+font-size:13px;color:var(--text-3);
+padding:14px 0 0;
+}
+.crumb a{color:var(--text-2);}
+.crumb a:hover{color:var(--brand);}
+.crumb .sep{margin:0 6px;color:var(--text-3);}
+
+.main-wrap{
+max-width:1200px;margin:0 auto;padding:16px 20px 32px;
+display:grid;grid-template-columns:250px 1fr;gap:16px;
+align-items:start;
+}
+
+.left-sidebar{
+position:sticky;top:60px;align-self:start;
+background:var(--sidebar-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+max-height:calc(100vh - 90px);overflow-y:auto;
+}
+.sidebar-title{
+display:flex;align-items:center;gap:9px;
+font-size:16px;font-weight:700;color:var(--title);letter-spacing:.5px;
+padding:13px 16px;
+background:var(--brand-soft);
+border-bottom:1px solid var(--line);
+}
+.sidebar-title .bar{width:4px;height:16px;background:var(--brand);border-radius:2px;display:inline-block;}
+.sidebar-list{padding:8px;}
+.sidebar-item{margin:2px 0;}
+.sidebar-item a{
+display:block;color:var(--text-2);text-decoration:none;
+font-size:14px;padding:9px 12px;
+border-left:3px solid transparent;border-radius:var(--r);
+transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+cursor:pointer;line-height:1.6;
+}
+.sidebar-item a:hover{background:var(--bg-soft,#f7f9fc);color:var(--brand);}
+.sidebar-item a.active{
+background:var(--brand-soft);color:var(--brand);
+font-weight:700;border-left-color:var(--brand);
+}
+
+.right-content{
+background:var(--card-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+padding:0 0 28px;overflow:hidden;
+}
+.search-bar{
+display:flex;align-items:center;gap:0;
+padding:18px 24px 14px;
+border-bottom:1px solid var(--line-light);
+background:linear-gradient(180deg,#fbfcfe,#ffffff);
+}
+.search-field{
+flex:1;max-width:460px;
+display:flex;align-items:stretch;
+border:1px solid #d5dce6;border-radius:var(--r);
+overflow:hidden;background:#fff;
+transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(22,103,196,.12);}
+#search-input{
+flex:1;min-width:0;
+padding:9px 12px;border:none;outline:none;
+background:transparent;font-size:14px;color:var(--text);
+}
+#search-input::placeholder{color:var(--text-3);}
+.search-btn{
+width:42px;flex:none;
+background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;
+transition:background var(--t-fast);
+}
+.search-btn:hover{background:var(--brand-dark);}
+.search-btn svg{width:16px;height:16px;}
+.search-hint{margin-left:auto;font-size:12.5px;color:var(--text-3);padding-left:14px;}
+
+.content-area{
+padding:8px 24px 0;
+line-height:1.9;font-size:var(--content-font-size);
+transition:opacity 0.25s ease,transform 0.25s ease;
+}
+.content-area.is-leaving{opacity:0;transform:translateY(6px);}
+.content-area h3{
+display:flex;align-items:center;gap:10px;
+font-size:20px;font-weight:700;color:var(--title);
+margin:26px 0 14px;letter-spacing:.3px;
+padding-bottom:10px;border-bottom:1px solid var(--line-light);
+scroll-margin-top:76px;
+}
+.content-area h3::before{
+content:"";width:4px;height:20px;border-radius:2px;background:var(--brand);flex:none;
+}
+.content-area h4{
+font-size:17px;font-weight:700;color:var(--title);
+margin:22px 0 8px;padding-left:10px;
+border-left:3px solid var(--brand-soft);
+scroll-margin-top:76px;
+}
+.content-area p{margin-bottom:12px;color:var(--text-2);}
+.content-area ul{padding-left:1.5rem;margin:12px 0;list-style:none;}
+.content-area li{margin-bottom:8px;color:var(--text-2);}
+.content-area figure.wiki-figure{
+margin:24px 0;padding:12px;
+background:#fbfcfe;border:1px solid var(--line);
+border-radius:var(--r);text-align:center;
+}
+.content-area figure.wiki-figure img{
+max-width:100%;height:auto;border-radius:var(--r);
+display:block;margin:0 auto;
+}
+.content-area figure.wiki-figure figcaption{
+margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+font-size:12.5px;line-height:1.7;color:var(--text-3);text-align:center;
+}
+.search-result-count{
+font-size:13.5px;color:var(--text-2);
+margin:14px 0;padding:10px 12px;
+background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:var(--r);
+}
+.load-tip{color:var(--text-3);padding:24px 0;}
+.error-text{color:var(--error);padding:24px 0;}
+.error-text a{color:var(--brand);}
+.search-highlight{background:#fff0b8;color:inherit;padding:0 2px;border-radius:2px;font-weight:700;}
+.content-area a.cite-ref{
+font-size:.72em;vertical-align:super;color:var(--brand);
+border-bottom:1px dashed var(--brand);text-decoration:none;margin:0 1px;
+}
+.content-area a.cite-ref:hover{color:var(--brand-dark);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--brand);color:#fff;
+padding:9px 14px;border-radius:var(--r);font-size:13px;transition:top var(--t-fast);}
+.skip-link:focus{top:12px;color:#fff;}
+
+footer{background:var(--brand-deep);color:rgba(255,255,255,.72);}
+.footer-inner{padding:26px 20px 30px;text-align:center;}
+.footer-links{
+display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+padding-bottom:14px;margin-bottom:14px;
+border-bottom:1px solid rgba(255,255,255,.14);
+font-size:13px;
+}
+.footer-links a{color:rgba(255,255,255,.82);}
+.footer-links a:hover{color:#fff;text-decoration:underline;}
+.footer-links .sep{color:rgba(255,255,255,.3);}
+.footer-copy{font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.62);}
+
+@media (max-width:900px){
+.main-wrap{grid-template-columns:1fr;padding-top:14px;}
+.left-sidebar{position:static;max-height:none;}
+.search-hint{display:none;}
+}
+@media (max-width:768px){
+.top-bar-inner{height:auto;padding:8px 0;flex-direction:column;align-items:flex-start;gap:6px;}
+.top-meta{font-size:11.5px;}
+.header-inner{min-height:auto;gap:10px;}
+.logo-mark{width:38px;height:38px;}
+.logo-cn{font-size:17px;}
+.logo-en{font-size:10px;}
+.nav-inner > a{padding:0 16px;height:42px;font-size:14px;flex:none;justify-content:center;}
+.nav-inner > a.active::after{left:16px;right:16px;}
+.search-bar{padding:14px 16px 12px;}
+.content-area{padding:4px 16px 0;font-size:14.5px;}
+.right-content{padding-bottom:20px;}
+}
+
+@media (max-width:600px){
+.wrap{padding-left:14px;padding-right:14px;}
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+
+.top-bar-inner{gap:6px;}
+.top-links{gap:6px;}
+.top-links a{font-size:11.5px;}
+.top-links .sep{font-size:11px;}
+
+.site-logo-link{gap:9px;min-width:0;}
+.logo-txt{min-width:0;}
+.logo-cn{font-size:15.5px;white-space:normal;line-height:1.35;letter-spacing:0;}
+.logo-en{font-size:9px;white-space:normal;line-height:1.4;letter-spacing:.2px;}
+.header-inner{gap:10px;}
+
+.nav-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;padding:0 16px;height:46px;font-size:13.5px;
+  justify-content:center;text-align:center;white-space:nowrap;}
+
+.nav-inner > a:active,.btn:active,.card:active{transform:scale(.98);}
+
+.footer-inner{padding:20px 14px 24px;}
+.footer-copy{font-size:11.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+
+@media (max-width:600px){
+.main-wrap{padding:12px 14px 26px;gap:12px;}
+.crumb{font-size:12px;padding:10px 0 0;}
+
+.left-sidebar{position:static;max-height:none;}
+.sidebar-title{padding:10px 12px;font-size:14px;}
+.sidebar-list{display:flex;gap:6px;overflow-x:auto;padding:8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+.sidebar-item{flex:none;margin:0;}
+.sidebar-item a{white-space:nowrap;font-size:12.5px;padding:7px 11px;
+  border-left:none;border:1px solid var(--line);border-radius:999px;}
+.sidebar-item a.active{border-color:var(--brand);border-left-color:var(--brand);}
+
+.search-bar{padding:12px 12px 10px;}
+#search-input{font-size:13.5px;padding:9px 10px;}
+.search-btn{width:40px;}
+.content-area{padding:4px 14px 0;font-size:14.5px;}
+.content-area h3{font-size:17px;margin:20px 0 12px;scroll-margin-top:64px;}
+.content-area h4{font-size:15.5px;scroll-margin-top:64px;}
+.content-area p{font-size:14px;}
+.content-area figure.wiki-figure{padding:8px;margin:18px 0;}
+.content-area figure.wiki-figure figcaption{font-size:11.5px;}
+.search-result-count{font-size:12.5px;padding:8px 10px;}
+.footer-links{font-size:12px;gap:8px;}
+}
+
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-file="subhigh_coldvortex_rain">
+<a class="skip-link" href="#contentBox">跳转到正文</a>
+
+<div class="top-bar">
+<div class="wrap top-bar-inner">
+<div class="top-links">
+<a href="https://www.cma.gov.cn/" target="_blank" rel="noopener noreferrer">中国气象局</a>
+<span class="sep">|</span>
+<a href="https://www.nmc.cn/" target="_blank" rel="noopener noreferrer">中央气象台</a>
+<span class="sep">|</span>
+<a href="https://www.weather.com.cn/" target="_blank" rel="noopener noreferrer">中国天气网</a>
+</div>
+<div class="top-meta" id="topDate"></div>
+</div>
+</div>
+
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-logo-link" href="/index.html">
+<img class="logo-mark" src="/mcrc.png" alt="MCRC脉创气象研究基地">
+<span class="logo-txt">
+<span class="logo-cn">MCRC<span class="accent"> · </span>脉创气象研究基地</span>
+<span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
+</span>
+</a>
+</div>
+</header>
+
+<nav class="main-nav" aria-label="全站栏目导航">
+<div class="wrap nav-inner" id="mainNav">
+<a href="/index.html" data-nav="/index.html">首页</a>
+<a href="/article/index.html" data-nav="/article/">文章</a>
+<a href="/wiki/index.html" data-nav="/wiki/">知识库</a>
+<a href="/research/index.html" data-nav="/research/">研究</a>
+<a href="/last-year-climate/index.html" data-nav="/last-year-climate/">历年气候</a>
+<a href="/lasttyphoon/index.html" data-nav="/lasttyphoon/">历年台风</a>
+<a href="/ElNino/index.html" data-nav="/ElNino/">厄尔尼诺</a>
+<a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
+<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
+<a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+</div>
+</nav>
+
+<div class="wrap crumb">
+<a href="/index.html">首页</a><span class="sep">&gt;</span><span>知识库正文</span>
+</div>
+
+<div class="main-wrap">
+
+<aside class="left-sidebar">
+<div class="sidebar-title"><span class="bar"></span>本页目录</div>
+<div class="sidebar-list" id="sidebarBox"><div class="sidebar-item"><a href="#sec_0" role="button" data-sec-id="sec_0">副热带高压与冷涡协同致雨的环流机理与天气特征研究</a></div></div>
+</aside>
+
+<div class="right-content">
+<div class="search-bar">
+<div class="search-field">
+<label class="sr-only" for="search-input">搜索标题或正文内容</label>
+<input id="search-input" placeholder="搜索标题或正文内容" autocomplete="off">
+<button class="search-btn" type="button" aria-label="搜索">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</button>
+</div>
+<div class="search-hint">输入关键词即时检索本章节库</div>
+</div>
+<div class="content-area" id="contentBox"><h3 id="sec_0"><b>副热带高压与冷涡协同致雨的环流机理与天气特征研究</b></h3><h4 id="sec_1">文档前言</h4>夏季我国北方很多区域性暴雨、突发性强对流灾害，并非单一系统造成，而是<span style="color:#ff2222">西太平洋副热带高压与中高纬冷涡相互耦合的直接产物</span><a class="cite-ref" href="https://sci.cma.cn/site/article/id/39725.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI1MmMyZDFlZmM3YzEyMmFkLTk0YjdlNGQwN2ZhZGI4ZTUifQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国气象数...)">(中国气象数...)</a>。冷涡提供中层干冷扰动与抬升动力，副热带高压负责向北方输送源源不断的暖湿水汽，两套系统的相对位置、强度、移动速度直接决定降雨落区、强度、持续时间与灾害类型<a class="cite-ref" href="https://www.cma.gov.cn/kppd/kppdsytj/201308/t20130823_224141.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIwOWM4ZTNhZDRlMzdjNDgyLWQzYmU1ODhhOTMxYzA1OWEifQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国气象局)">(中国气象局)</a>。<br>本文从两套系统基础结构、环流配置分型、区域天气表现、灾害特征、预报难点、极端情景、气候总结七个维度，解析副高‑冷涡协同降雨的完整机理。<br><h4 id="sec_2">一、两大系统基础属性：冷暖对峙的配置前提</h4>1.冷涡（以东北冷涡为代表）：对流层中高层冷性闭合低压，中心气温显著低于周边，<span style="color:#4488ff">主体位于3000‑5500米高空</span>，生命史普遍2‑7天，冷涡后部持续分裂小股冷空气南下，制造不稳定层结与抬升条件<a class="cite-ref" href="https://sci.cma.cn/site/article/id/39725.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI1MmMyZDFlZmM3YzEyMmFkLTk0YjdlNGQwN2ZhZGI4ZTUifQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国气象数...)">(中国气象数...)</a>。冷涡本身水汽条件有限，若无南方水汽输送，仅产生局地对流、雷暴大风、冰雹。<br>2.西太平洋副热带高压：副高本体内部下沉增温、晴热少雨；<span style="color:#ff6622">强降雨发生在副高西北侧外围西南气流区</span>，该区域是夏季向华北、东北输送南海、西太平洋水汽的核心通道<a class="cite-ref" href="https://www.nmic.cn/site/article/id/41056.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJkb2NfaWQiOiI5YWMyOWI1NWM5ZTcwMmUwLTRmY2Q5OGE2ZWQ3OTczMzQiLCJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowfQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(国家气象信...)">(国家气象信...)</a>。<br>协同致雨核心条件：<span style="color:#ff4444">冷涡南下东移，副高北抬西伸，两者距离适度靠近，冷暖空气在副高西北‑冷涡南侧之间交汇</span>。<br>若两者距离过远，冷暖无法交汇，则不会出现大范围强降雨。<br><h4 id="sec_3">二、副高‑冷涡典型环流配置分型</h4>【1.副高偏北稳定型（盛夏主流暴雨型，7‑8月高发）】<br>环流特征：<br>-副高脊线北抬至30°N以北，西伸脊点抵达黄淮、朝鲜半岛一带，形成高压坝阻挡冷涡快速东移出海。<br>-冷涡维持在内蒙古东部、东北北部，移动缓慢。<br>-两者之间形成强西南低空急流，<span style="color:#2288ff">大量暖湿水汽持续向北输送至东北、华北</span>。<br>天气表现：<br>-区域性持续性暴雨为主，短时强降水频发，累计雨量大，容易诱发流域洪涝、城市内涝。<br>-降雨主要落在冷涡东南侧、副高西北侧的交汇带状区域。<br>机理要点：副高稳定维持是降雨长时间持续的关键，高压坝使冷涡滞留，冷暖对峙时间拉长。<br><br>【2.副高偏南、冷涡快速东移型（初夏强对流型，5‑6月高发）】<br>环流特征：<br>-副高脊线位置偏南，水汽向北输送偏弱。<br>-冷涡东移速度快，冷空气冲击强。<br>-低层水汽有限，高层冷平流极强，<span style="color:#ff8822">上冷下暖对流不稳定极强</span>。<br>天气表现：<br>-以突发性强对流为主：雷暴大风、冰雹、局地短时暴雨，降水分散，范围不大但灾害猛烈<a class="cite-ref" href="https://qxxb.cmsjournal.net/cn/article/doi/10.11676/qxxb2024.20230029?f_link_type=f_linkinlinenote&amp;flow_extra=eyJkb2NfcG9zaXRpb24iOjAsImRvY19pZCI6Ijk1ZTI2NDJmNTBmNDc1ODYtZGUxMTRmMmVlZDA1YzQ3MiIsImlubGluZV9kaXNwbGF5X3Bvc2l0aW9uIjowfQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(气象学报)">(气象学报)</a>。<br>-强对流呈散点分布，落区难以精准预判。<br><br>【3.副高断裂/后退型（极端局地特大暴雨情景）】<br>环流特征：<br>-副高出现断裂或者阶段性南退，冷涡底部槽南伸至华北、黄淮。<br>-副高外围急流依旧维持强水汽输送，冷涡带来高空辐散条件，高低空急流耦合。<br>天气表现：<br>-局部极端小时雨强，短时降雨爆发力极强，容易出现历史极端降水事件。<br>-雨带收缩变窄，暴雨中心高度集中。<br><br>【4.冷涡远离、副高独控】<br>环流特征：冷涡北撤远离我国，区域完全处于副高主体内部。<br>天气表现：高温闷热，下沉气流压制对流，基本无明显降雨。<br><h4 id="sec_4">三、不同区域受副高‑冷涡系统的天气影响</h4>【1.东北地区（受该配置影响最频繁区域）】<br><span style="color:#ff2222">东北是副高‑冷涡协同降雨最典型的高频影响区</span><a class="cite-ref" href="https://www.cma.gov.cn/kppd/kppdsytj/201308/t20130823_224141.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJkb2NfcG9zaXRpb24iOjAsImRvY19pZCI6IjA5YzhlM2FkNGUzN2M0ODItZDNiZTU4OGE5MzFjMDU5YSIsImlubGluZV9kaXNwbGF5X3Bvc2l0aW9uIjowfQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国气象局)">(中国气象局)</a>。<br>1.降雨特征：<br>-副高北抬到位时，易出现连续多日区域性暴雨，松嫩、辽河流域洪涝风险显著升高<a class="cite-ref" href="https://qikan.camscma.cn/cn/article/pdf/preview/20020220.pdf?f_link_type=f_linkinlinenote&amp;flow_extra=eyJkb2NfcG9zaXRpb24iOjAsImRvY19pZCI6IjI1ZWU2NTkxYWM2NTQ3ODgtMDZkMTNiYTBkODdhM2Y2ZiIsImlubGluZV9kaXNwbGF5X3Bvc2l0aW9uIjowfQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(应用气象学...)">(应用气象学...)</a>。<br>-当副高偏南水汽不足时，冷涡主导，多发冰雹、雷暴大风灾害。<br>2.空间分布规律：<br>-强降雨集中在吉林中南部、辽宁大部、黑龙江东南部；冷涡西北侧多为干冷无雨区。<br>3.季节差异：<br>-5‑6月：副高尚未北进，多强对流、少大范围暴雨。<br>-7‑8月：副高北抬，水汽充分，暴雨洪涝风险达到峰值。<br><br>【2.华北（京津冀、内蒙古中东部）】<br>环流特点：冷涡可以自蒙古东移南下，副高西北侧西南气流将水汽输送至华北平原，冷暖在燕山‑太行山山前交汇，<span style="color:#ff6622">地形进一步放大降雨强度</span><a class="cite-ref" href="https://www.iapjournals.ac.cn/dqkx/cn/article/pdf/preview/10.3878/j.issn.1006-9895.2007.04.17.pdf?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIxYzk5Zjg0ODdmZTA3YTgzLWNjZmVhMzIyZDc5OGNlMGUifQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国科学院...)">(中国科学院...)</a>。<br>天气表现：<br>1.既可以出现区域性暴雨，也常发生局地突发性对流暴雨。<br>2.降雨离散性强，经常出现“局地大暴雨，周边小雨无雨”的空间差异。<br>3.当冷涡移动快、水汽不足，以雷雨大风、冰雹为主。<br><br>【3.黄淮区域】<br>只有冷涡深度南伸、同时副高维持西伸北抬时，黄淮才会受该组合影响。<br>天气：暴雨范围广，常和梅雨、华西秋雨系统叠加；冷涡减弱后降雨快速消退。<br><h4 id="sec_5">四、副高‑冷涡协同致雨的关键动力与水汽机理</h4>1.层结条件：冷涡中层带来干冷空气，副高输送低层暖湿气流，<span style="color:#4488ff">构建上干冷、下暖湿的强对流不稳定层结</span>，为对流爆发提供基础。<br>2.水汽通道：暴雨的必要前提，副高西北侧西南低空急流，将南海、西太平洋水汽源源不断向北输送；若低空急流减弱中断，降雨迅速减弱。<br>3.抬升与辐散双重驱动：<br>-冷涡底部高空槽提供强迫抬升；<br>-高空急流右侧的高层辐散，抽吸底层空气上升，高低空耦合放大垂直运动<a class="cite-ref" href="http://www.iapjournals.ac.cn/dqkx/article/doi/10.3878/j.issn.1006-9895.2011.20183?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiI4ZjdiN2NlNjM1MzVlM2NlLTNlYTE4YTljNGFlY2E2NTkifQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国科学院...)">(中国科学院...)</a>。<br>4.系统移动对降雨持续度的控制：<br>-副高形成高压坝，冷涡移动受阻停滞：降雨持续时间长，累计雨量巨大。<br>-副高东退、冷涡快速移出：降雨过程短促快速结束。<br><h4 id="sec_6">五、主要灾害类型与预报难点</h4>灾害分类：<br><li>暴雨洪涝类：持续性强降雨，河流涨水、城市内涝、山洪地质灾害。</li><li>强对流类：短时强降雨、冰雹、10级以上雷暴大风，局地破坏力极强。</li>预报核心难点：<br>1.<span style="color:#ff4444">降雨落区离散性强，暴雨和强对流常呈现局地爆发特征</span>，模式经常低估中小尺度对流发展，强降水中心位置偏差大<a class="cite-ref" href="http://www.iapjournals.ac.cn/dqkx/article/doi/10.3878/j.issn.1006-9895.2210.22107?f_link_type=f_linkinlinenote&amp;flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiJiMjM0NDFlMDJhYWY5OTMxLWY1NzIzMTRjNGU5OTJlNmMifQ%3D%3D&amp;viewType=citedby-info" target="_blank" rel="noopener noreferrer" title="(中国科学院...)">(中国科学院...)</a>。<br>2.两套系统强度、相对距离微小变化，就会造成雨带南北东西大幅摆动。<br>3.冷涡后部不断分裂短波扰动，可多轮触发降雨，造成“间歇性反复降雨”。<br>4.冷涡本身为高空系统，地面天气特征不明显，容易低估对流潜势。<br><h4 id="sec_7">六、极端情景：高风险配置识别条件</h4>当同时满足以下多条条件，需高度警惕极端强降雨风险：<br>1.东北冷涡维持3天以上，上游有阻塞高压，冷涡移动缓慢近乎停滞。<br>2.西太平洋副热带高压明显北抬西伸，高压坝建立，阻挡冷涡东移。<br>3.850hPa低空西南急流建立并维持，水汽通量显著偏大。<br>4.高空急流位置配合，暴雨区处于高空急流入口右侧高层辐散区。<br><span style="color:#ff8822">该类极端配置多出现于7‑8月盛夏，容易触发区域性严重洪涝事件</span>。<br>如果副高位置偏南，水汽供给不足，即使冷涡很强，也只会出现强对流而不会大范围暴雨。<br><h4 id="sec_8">七、气候意义总结</h4>1.副热带高压与冷涡的相互博弈，是<span style="color:#22bb66">我国夏季北方雨季最重要环流机制之一</span>，直接决定东北、华北夏季旱涝格局<a class="cite-ref" href="https://www.cma.gov.cn/kppd/kppdsytj/201308/t20130823_224141.html?f_link_type=f_linkinlinenote&amp;flow_extra=eyJkb2NfaWQiOiIwOWM4ZTNhZDRlMzdjNDgyLWQzYmU1ODhhOTMxYzA1OWEiLCJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowfQ%3D%3D" target="_blank" rel="noopener noreferrer" title="(中国气象局)">(中国气象局)</a>。<br>2.冷涡负责提供高空冷空气扰动与动力抬升，副高扮演水汽输送枢纽角色；二者缺一不可。仅有冷涡多干对流，仅有副高多高温闷热。<br>3.副高脊线南北摆动、冷涡的滞留与移动，共同调控雨带位置、降雨时长。<br>4.地形（燕山、太行山、长白山区）会进一步放大交汇区降水强度，山区是灾害高风险地带。<br><h4 id="sec_9">研究免责与数据说明</h4>本文基于中国气象局冷涡暴雨专项复盘、中科院大气物理研究所环流机理文献、气象学报相关研究整理归纳，为气象爱好者深度研究存档。<br>本文不构成官方天气预测、防灾决策依据。<br>实际天气存在多系统叠加（台风、切变线、锋面等）的复杂特例，本文描述为气候常态特征。<br>仅供气象学习、研究、科普交流使用。<br><br><br></div>
+</div>
+</div>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-links">
+<a href="/index.html">首页</a><span class="sep">|</span>
+<a href="/article.html?file=introduction">介绍</a><span class="sep">|</span>
+<a href="/article.html?file=about">关于我们</a>
+</div>
+<div class="footer-copy">
+© 2026 MCRC脉创气象研究基地｜爱好者科普，非官方气象资料<br>
+全部内容仅供圈内交流，防灾请以 CMA、JTWC 等官方发布为准。
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+var el = document.getElementById("topDate");
+if(!el) return;
+var d = new Date();
+var w = ["日","一","二","三","四","五","六"][d.getDay()];
+el.textContent = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日 星期" + w;
+})();
+
+let parsedData = [];
+let allSections = [];
+let activeSectionId = null;
+let isPageEntering = true;
+const docCache = {};
+let currentSearchKw = "";
+
+function updateSeo(title, rawText){
+if(!title) return;
+document.title = title + "｜MCRC脉创气象研究基地";
+const plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+const desc = plain.slice(0,120);
+const setMeta = (sel, attr, val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
+if(desc) setMeta('meta[name="description"]','content',desc);
+setMeta('meta[property="og:title"]','content',title + "｜MCRC脉创气象研究基地");
+setMeta('meta[property="og:description"]','content',desc || "气象爱好者开源科普知识库。");
+setMeta('meta[property="og:url"]','content',location.origin + location.pathname + location.search);
+setMeta('link[rel="canonical"]','href',location.origin + location.pathname + location.search);
+}
+
+function highlightInHtml(html, kw) {
+if (!kw) return html;
+const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
+return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
+}
+function parseRawText(text){
+const sections = [];
+const lines = text.replace(/\r/g,"\n").split("\n");
+let currentHtml = "";
+let titleIdCounter = 0;
+let currentSection = null;
+let brCount = 0;
+for(let rawLine of lines){
+let line = rawLine;
+line = line.replace(/;;[\s\S]*?;;/g,"");
+const trimLine = line.trim();
+const titleMatch = trimLine.match(/^\/\/(.+?)\/\//);
+if(titleMatch){
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+const titleText = titleMatch[1];
+const sid = "sec_"+titleIdCounter;
+currentSection = {
+id:sid,
+title:titleText,
+html:`<h3 id="${sid}"><b>${escapeHtml(titleText)}</b></h3>`
+};
+titleIdCounter++;
+currentHtml = "";
+brCount=0;
+continue;
+}
+const h4Match = trimLine.match(/^===(.+?)===/);
+if(h4Match){
+const subId = "sec_"+titleIdCounter;
+titleIdCounter++;
+currentHtml += `<h4 id="${subId}">${escapeHtml(h4Match[1])}</h4>`;
+brCount=0;
+continue;
+}
+const photoOuter = trimLine.match(/^[ \t]*“(.+?)”[ \t]*$/);
+if(photoOuter){
+let inner = photoOuter[1];
+const sepIdx = inner.search(/[，,]\s*"/);
+let fname, caption = "";
+if(sepIdx >= 0){
+fname = inner.slice(0, sepIdx);
+caption = inner.slice(sepIdx).replace(/^[，,]"?/,"").replace(/[”"]$/,"").trim();
+} else {
+fname = inner;
+}
+fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
+if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
+currentHtml += `<figure class="wiki-figure">`
++   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
++   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
++ `</figure>`;
+brCount=0;
+continue;
+}
+}
+const listMatch = trimLine.match(/^- (.*)/);
+if(listMatch){
+currentHtml += `<li>${parseInline(escapeHtml(listMatch[1]))}</li>`;
+brCount=0;
+continue;
+}
+if(trimLine === ""){
+if(brCount<2){
+currentHtml += "<br>";
+brCount++;
+}
+continue;
+}
+brCount=0;
+currentHtml += parseInline(escapeHtml(line)) + "<br>";
+}
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+return sections;
+}
+function safeUrl(u){
+const s = String(u).trim();
+if(/^https?:\/\//i.test(s) || s.startsWith("/") || s.startsWith("./") || s.startsWith("#")) return s;
+return "#";
+}
+function parseInline(str){
+str = str.replace(/\[\[([^\]]+)\]\]\(\s*(https?:[^)\s"]+)(?:\s+"[^"]*")?\)/g,function(m,label,url){
+return `<a class="cite-ref" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${label}">${label}</a>`;
+});
+str = str.replace(/\[\[([^\]]+)\]\]/g,"$1");
+str = str.replace(/\((https?:\/\/[^\s,()]+),([^()]+?)\)/gi,function(m,url,name){
+name = name.trim();
+return `<figure class="wiki-figure">`
++   `<img src="${safeUrl(url)}" alt="${name}" loading="lazy">`
++   (name ? `<figcaption>${name}</figcaption>` : "")
++ `</figure>`;
+});
+str = str.replace(/\((.+?),"((?:https?:\/\/|\/).+?)"\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),((?:https?:\/\/|\/).+?)\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),(#[\da-fA-F]{6})\)/g,`<span style="color:$2">$1</span>`);
+return str;
+}
+function escapeHtml(str){
+return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderSidebar(data){
+const box = document.getElementById("sidebarBox");
+let html = "";
+allSections = data.filter(s=>s.title);
+allSections.forEach(sec=>{
+html += `<div class="sidebar-item"><a href="#${sec.id}" role="button" data-sec-id="${sec.id}">${escapeHtml(sec.title)}</a></div>`;
+});
+box.innerHTML = html||"<div class='load-tip'>暂无目录</div>";
+box.querySelectorAll("a[data-sec-id]").forEach(a=>{
+a.addEventListener("click",e=>{e.preventDefault();showSection(a.dataset.secId);});
+});
+}
+function syncSidebarActive(secId){
+document.querySelectorAll(".sidebar-item a").forEach(el=>{
+const on = el.dataset.secId===secId;
+el.classList.toggle("active",on);
+if(on){el.setAttribute("aria-current","true");}else{el.removeAttribute("aria-current");}
+});
+}
+function showSection(secId){
+activeSectionId = secId;
+const box = document.getElementById("contentBox");
+const target = allSections.find(s=>s.id===secId);
+if(!target){
+box.innerHTML = `<div class="load-tip">找不到该章节</div>`;
+return;
+}
+const renderedHtml = currentSearchKw ? highlightInHtml(target.html, currentSearchKw) : target.html;
+if(isPageEntering){
+box.innerHTML = renderedHtml;
+box.dataset.rendered = "1";
+history.replaceState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+return;
+}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+const runTransition = !reduceMotion && box.dataset.rendered==="1";
+if(runTransition){
+box.classList.add("is-leaving");
+box.addEventListener("transitionend",function once(){
+box.removeEventListener("transitionend",once);
+box.innerHTML = renderedHtml;
+void box.offsetWidth;
+box.classList.remove("is-leaving");
+});
+}else{
+box.innerHTML = renderedHtml;
+box.classList.remove("is-leaving");
+}
+box.dataset.rendered = "1";
+history.pushState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+}
+function applyHashRoute(){
+if(!allSections || allSections.length===0) return;
+let hash = window.location.hash.replace("#","");
+if(hash && allSections.find(s=>s.id===hash)){
+showSection(hash);
+}else{
+showSection(allSections[0].id);
+}
+}
+function renderSearch(keyword){
+const kw = keyword.trim();
+const kwLower = kw.toLowerCase();
+const box = document.getElementById("contentBox");
+if(!kw){
+currentSearchKw = "";
+if(activeSectionId && allSections.find(s=>s.id===activeSectionId)){
+showSection(activeSectionId);
+}else{
+box.innerHTML = `<div class="load-tip">请点击左侧目录条目查看对应章节</div>`;
+}
+return;
+}
+currentSearchKw = kw;
+const hit = allSections.filter(s=>s.title.toLowerCase().includes(kwLower)||s.html.toLowerCase().includes(kwLower));
+if(hit.length===0){
+box.innerHTML = `<div class="load-tip">没有匹配「${escapeHtml(kw)}」的结果</div>`;
+return;
+}
+let out = `<div class="search-result-count">找到 ${hit.length} 个匹配「${escapeHtml(kw)}」的章节，点击跳转：</div>`;
+hit.forEach(h=>{
+const highlightedTitle = highlightInHtml(escapeHtml(h.title), kw);
+out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highlightedTitle}</a></p>`;
+});
+box.innerHTML = out;
+}
+async function loadDocument(fileId){
+const contentBox = document.getElementById("contentBox");
+if(docCache[fileId]){
+const raw = docCache[fileId];
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+return;
+}
+const ac = new AbortController();
+const timeout = setTimeout(()=>ac.abort(),8000);
+try{
+const res = await fetch(`./txt/${fileId}.txt`,{signal:ac.signal});
+clearTimeout(timeout);
+if(!res.ok) throw new Error("文档读取失败");
+const raw = await res.text();
+docCache[fileId] = raw;
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+}catch(e){
+clearTimeout(timeout);
+console.error(e);
+contentBox.innerHTML = `<div class="error-text">读取文档失败，请确认文档存在。<a href="/index.html">返回首页</a></div>`;
+}
+}
+(function init(){
+const params = new URLSearchParams(location.search);
+const fileId = params.get("file") || (document.body && document.body.dataset.file);
+const contentBox = document.getElementById("contentBox");
+if(!fileId || !/^[\w\-]+$/.test(fileId)){
+contentBox.innerHTML = `<div class="error-text">未指定合法知识库，<a href="/index.html">返回首页</a></div>`;
+return;
+}
+loadDocument(fileId);
+})();
+(function highlightNav(){
+const path = location.pathname;
+document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
+const prefix = a.dataset.nav;
+let on = false;
+if(prefix === "/index.html"){ on = path === "/" || path.endsWith("/index.html"); }
+else{ on = path.startsWith(prefix); }
+if(on){ a.classList.add("active"); }
+});
+})();
+window.addEventListener("load",function(){
+requestAnimationFrame(function(){
+setTimeout(function(){ isPageEntering = false; }, 400);
+});
+});
+document.getElementById("search-input").addEventListener("input",ev=>renderSearch(ev.target.value));
+window.addEventListener("hashchange",()=>applyHashRoute());
+</script>
+</body>
+</html>

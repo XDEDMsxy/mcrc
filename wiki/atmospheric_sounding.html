@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e4f9c">
+<meta name="description" content="探测学基本任务获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、">
+<meta property="og:title" content="第一章 大气探测学基础｜MCRC脉创气象研究基地">
+<meta property="og:description" content="探测学基本任务获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mcrc.de5.net/wiki/atmospheric_sounding.html">
+<meta property="og:site_name" content="MCRC脉创气象研究基地">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://mcrc.de5.net/wiki/atmospheric_sounding.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"第一章 大气探测学基础","description":"探测学基本任务获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、","url":"https://mcrc.de5.net/wiki/atmospheric_sounding.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
+</script>
+<title>第一章 大气探测学基础｜MCRC脉创气象研究基地</title>
+<style>
+:root{
+--brand:#1667c4;
+--brand-dark:#0e4f9c;
+--brand-deep:#0a3c78;
+--brand-soft:#eaf2fc;
+--bg:#ffffff;
+--page-bg:#f4f6f9;
+--text:#333333;
+--text-2:#666666;
+--text-3:#999999;
+--title:#1f2d3d;
+--line:#e3e8ef;
+--line-light:#eef1f5;
+--card-bg:#ffffff;
+--sidebar-bg:#ffffff;
+--error:#c0341a;
+--r:4px;
+--shadow-sm:0 1px 2px rgba(31,45,61,.06);
+--shadow-md:0 4px 14px rgba(31,45,61,.10);
+--content-font-size:15px;
+--ease:cubic-bezier(0.2,0.8,0.2,1);
+--t-fast:0.15s var(--ease);
+--t-base:0.22s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+min-height:100vh;background:var(--page-bg);color:var(--text);
+font-family:"Microsoft YaHei",system-ui,-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+font-size:var(--content-font-size);line-height:1.8;
+-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none;transition:color var(--t-fast);}
+a:hover{color:var(--brand-dark);}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select{font-family:inherit;font-size:inherit;color:inherit;}
+img{max-width:100%;height:auto;display:block;}
+pre,code,table{max-width:100%;}
+pre,table{overflow-x:auto;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+.top-bar{background:var(--brand-dark);font-size:12px;line-height:1;color:rgba(255,255,255,.72);}
+.top-bar-inner{height:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.top-links a{color:rgba(255,255,255,.85);font-size:12px;}
+.top-links a:hover{color:#fff;text-decoration:underline;}
+.top-links .sep{color:rgba(255,255,255,.35);}
+.top-meta{color:rgba(255,255,255,.65);white-space:nowrap;}
+
+.site-header{background:var(--bg);border-bottom:1px solid var(--line);}
+.header-inner{
+min-height:74px;display:flex;align-items:center;gap:16px;
+padding-top:12px;padding-bottom:12px;
+}
+.site-logo-link{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+width:44px;height:44px;border-radius:var(--r);
+object-fit:contain;flex:none;
+}
+.logo-txt{display:flex;flex-direction:column;line-height:1.25;}
+.logo-cn{font-size:20px;font-weight:700;color:var(--title);letter-spacing:.5px;white-space:nowrap;}
+.logo-cn .accent{color:var(--brand);}
+.logo-en{font-size:11px;color:var(--text-3);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+
+.main-nav{
+background:var(--brand);
+box-shadow:0 2px 6px rgba(14,79,156,.18);
+position:sticky;top:0;z-index:50;
+}
+.nav-inner{
+display:flex;align-items:stretch;flex-wrap:nowrap;
+overflow-x:auto;-webkit-overflow-scrolling:touch;
+scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;white-space:nowrap;}
+
+.nav-inner > a{
+position:relative;padding:0 26px;height:44px;
+display:flex;align-items:center;
+font-size:15px;font-weight:600;color:#fff;letter-spacing:.5px;
+transition:background var(--t-fast);
+}
+.nav-inner > a:hover{background:var(--brand-dark);color:#fff;}
+.nav-inner > a.active{background:var(--brand-dark);}
+.nav-inner > a.active::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;background:#fff;}
+
+.crumb{
+font-size:13px;color:var(--text-3);
+padding:14px 0 0;
+}
+.crumb a{color:var(--text-2);}
+.crumb a:hover{color:var(--brand);}
+.crumb .sep{margin:0 6px;color:var(--text-3);}
+
+.main-wrap{
+max-width:1200px;margin:0 auto;padding:16px 20px 32px;
+display:grid;grid-template-columns:250px 1fr;gap:16px;
+align-items:start;
+}
+
+.left-sidebar{
+position:sticky;top:60px;align-self:start;
+background:var(--sidebar-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+max-height:calc(100vh - 90px);overflow-y:auto;
+}
+.sidebar-title{
+display:flex;align-items:center;gap:9px;
+font-size:16px;font-weight:700;color:var(--title);letter-spacing:.5px;
+padding:13px 16px;
+background:var(--brand-soft);
+border-bottom:1px solid var(--line);
+}
+.sidebar-title .bar{width:4px;height:16px;background:var(--brand);border-radius:2px;display:inline-block;}
+.sidebar-list{padding:8px;}
+.sidebar-item{margin:2px 0;}
+.sidebar-item a{
+display:block;color:var(--text-2);text-decoration:none;
+font-size:14px;padding:9px 12px;
+border-left:3px solid transparent;border-radius:var(--r);
+transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+cursor:pointer;line-height:1.6;
+}
+.sidebar-item a:hover{background:var(--bg-soft,#f7f9fc);color:var(--brand);}
+.sidebar-item a.active{
+background:var(--brand-soft);color:var(--brand);
+font-weight:700;border-left-color:var(--brand);
+}
+
+.right-content{
+background:var(--card-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+padding:0 0 28px;overflow:hidden;
+}
+.search-bar{
+display:flex;align-items:center;gap:0;
+padding:18px 24px 14px;
+border-bottom:1px solid var(--line-light);
+background:linear-gradient(180deg,#fbfcfe,#ffffff);
+}
+.search-field{
+flex:1;max-width:460px;
+display:flex;align-items:stretch;
+border:1px solid #d5dce6;border-radius:var(--r);
+overflow:hidden;background:#fff;
+transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(22,103,196,.12);}
+#search-input{
+flex:1;min-width:0;
+padding:9px 12px;border:none;outline:none;
+background:transparent;font-size:14px;color:var(--text);
+}
+#search-input::placeholder{color:var(--text-3);}
+.search-btn{
+width:42px;flex:none;
+background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;
+transition:background var(--t-fast);
+}
+.search-btn:hover{background:var(--brand-dark);}
+.search-btn svg{width:16px;height:16px;}
+.search-hint{margin-left:auto;font-size:12.5px;color:var(--text-3);padding-left:14px;}
+
+.content-area{
+padding:8px 24px 0;
+line-height:1.9;font-size:var(--content-font-size);
+transition:opacity 0.25s ease,transform 0.25s ease;
+}
+.content-area.is-leaving{opacity:0;transform:translateY(6px);}
+.content-area h3{
+display:flex;align-items:center;gap:10px;
+font-size:20px;font-weight:700;color:var(--title);
+margin:26px 0 14px;letter-spacing:.3px;
+padding-bottom:10px;border-bottom:1px solid var(--line-light);
+scroll-margin-top:76px;
+}
+.content-area h3::before{
+content:"";width:4px;height:20px;border-radius:2px;background:var(--brand);flex:none;
+}
+.content-area h4{
+font-size:17px;font-weight:700;color:var(--title);
+margin:22px 0 8px;padding-left:10px;
+border-left:3px solid var(--brand-soft);
+scroll-margin-top:76px;
+}
+.content-area p{margin-bottom:12px;color:var(--text-2);}
+.content-area ul{padding-left:1.5rem;margin:12px 0;list-style:none;}
+.content-area li{margin-bottom:8px;color:var(--text-2);}
+.content-area figure.wiki-figure{
+margin:24px 0;padding:12px;
+background:#fbfcfe;border:1px solid var(--line);
+border-radius:var(--r);text-align:center;
+}
+.content-area figure.wiki-figure img{
+max-width:100%;height:auto;border-radius:var(--r);
+display:block;margin:0 auto;
+}
+.content-area figure.wiki-figure figcaption{
+margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+font-size:12.5px;line-height:1.7;color:var(--text-3);text-align:center;
+}
+.search-result-count{
+font-size:13.5px;color:var(--text-2);
+margin:14px 0;padding:10px 12px;
+background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:var(--r);
+}
+.load-tip{color:var(--text-3);padding:24px 0;}
+.error-text{color:var(--error);padding:24px 0;}
+.error-text a{color:var(--brand);}
+.search-highlight{background:#fff0b8;color:inherit;padding:0 2px;border-radius:2px;font-weight:700;}
+.content-area a.cite-ref{
+font-size:.72em;vertical-align:super;color:var(--brand);
+border-bottom:1px dashed var(--brand);text-decoration:none;margin:0 1px;
+}
+.content-area a.cite-ref:hover{color:var(--brand-dark);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--brand);color:#fff;
+padding:9px 14px;border-radius:var(--r);font-size:13px;transition:top var(--t-fast);}
+.skip-link:focus{top:12px;color:#fff;}
+
+footer{background:var(--brand-deep);color:rgba(255,255,255,.72);}
+.footer-inner{padding:26px 20px 30px;text-align:center;}
+.footer-links{
+display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+padding-bottom:14px;margin-bottom:14px;
+border-bottom:1px solid rgba(255,255,255,.14);
+font-size:13px;
+}
+.footer-links a{color:rgba(255,255,255,.82);}
+.footer-links a:hover{color:#fff;text-decoration:underline;}
+.footer-links .sep{color:rgba(255,255,255,.3);}
+.footer-copy{font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.62);}
+
+@media (max-width:900px){
+.main-wrap{grid-template-columns:1fr;padding-top:14px;}
+.left-sidebar{position:static;max-height:none;}
+.search-hint{display:none;}
+}
+@media (max-width:768px){
+.top-bar-inner{height:auto;padding:8px 0;flex-direction:column;align-items:flex-start;gap:6px;}
+.top-meta{font-size:11.5px;}
+.header-inner{min-height:auto;gap:10px;}
+.logo-mark{width:38px;height:38px;}
+.logo-cn{font-size:17px;}
+.logo-en{font-size:10px;}
+.nav-inner > a{padding:0 16px;height:42px;font-size:14px;flex:none;justify-content:center;}
+.nav-inner > a.active::after{left:16px;right:16px;}
+.search-bar{padding:14px 16px 12px;}
+.content-area{padding:4px 16px 0;font-size:14.5px;}
+.right-content{padding-bottom:20px;}
+}
+
+@media (max-width:600px){
+.wrap{padding-left:14px;padding-right:14px;}
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+
+.top-bar-inner{gap:6px;}
+.top-links{gap:6px;}
+.top-links a{font-size:11.5px;}
+.top-links .sep{font-size:11px;}
+
+.site-logo-link{gap:9px;min-width:0;}
+.logo-txt{min-width:0;}
+.logo-cn{font-size:15.5px;white-space:normal;line-height:1.35;letter-spacing:0;}
+.logo-en{font-size:9px;white-space:normal;line-height:1.4;letter-spacing:.2px;}
+.header-inner{gap:10px;}
+
+.nav-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;padding:0 16px;height:46px;font-size:13.5px;
+  justify-content:center;text-align:center;white-space:nowrap;}
+
+.nav-inner > a:active,.btn:active,.card:active{transform:scale(.98);}
+
+.footer-inner{padding:20px 14px 24px;}
+.footer-copy{font-size:11.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+
+@media (max-width:600px){
+.main-wrap{padding:12px 14px 26px;gap:12px;}
+.crumb{font-size:12px;padding:10px 0 0;}
+
+.left-sidebar{position:static;max-height:none;}
+.sidebar-title{padding:10px 12px;font-size:14px;}
+.sidebar-list{display:flex;gap:6px;overflow-x:auto;padding:8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+.sidebar-item{flex:none;margin:0;}
+.sidebar-item a{white-space:nowrap;font-size:12.5px;padding:7px 11px;
+  border-left:none;border:1px solid var(--line);border-radius:999px;}
+.sidebar-item a.active{border-color:var(--brand);border-left-color:var(--brand);}
+
+.search-bar{padding:12px 12px 10px;}
+#search-input{font-size:13.5px;padding:9px 10px;}
+.search-btn{width:40px;}
+.content-area{padding:4px 14px 0;font-size:14.5px;}
+.content-area h3{font-size:17px;margin:20px 0 12px;scroll-margin-top:64px;}
+.content-area h4{font-size:15.5px;scroll-margin-top:64px;}
+.content-area p{font-size:14px;}
+.content-area figure.wiki-figure{padding:8px;margin:18px 0;}
+.content-area figure.wiki-figure figcaption{font-size:11.5px;}
+.search-result-count{font-size:12.5px;padding:8px 10px;}
+.footer-links{font-size:12px;gap:8px;}
+}
+
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-file="atmospheric_sounding">
+<a class="skip-link" href="#contentBox">跳转到正文</a>
+
+<div class="top-bar">
+<div class="wrap top-bar-inner">
+<div class="top-links">
+<a href="https://www.cma.gov.cn/" target="_blank" rel="noopener noreferrer">中国气象局</a>
+<span class="sep">|</span>
+<a href="https://www.nmc.cn/" target="_blank" rel="noopener noreferrer">中央气象台</a>
+<span class="sep">|</span>
+<a href="https://www.weather.com.cn/" target="_blank" rel="noopener noreferrer">中国天气网</a>
+</div>
+<div class="top-meta" id="topDate"></div>
+</div>
+</div>
+
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-logo-link" href="/index.html">
+<img class="logo-mark" src="/mcrc.png" alt="MCRC脉创气象研究基地">
+<span class="logo-txt">
+<span class="logo-cn">MCRC<span class="accent"> · </span>脉创气象研究基地</span>
+<span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
+</span>
+</a>
+</div>
+</header>
+
+<nav class="main-nav" aria-label="全站栏目导航">
+<div class="wrap nav-inner" id="mainNav">
+<a href="/index.html" data-nav="/index.html">首页</a>
+<a href="/article/index.html" data-nav="/article/">文章</a>
+<a href="/wiki/index.html" data-nav="/wiki/">知识库</a>
+<a href="/research/index.html" data-nav="/research/">研究</a>
+<a href="/last-year-climate/index.html" data-nav="/last-year-climate/">历年气候</a>
+<a href="/lasttyphoon/index.html" data-nav="/lasttyphoon/">历年台风</a>
+<a href="/ElNino/index.html" data-nav="/ElNino/">厄尔尼诺</a>
+<a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
+<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
+<a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+</div>
+</nav>
+
+<div class="wrap crumb">
+<a href="/index.html">首页</a><span class="sep">&gt;</span><span>知识库正文</span>
+</div>
+
+<div class="main-wrap">
+
+<aside class="left-sidebar">
+<div class="sidebar-title"><span class="bar"></span>本页目录</div>
+<div class="sidebar-list" id="sidebarBox"><div class="sidebar-item"><a href="#sec_0" role="button" data-sec-id="sec_0">第一章 大气探测学基础</a></div><div class="sidebar-item"><a href="#sec_4" role="button" data-sec-id="sec_4">第二章 地面气象观测</a></div><div class="sidebar-item"><a href="#sec_9" role="button" data-sec-id="sec_9">第三章 高空探测（探空）</a></div><div class="sidebar-item"><a href="#sec_15" role="button" data-sec-id="sec_15">第四章 主动遥感（雷达）</a></div><div class="sidebar-item"><a href="#sec_21" role="button" data-sec-id="sec_21">第五章 被动遥感（卫星）</a></div><div class="sidebar-item"><a href="#sec_29" role="button" data-sec-id="sec_29">第六章 新型与特殊探测</a></div><div class="sidebar-item"><a href="#sec_36" role="button" data-sec-id="sec_36">第七章 资料同化基础</a></div><div class="sidebar-item"><a href="#sec_41" role="button" data-sec-id="sec_41">第八章 观测资料与现有手册联动</a></div><div class="sidebar-item"><a href="#sec_47" role="button" data-sec-id="sec_47">第九章 常见误区与判读要点</a></div><div class="sidebar-item"><a href="#sec_50" role="button" data-sec-id="sec_50">第十章 参考规范与观测资料</a></div></div>
+</aside>
+
+<div class="right-content">
+<div class="search-bar">
+<div class="search-field">
+<label class="sr-only" for="search-input">搜索标题或正文内容</label>
+<input id="search-input" placeholder="搜索标题或正文内容" autocomplete="off">
+<button class="search-btn" type="button" aria-label="搜索">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</button>
+</div>
+<div class="search-hint">输入关键词即时检索本章节库</div>
+</div>
+<div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 大气探测学基础</b></h3><br><br><h4 id="sec_1">探测学基本任务</h4><li>获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。</li><li>获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。</li><li>获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、冰雪覆盖、地形。</li><li>为数值预报提供初始场<span style="color:#1d4ed8">初始场</span>（通过资料同化融合进背景场）。</li><br><h4 id="sec_2">观测误差与质量</h4><li>仪器误差：传感器精度限制（如温度表±0.1℃、气压表±0.1hPa）。</li><li>代表性误差：单点观测代表一定空间范围，地形/下垫面不均导致代表性不足。</li><li>时间误差：观测采样频率有限，快速变化过程（如雷暴、阵风）可能漏采。</li><li>质量控制(QC)：气候资料需经 QC 流程（如范围检查、阶跃检查、内部一致性检查、邻站对比）剔除可疑值。</li><br><h4 id="sec_3">观测网与分辨率</h4><li>全球观测网：WMO 全球观测系统(GOS)，含地面站、探空站、飞机报、船舶报、卫星。</li><li>区域观测网：国家气象站网（如中国气象站网 CMA）、区域雷达/卫星覆盖。</li><li>空间分辨率：地面站间距数十公里（平原密、高原/海洋疏）；探空站全球约 800+ 个，间距数百至千公里。</li><li>时间分辨率：地面自动站通常 1 分钟~1 小时；探空每日 2 次（00Z/12Z）；雷达/卫星近实时（数分钟至 1 小时）。</li><br>
+<h3 id="sec_4"><b>第二章 地面气象观测</b></h3><br><br><h4 id="sec_5">地面气象站分类</h4><li>基准站：长期稳定、资料均一性好，用于气候序列与基准气候态计算。</li><li>基本站：区域骨干站，观测项目较全，用于天气图与区域分析。</li><li>一般站：补充空间密度，侧重降水量/气温等基本要素。</li><li>自动气象站(AWS)：自动化采集、远程传输，构成现代地面站网主体。</li><br><h4 id="sec_6">基本要素观测仪器</h4><li>气温：百叶箱干球温度表（防辐射、通风）、自动站铂电阻温度计（Pt100，精度±0.1℃）。</li><li>最高气温/最低气温：最高温度表（倒置酒精柱）、最低温度表（酒精柱+游标）；自动站由采样记录极值。</li><li>气压：水银气压表（福丁式/寇乌式，精度±0.1hPa）、空盒气压表/振筒式气压传感器（自动站）。</li><li>湿度：干湿球温度表（通风干湿表，计算相对湿度）、毛发湿度表、电容式湿度传感器（自动站）。</li><li>风：风杯风速计（旋转计数）、风向标（指向）、超声风仪（三维风速，无机械惯性）。</li><li>降水：翻斗式雨量计（每 0.1/0.2/0.5mm 翻斗计数）、称重式雨量计（防冻，可测雪）、雨量筒（人工观测）。</li><li>日照：康培尔-斯托克斯日照计（聚焦灼烧记录）、光电式日照传感器。</li><li>能见度：透射/散射能见度仪、前向散射仪（FSI）、天气现象仪（自动识别雾/霾/雪/冰雹）。</li><li>天气现象：天气现象仪（基于光学/图像识别）、自动天气现象观测系统（AWOS）。</li><br><h4 id="sec_7">地面观测规范</h4><li>观测时次：气象观测标准时次（如每日 24 次/每小时）、气候观测（每日 4 次/6 次）。</li><li>百叶箱：距地 1.25~1.5m，白色通风，防止太阳直射与降水进入。</li><li>观测场：平坦开阔、避开障碍物（如建筑物、树木），符合 WMO/国家规范。</li><li>参考规范：<span style="color:#1d4ed8">QX/T 气象观测规范系列</span>；<span style="color:#1d4ed8">中国气象局地面气象观测规范</span>。</li><br><h4 id="sec_8">地面观测与天气学/气候学联动</h4><li>地面天气图：等压线、温度、风向风速、变压、天气现象，是天气学分析基础。</li><li>气候序列：长期均一化地面观测构成气候态（如 1991-2020 气候平均）。</li><li>与 radar.txt/cloudmap.txt 联动：地面降水/风场与雷达 dBZ、卫星云图叠加分析。</li><br>
+<h3 id="sec_9"><b>第三章 高空探测（探空）</b></h3><br><br><h4 id="sec_10">无线电探空仪（Radiosonde）</h4><li>原理：气球携带探空仪上升至破裂高度（约 30~35km），仪器测量气压/温度/湿度，通过无线电发射回地面接收站。</li><li>测量要素：气压（膜盒电容）、温度（热敏电阻/铂电阻）、相对湿度（碳膜/聚合物电容）、GPS 位置（计算风向风速）。</li><li>探测高度：通常 20~30km（视气球质量/升力/对流层顶高度），平流层探空可达 35km+。</li><li>观测时次：全球统一 00Z/12Z（UTC）两次，少数站 06Z/18Z 加测。</li><li>产品：探空廓线（T-φ、T-lnP 图）、风廓线、对流参数（CAPE/CIN/LI/冻层高度）。</li><br><h4 id="sec_11">探空资料的应用</h4><li>天气图：500hPa/850hPa/700hPa 温度/风场填图，识别槽脊/锋面/急流。</li><li>对流分析：CAPE/CIN、0℃层/-10℃层高度、湿层厚度，判断对流/冰雹/雷暴大风环境。</li><li>气候分析：探空气候态（如中国探空站 1981-2010 平均），用于模式评估。</li><li>资料同化：探空是传统"常规观测"主力，同化权重高（精度高、代表性好）。</li><br><h4 id="sec_12">风廓线雷达（Wind Profiler）</h4><li>原理：地基多普勒雷达，向天空发射电磁波，接收大气湍流散射回波，反演垂直风速廓线。</li><li>频段：UHF（如 915MHz/1290MHz，边界层风廓线）、VHF（如 50MHz，对流层/平流层风廓线）。</li><li>探测高度：边界层风廓线可达 2~3km，对流层风廓线可达 10~16km。</li><li>应用：边界层风场演变、低空急流监测、下击暴流预警、模式初始场同化。</li><br><h4 id="sec_13">飞机报（AIREP/AMDAR）</h4><li>原理：商用飞机机载传感器测量气压/温度/风（通过空速/航向/地速计算），经数据链传回气象部门。</li><li>覆盖：主要航路（中高纬度航线密集），海洋/极地稀疏。</li><li>应用：高空温度/风场同化（尤其海洋区，弥补探空稀疏）、航线气象服务。</li><br><h4 id="sec_14">火箭探空（Rocketsonde）</h4><li>原理：火箭携带探空仪至平流层/中间层（30~80km），获取高层大气参数。</li><li>应用：高层大气研究、臭氧探空（如 ozonesonde）、中层大气气候。</li><br>
+<h3 id="sec_15"><b>第四章 主动遥感（雷达）</b></h3><br><br><h4 id="sec_16">天气雷达原理</h4><li>原理：发射微波脉冲（如 S/C/X 波段），电磁波遇降水粒子（雨滴/冰晶/雪/雹）散射，接收回波强度反演降水。</li><li>基本参量：</li><li>反射率因子 Z(dBZ)：回波强度，与粒子直径六次方成正比，反映降水粒子总散射截面。</li><li>径向速度 Vr：多普勒频移反演的雷达径向风速（朝向/远离雷达）。</li><li>谱宽 W：速度谱宽度，反映风切变/湍流/粒子下落速度离散。</li><li>波段：S 波段（10cm，衰减小，远程/强降水）、C 波段（5cm，兼顾距离与衰减）、X 波段（3cm，短程/高分辨率/易衰减）。</li><li>探测范围：典型天气雷达探测半径 200~460km，有效降水监测半径约 150~230km。</li><br><h4 id="sec_17">双偏振雷达（Dual-Polarization）</h4><li>原理：同时发射/接收水平与垂直极化电磁波，获取粒子形状/相态/取向信息。</li><li>双偏振量：</li><li>差分反射率 ZDR<span style="color:#7c3aed">差分反射率</span>：水平与垂直反射率之比(dB)，雨滴 ZDR≈2-5dB，冰雹 ZDR&lt;1（可负）。</li><li>相关系数 CC<span style="color:#0891b2">相关系数</span>：水平与垂直回波相关性，冰雹/地物/生物回波 CC 偏低。</li><li>差分相位 KDP<span style="color:#7c3aed">差分相位</span>：反映粒子非球形与浓度，雨水 KDP 高，冰雹 KDP 低。</li><li>相关系数 ρhv：同 CC，部分文献用 ρhv 表示。</li><li>应用：识别降水类型（雨/雪/冰雹/霰）、估计降水强度、识别过冷水区、人影作业目标选择。</li><br><h4 id="sec_18">雷达产品与算法</h4><li>基本产品：反射率因子 dBZ、径向速度 Vr、谱宽 W、ZDR、CC、KDP、VIL、ET。</li><li>组合反射率(Composite Reflectivity)：多仰角反射率最大值投影，反映最强回波空间分布。</li><li>回波顶高(ET)：反射率阈值（如 18dBZ）对应的高度，反映对流深厚程度。</li><li>垂直积分液态水(VIL)：反射率沿高度积分换算的液态水总量，反映降水粒子总质量。</li><li>中气旋(Mesocyclone)：径向速度场识别的旋转气旋性切变特征，与龙卷/超级单体相关。</li><li>三体散射(TBSS)：大冰雹特征，雷达波束遇大冰雹后向旁瓣散射形成的假回波。</li><br><h4 id="sec_19">雷达观测局限</h4><li>波束高度随距离增加（地球曲率+波束宽度），远距离探测高度偏高，低层探测盲区。</li><li>地物/生物/海浪杂波干扰，需杂波抑制算法。</li><li>部分遮挡（地形/建筑物）导致探测缺口。</li><li>雷达定量降水估计(QPE)受 Z-R 关系不确定性影响，需多雷达拼图校准。</li><br><h4 id="sec_20">其他主动遥感</h4><li>激光雷达(Lidar)：发射激光（可见光/近红外），接收气溶胶/云/风散射回波；用于气溶胶剖面、云高/云相态、风廓线（多普勒激光雷达）。</li><li>微波辐射计（地基）：被动接收大气微波辐射，反演温度/湿度廓线（边界层）、云液水路径。</li><li>声雷达（Sodar）：发射声波，接收大气湍流散射，反演边界层风/温度廓线（近地面数百米）。</li><br>
+<h3 id="sec_21"><b>第五章 被动遥感（卫星）</b></h3><br><br><h4 id="sec_22">卫星遥感基本原理</h4><li>电磁辐射：大气/地表发射/反射/吸收电磁辐射，不同波段携带不同信息。</li><li>光谱通道：</li><li>可见光(VIS，0.4-0.7μm)：反射太阳辐射，反映云/地表反照率；夜间不可用。</li><li>红外(IR，10-12μm)：地球长波辐射，反映云顶/地表温度；昼夜可用。</li><li>水汽(WV，6.3-7.3μm)：水汽吸收带，反映中高层水汽分布。</li><li>微波(MW，1-200GHz)：可穿透云/雨，反映降水、海温、云水/冰水路径。</li><li>空间分辨率：静止卫星（如 FY-4A/B、Himawari-8/9）可见光/红外约 0.5-2km（全圆盘 15 分钟/区域 1 分钟）；极轨卫星（如 FY-3、NOAA）过境观测，分辨率更高（百米至公里级）。</li><br><h4 id="sec_23">静止气象卫星（GEO）</h4><li>特点：地球同步轨道（约 36000km），相对地面静止，高频观测（区域分钟级）。</li><li>代表：FY-4A/B（中国）、Himawari-8/9（日本）、GOES-16/17（美国）、MTG（EUMETSAT）。</li><li>产品：可见光/红外/水汽/闪电成像仪（LMI）、云图、云顶温度(TBB)、云分类、风场反演（云/水汽导风）。</li><li>应用：天气图补充、对流监测（TBB&lt;-70℃指示深对流）、台风定位/定强、急流/槽脊识别。</li><br><h4 id="sec_24">极轨气象卫星（LEO）</h4><li>特点：太阳同步近极轨道（约 850km），每日覆盖全球两次（上午/下午轨道）。</li><li>代表：FY-3 系列（中国）、NOAA/POES、Metop、Suomi NPP/JPSS。</li><li>传感器：AVHRR（可见光/红外）、MODIS（中分辨率成像）、VIIRS（可见光/红外成像）、AMSU/MHS（微波）、IASI/CrIS（红外高光谱）。</li><li>应用：全球云/降水/海温/海冰/气溶胶/臭氧观测、再分析资料同化、气候监测。</li><br><h4 id="sec_25">卫星微波遥感</h4><li>原理：微波穿透云雨，直接探测大气/地表微波辐射，反演降水/海温/云水/冰水。</li><li>传感器：SSM/I、AMSR-E、GMI、MWI、MWRI（FY-3）。</li><li>产品：降水估计（如 CMORPH、GSMaP、IMERG）、海温(SST)、云水路径、冰水路径、海冰浓度。</li><li>应用：海洋/热带降水观测（弥补雷达/地面稀疏区）、台风结构（眼墙/螺旋雨带微波成像）。</li><br><h4 id="sec_26">卫星高光谱与大气探测</h4><li>原理：红外/微波高光谱分辨率探测大气辐射，通过反演获取温度/湿度/臭氧廓线。</li><li>传感器：IASI（Metop）、CrIS（JPSS）、HIRS（NOAA/Metop）、GIIRS（FY-4A 干涉式红外探测仪）。</li><li>应用：大气温湿度廓线同化（改进模式初始场）、臭氧/温室气体监测、大气成分遥感。</li><br><h4 id="sec_27">卫星激光测距与重力</h4><li>卫星激光测距(SLR)：地面激光站测卫星距离，用于卫星定轨/地心运动/地球自转研究。</li><li>重力卫星（GRACE/GRACE-FO）：双星微波测距反演地球重力场变化，监测陆地水储量/冰川质量/海平面变化。</li><br><h4 id="sec_28">卫星观测局限</h4><li>可见光夜间不可用；红外受云顶温度影响（厚云 TBB 低，薄云 TBB 高）。</li><li>被动微波分辨率较低（数十公里），高频通道受降水/海冰影响。</li><li>卫星反演受云/地表/大气辐射传输模型不确定性影响，需同化校准。</li><br>
+<h3 id="sec_29"><b>第六章 新型与特殊探测</b></h3><br><br><h4 id="sec_30">GNSS 掩星（GNSS Radio Occultation，RO）</h4><li>原理：低轨卫星接收 GNSS（GPS/北斗/Galileo）信号穿过大气折射，反演折射率剖面，进而获取温度/湿度/气压廓线。</li><li>特点：高精度、高垂直分辨率（约 100m）、全球覆盖（含海洋/极地）、全天候、不受云/降水影响。</li><li>代表：COSMIC-1/2、MetOp 搭载 GRAS、FY-3 搭载 GNOS。</li><li>应用：大气温湿度廓线同化（显著改进模式初始场）、气候监测（长序列 RO 资料）。</li><br><h4 id="sec_31">量子传感与新型探空</h4><li>量子磁力仪/原子干涉重力仪：高精度重力/重力梯度测量，用于地球物理与气象相关（如海冰/陆地水）。</li><li>量子激光雷达：提升气溶胶/风场探测精度（研究中）。</li><li>小型化探空仪：低成本、高密度探空（如下投式探空、无人机探空）。</li><br><h4 id="sec_32">下投式探空（Dropsonde）</h4><li>原理：飞机/气球投放探空仪，降落伞减速下降，测量气压/温度/湿度/风，经卫星/飞机中继回传。</li><li>应用：台风/飓风探测（如 NOAA P-3 飞机下投式探空，获取台风结构）、海洋/极地探空。</li><br><h4 id="sec_33">无人机气象探测（UAV）</h4><li>原理：无人机搭载气象传感器，在边界层/对流层低层机动探测。</li><li>应用：边界层结构、地形/城市局地环流、灾害现场（如台风眼壁/火山灰云）探测。</li><br><h4 id="sec_34">闪电探测（Lightning Detection）</h4><li>原理：探测云地闪/云闪的甚低频/低频(VLF/LF)电磁辐射，定位闪电位置与频数。</li><li>系统：ADTD（中国）、LIS/OTD（卫星）、NLDN（美国）、WWLLN（全球）。</li><li>应用：强对流监测、雷电预警、与 radar.txt/severe_convection.txt 联动（CG/IC 频数指示对流活跃度）。</li><br><h4 id="sec_35">大气成分遥感</h4><li>臭氧：臭氧探空(ozonesonde)、卫星臭氧总量计（如 TOMS/OMI/OMPS）、地基 Brewer/Dobson 臭氧仪。</li><li>气溶胶：卫星气溶胶光学厚度(AOD，如 MODIS/CALIPSO)、地基 AERONET 太阳光度计。</li><li>温室气体：卫星 CO₂/CH₄ 柱浓度（如 GOSAT、OCO-2/3、TROPOMI）、地基 TCCON。</li><br>
+<h3 id="sec_36"><b>第七章 资料同化基础</b></h3><br><br><h4 id="sec_37">同化的基本问题</h4><li>观测与背景的差异：模式背景场（预报场）与观测存在偏差，同化寻求二者最优加权组合。</li><li>误差权重：观测误差小者权重高；背景误差协方差决定空间平滑/传播特性。</li><li>目标：生成与观测拟合且动力/物理一致的分析场，作为模式积分的初始场。</li><br><h4 id="sec_38">主要同化方法</h4><li>三维变分(3D-Var)：在三维空间最小化代价函数（背景项+观测项），求解分析增量；计算量适中，业务广泛使用。</li><li>四维变分(4D-Var)：在三维基础上引入时间维（沿模式轨迹积分），利用时间窗内观测；精度高，计算量大（如 ECMWF IFS）。</li><li>集合卡尔曼滤波(EnKF)：用集合成员代表背景误差协方差，更新分析；适合非线性/非高斯问题。</li><li>混合方法：3D/4D-Var 与 EnKF 混合（如 ECMWF 混合 4D-Var+EnKF），兼顾精度与稳定性。</li><br><h4 id="sec_39">观测资料在同化中的角色</h4><li>常规观测：地面站、探空、飞机报、船舶报——精度高、代表性较好。</li><li>非常规观测：雷达反射率/径向速度、卫星辐射率/云导风/折射率、GNSS 掩星——信息量大但需偏差校正。</li><li>观测否决(Observation Rejection)：QC 不通过的观测被同化系统拒绝，避免污染分析场。</li><br><h4 id="sec_40">同化与观测质量的关系</h4><li>观测密度与分布：观测越密、覆盖越均，分析场越优（如探空稀疏区分析误差大）。</li><li>观测误差设定：误差设定不当（过小/过大）导致同化失衡（观测过权重/欠权重）。</li><li>卫星辐射率同化：直接同化卫星辐射率（如 IASI/CrIS/AMSU）显著改进模式预报，是现代 NWP 的关键。</li><br>
+<h3 id="sec_41"><b>第八章 观测资料与现有手册联动</b></h3><br><br><h4 id="sec_42">探测 → 雷达（radar.txt）</h4><li>radar.txt 讲雷达产品判读（dBZ/ZDR/CC/VIL/ET），atmospheric_sounding.txt 补充雷达物理原理（散射/偏振/波段）。</li><li>双偏振量（ZDR/CC/KDP）的物理意义建立在粒子散射特性上，理解原理有助于解读雷达产品。</li><br><h4 id="sec_43">探测 → 卫星（cloudmap.txt）</h4><li>cloudmap.txt 讲卫星云图判读（TBB/云类/台风结构），atmospheric_sounding.txt 补充卫星遥感原理（可见光/红外/水汽/微波通道）。</li><li>卫星反演（云导风、SST、降水）的物理基础是辐射传输，理解通道特性有助于判读卫星产品。</li><br><h4 id="sec_44">探测 → 数值预报（nwp.txt）</h4><li>nwp.txt 讲模式产品与初始场，atmospheric_sounding.txt 补充"初始场从哪来"（多源观测+资料同化）。</li><li>资料同化（3D/4D-Var、EnKF）是 NWP 的核心环节，观测质量直接决定模式预报上限。</li><br><h4 id="sec_45">探测 → 强对流（severe_convection.txt）</h4><li>强对流判读依赖雷达（dBZ&gt;55、ZDR&lt;1、CC&lt;0.9、TBSS）与闪电（CG/IC 频数）。</li><li>雷达双偏振与闪电定位的观测原理，是强对流识别结论的物理基础。</li><br><h4 id="sec_46">探测 → 气候学（climate_science.txt）</h4><li>气候学依赖长序列均一化观测（地面/探空/再分析）；再分析资料（ERA5/NCEP/CRA）融合多源观测与模式约束。</li><li>卫星观测（如海温、海冰、重力卫星 GRACE）是气候监测的重要数据源。</li><br>
+<h3 id="sec_47"><b>第九章 常见误区与判读要点</b></h3><br><br><h4 id="sec_48">常见误区</h4><li>误区1：雷达 dBZ 高=降水强。dBZ 高也可是冰雹/大霰（粒子大、反射强但地面积水未必多）；需结合 ZDR/CC 与高度场。</li><li>误区2：卫星 TBB 低=云厚。TBB 低反映云顶冷（高），但薄高云（如卷云）TBB 也可较低；需结合可见光/水汽通道综合判断。</li><li>误区3：探空 CAPE 高=一定对流。CAPE 高仅表示潜在能量，需有抬升触发且 CIN 不过大；探空代表单点，空间代表性有限。</li><li>误区4：卫星可见光夜间可用。可见光依赖太阳反射，夜间无光照不可用；夜间只能用红外/水汽通道。</li><li>误区5：GNSS 掩星=GPS 定位。RO 利用 GNSS 信号大气折射反演廓线，与 GPS 定位/导航是不同的应用。</li><li>误区6：资料同化=简单插值。同化是最优估计问题（最小化代价函数），含误差权重与动力/物理约束，非简单空间插值。</li><br><h4 id="sec_49">判读要点（爱好者实战）</h4><li>看地面：地面天气图（等压线/温度/风）是天气学分析基础；自动站降水/风场与雷达/卫星叠加分析。</li><li>看探空：T-lnP 图识别逆温/对流层顶/湿层；CAPE/CIN/冻层高度判断对流环境。</li><li>看雷达：dBZ+ZDR+CC+KDP 四要素联合判读降水类型与冰雹/暴雨区分。</li><li>看卫星：可见光/红外/水汽三通道配合；TBB&lt;-70℃指示深对流；云导风辅助环流分析。</li><li>看同化：理解模式初始场依赖多源观测，观测稀疏区（如海洋/高原）分析误差大，模式预报不确定性高。</li><br>
+<h3 id="sec_50"><b>第十章 参考规范与观测资料</b></h3><br><br><h4 id="sec_51">参考规范与经典教材</h4><li><span style="color:#1d4ed8">QX/T 气象观测规范系列</span></li><li><span style="color:#1d4ed8">中国气象局地面气象观测规范</span></li><li><span style="color:#1d4ed8">中国气象局高空气象探测规范</span></li><li><span style="color:#1d4ed8">WMO 气象仪器与观测方法指南</span></li><li><span style="color:#1d4ed8">WMO 卫星遥感应用手册</span></li><li><span style="color:#1d4ed8">Skolnik, Radar Handbook</span></li><li><span style="color:#1d4ed8">Stephens, Remote Sensing of the Atmosphere</span></li><br><h4 id="sec_52">常用观测资料来源</h4><li>地面：CMA 自动气象站、WMO 地面天气报(SYNOP)、飞机报(AIREP/AMDAR)、船舶报(SHIP/BUOY)</li><li>探空：无线电探空(TEMP)、风廓线雷达、臭氧探空(OZONE)、下投式探空(DROPS)</li><li>雷达：反射率因子(dBZ)、差分反射率(ZDR)、相关系数(CC)、差分相位(KDP)、VIL、ET</li><li>卫星：FY-4A/B、Himawari-8/9、GOES-16/17、FY-3、NOAA/Metop；通道 VIS/IR/WV/MW</li><li>闪电：ADTD、LIS/OTD、NLDN、WWLLN</li><li>再分析：ERA5、NCEP/NCAR Reanalysis、CRA（同化多源观测+模式约束）</li><li>GNSS 掩星：COSMIC-1/2、MetOp/GRAS、FY-3/GNOS</li><br><br></div>
+</div>
+</div>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-links">
+<a href="/index.html">首页</a><span class="sep">|</span>
+<a href="/article.html?file=introduction">介绍</a><span class="sep">|</span>
+<a href="/article.html?file=about">关于我们</a>
+</div>
+<div class="footer-copy">
+© 2026 MCRC脉创气象研究基地｜爱好者科普，非官方气象资料<br>
+全部内容仅供圈内交流，防灾请以 CMA、JTWC 等官方发布为准。
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+var el = document.getElementById("topDate");
+if(!el) return;
+var d = new Date();
+var w = ["日","一","二","三","四","五","六"][d.getDay()];
+el.textContent = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日 星期" + w;
+})();
+
+let parsedData = [];
+let allSections = [];
+let activeSectionId = null;
+let isPageEntering = true;
+const docCache = {};
+let currentSearchKw = "";
+
+function updateSeo(title, rawText){
+if(!title) return;
+document.title = title + "｜MCRC脉创气象研究基地";
+const plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+const desc = plain.slice(0,120);
+const setMeta = (sel, attr, val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
+if(desc) setMeta('meta[name="description"]','content',desc);
+setMeta('meta[property="og:title"]','content',title + "｜MCRC脉创气象研究基地");
+setMeta('meta[property="og:description"]','content',desc || "气象爱好者开源科普知识库。");
+setMeta('meta[property="og:url"]','content',location.origin + location.pathname + location.search);
+setMeta('link[rel="canonical"]','href',location.origin + location.pathname + location.search);
+}
+
+function highlightInHtml(html, kw) {
+if (!kw) return html;
+const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
+return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
+}
+function parseRawText(text){
+const sections = [];
+const lines = text.replace(/\r/g,"\n").split("\n");
+let currentHtml = "";
+let titleIdCounter = 0;
+let currentSection = null;
+let brCount = 0;
+for(let rawLine of lines){
+let line = rawLine;
+line = line.replace(/;;[\s\S]*?;;/g,"");
+const trimLine = line.trim();
+const titleMatch = trimLine.match(/^\/\/(.+?)\/\//);
+if(titleMatch){
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+const titleText = titleMatch[1];
+const sid = "sec_"+titleIdCounter;
+currentSection = {
+id:sid,
+title:titleText,
+html:`<h3 id="${sid}"><b>${escapeHtml(titleText)}</b></h3>`
+};
+titleIdCounter++;
+currentHtml = "";
+brCount=0;
+continue;
+}
+const h4Match = trimLine.match(/^===(.+?)===/);
+if(h4Match){
+const subId = "sec_"+titleIdCounter;
+titleIdCounter++;
+currentHtml += `<h4 id="${subId}">${escapeHtml(h4Match[1])}</h4>`;
+brCount=0;
+continue;
+}
+const photoOuter = trimLine.match(/^[ \t]*“(.+?)”[ \t]*$/);
+if(photoOuter){
+let inner = photoOuter[1];
+const sepIdx = inner.search(/[，,]\s*"/);
+let fname, caption = "";
+if(sepIdx >= 0){
+fname = inner.slice(0, sepIdx);
+caption = inner.slice(sepIdx).replace(/^[，,]"?/,"").replace(/[”"]$/,"").trim();
+} else {
+fname = inner;
+}
+fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
+if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
+currentHtml += `<figure class="wiki-figure">`
++   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
++   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
++ `</figure>`;
+brCount=0;
+continue;
+}
+}
+const listMatch = trimLine.match(/^- (.*)/);
+if(listMatch){
+currentHtml += `<li>${parseInline(escapeHtml(listMatch[1]))}</li>`;
+brCount=0;
+continue;
+}
+if(trimLine === ""){
+if(brCount<2){
+currentHtml += "<br>";
+brCount++;
+}
+continue;
+}
+brCount=0;
+currentHtml += parseInline(escapeHtml(line)) + "<br>";
+}
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+return sections;
+}
+function safeUrl(u){
+const s = String(u).trim();
+if(/^https?:\/\//i.test(s) || s.startsWith("/") || s.startsWith("./") || s.startsWith("#")) return s;
+return "#";
+}
+function parseInline(str){
+str = str.replace(/\[\[([^\]]+)\]\]\(\s*(https?:[^)\s"]+)(?:\s+"[^"]*")?\)/g,function(m,label,url){
+return `<a class="cite-ref" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${label}">${label}</a>`;
+});
+str = str.replace(/\[\[([^\]]+)\]\]/g,"$1");
+str = str.replace(/\((https?:\/\/[^\s,()]+),([^()]+?)\)/gi,function(m,url,name){
+name = name.trim();
+return `<figure class="wiki-figure">`
++   `<img src="${safeUrl(url)}" alt="${name}" loading="lazy">`
++   (name ? `<figcaption>${name}</figcaption>` : "")
++ `</figure>`;
+});
+str = str.replace(/\((.+?),"((?:https?:\/\/|\/).+?)"\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),((?:https?:\/\/|\/).+?)\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),(#[\da-fA-F]{6})\)/g,`<span style="color:$2">$1</span>`);
+return str;
+}
+function escapeHtml(str){
+return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderSidebar(data){
+const box = document.getElementById("sidebarBox");
+let html = "";
+allSections = data.filter(s=>s.title);
+allSections.forEach(sec=>{
+html += `<div class="sidebar-item"><a href="#${sec.id}" role="button" data-sec-id="${sec.id}">${escapeHtml(sec.title)}</a></div>`;
+});
+box.innerHTML = html||"<div class='load-tip'>暂无目录</div>";
+box.querySelectorAll("a[data-sec-id]").forEach(a=>{
+a.addEventListener("click",e=>{e.preventDefault();showSection(a.dataset.secId);});
+});
+}
+function syncSidebarActive(secId){
+document.querySelectorAll(".sidebar-item a").forEach(el=>{
+const on = el.dataset.secId===secId;
+el.classList.toggle("active",on);
+if(on){el.setAttribute("aria-current","true");}else{el.removeAttribute("aria-current");}
+});
+}
+function showSection(secId){
+activeSectionId = secId;
+const box = document.getElementById("contentBox");
+const target = allSections.find(s=>s.id===secId);
+if(!target){
+box.innerHTML = `<div class="load-tip">找不到该章节</div>`;
+return;
+}
+const renderedHtml = currentSearchKw ? highlightInHtml(target.html, currentSearchKw) : target.html;
+if(isPageEntering){
+box.innerHTML = renderedHtml;
+box.dataset.rendered = "1";
+history.replaceState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+return;
+}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+const runTransition = !reduceMotion && box.dataset.rendered==="1";
+if(runTransition){
+box.classList.add("is-leaving");
+box.addEventListener("transitionend",function once(){
+box.removeEventListener("transitionend",once);
+box.innerHTML = renderedHtml;
+void box.offsetWidth;
+box.classList.remove("is-leaving");
+});
+}else{
+box.innerHTML = renderedHtml;
+box.classList.remove("is-leaving");
+}
+box.dataset.rendered = "1";
+history.pushState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+}
+function applyHashRoute(){
+if(!allSections || allSections.length===0) return;
+let hash = window.location.hash.replace("#","");
+if(hash && allSections.find(s=>s.id===hash)){
+showSection(hash);
+}else{
+showSection(allSections[0].id);
+}
+}
+function renderSearch(keyword){
+const kw = keyword.trim();
+const kwLower = kw.toLowerCase();
+const box = document.getElementById("contentBox");
+if(!kw){
+currentSearchKw = "";
+if(activeSectionId && allSections.find(s=>s.id===activeSectionId)){
+showSection(activeSectionId);
+}else{
+box.innerHTML = `<div class="load-tip">请点击左侧目录条目查看对应章节</div>`;
+}
+return;
+}
+currentSearchKw = kw;
+const hit = allSections.filter(s=>s.title.toLowerCase().includes(kwLower)||s.html.toLowerCase().includes(kwLower));
+if(hit.length===0){
+box.innerHTML = `<div class="load-tip">没有匹配「${escapeHtml(kw)}」的结果</div>`;
+return;
+}
+let out = `<div class="search-result-count">找到 ${hit.length} 个匹配「${escapeHtml(kw)}」的章节，点击跳转：</div>`;
+hit.forEach(h=>{
+const highlightedTitle = highlightInHtml(escapeHtml(h.title), kw);
+out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highlightedTitle}</a></p>`;
+});
+box.innerHTML = out;
+}
+async function loadDocument(fileId){
+const contentBox = document.getElementById("contentBox");
+if(docCache[fileId]){
+const raw = docCache[fileId];
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+return;
+}
+const ac = new AbortController();
+const timeout = setTimeout(()=>ac.abort(),8000);
+try{
+const res = await fetch(`./txt/${fileId}.txt`,{signal:ac.signal});
+clearTimeout(timeout);
+if(!res.ok) throw new Error("文档读取失败");
+const raw = await res.text();
+docCache[fileId] = raw;
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+}catch(e){
+clearTimeout(timeout);
+console.error(e);
+contentBox.innerHTML = `<div class="error-text">读取文档失败，请确认文档存在。<a href="/index.html">返回首页</a></div>`;
+}
+}
+(function init(){
+const params = new URLSearchParams(location.search);
+const fileId = params.get("file") || (document.body && document.body.dataset.file);
+const contentBox = document.getElementById("contentBox");
+if(!fileId || !/^[\w\-]+$/.test(fileId)){
+contentBox.innerHTML = `<div class="error-text">未指定合法知识库，<a href="/index.html">返回首页</a></div>`;
+return;
+}
+loadDocument(fileId);
+})();
+(function highlightNav(){
+const path = location.pathname;
+document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
+const prefix = a.dataset.nav;
+let on = false;
+if(prefix === "/index.html"){ on = path === "/" || path.endsWith("/index.html"); }
+else{ on = path.startsWith(prefix); }
+if(on){ a.classList.add("active"); }
+});
+})();
+window.addEventListener("load",function(){
+requestAnimationFrame(function(){
+setTimeout(function(){ isPageEntering = false; }, 400);
+});
+});
+document.getElementById("search-input").addEventListener("input",ev=>renderSearch(ev.target.value));
+window.addEventListener("hashchange",()=>applyHashRoute());
+</script>
+</body>
+</html>

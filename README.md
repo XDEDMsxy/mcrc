@@ -14,7 +14,7 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 
 技术上它刻意做得很"旧"：
 
-- **纯静态**：只有 HTML + CSS + 原生 JavaScript，没有框架、没有构建步骤、没有数据库，克隆下来起个静态服务器就能看。
+- **纯静态**：只有 HTML + CSS + 原生 JavaScript，没有框架、没有构建步骤、没有数据库，克隆下来起个静态服务器就能看。文章页已预渲染成静态 HTML，关掉 JavaScript 也能正常阅读。
 - **内容与载体分离**：所有知识正文以 UTF-8 纯文本（`.txt`）保存，网页只是渲染器。网页哪天报废了，`.txt` 拿出来照样能读，也能重写渲染器复原整个站点。
 - **可长期存续**：目标是把资料以最不容易损坏的形式留给下一个十年，而不是追逐新技术。
 
@@ -42,7 +42,9 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 │
 ├── robots.txt              # 搜索引擎抓取规则
 ├── sitemap.xml             # 站点地图
-└── tools/gen_sitemap.py    # 站点地图生成脚本
+└── tools/
+    ├── gen_sitemap.py      # 站点地图生成脚本
+    └── prerender.js        # 文章静态页生成脚本
 ```
 
 每个内容栏目的结构都是一致的：
@@ -50,9 +52,10 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 | 文件 | 作用 |
 | --- | --- |
 | `index.html` | 栏目列表页，读取 `list.txt` 渲染目录 |
-| `article.html` | 详情页模板，通过 `?file=<id>` 定位正文 |
-| `list.txt` | 栏目目录，一行一篇：`("标题","article.html?file=<id>")` |
-| `txt/<id>.txt` | 正文源文件 |
+| `<id>.html` | 该篇的静态页，正文已预渲染，不依赖 JavaScript 也能读 |
+| `article.html` | 详情页模板，也支持 `?file=<id>` 直接访问（老链接兼容） |
+| `list.txt` | 栏目目录，一行一篇：`("标题","<id>.html")` |
+| `txt/<id>.txt` | 正文源文件（唯一的内容源头） |
 | `photo/` | 该栏目的配图（可选） |
 
 ## 内容规模
@@ -103,10 +106,11 @@ python3 -m http.server 8000
 以「文章」栏目为例：
 
 1. 在 `article/txt/` 下新建 `2026010101.txt`（建议按 `YYYYMMDD+序号` 命名），用上面的语法写正文；
-2. 在 `article/list.txt` **顶部**插入一行：`("文章标题","article.html?file=2026010101")`；
+2. 在 `article/list.txt` **顶部**插入一行：`("文章标题","2026010101.html")`；
 3. 需要配图就放进 `article/photo/`，正文里用 `"文件名.png,说明"` 引用；
-4. 本地预览确认排版无误；
-5. 重新生成站点地图（见下），提交并推送。
+4. 生成该篇的静态页：`node tools/prerender.js`（会按 `list.txt` 重新生成全部文章页）；
+5. 重新生成站点地图：`python3 tools/gen_sitemap.py`；
+6. 本地 `python3 -m http.server` 预览确认，提交并推送。
 
 其它栏目同理，把 `article/` 换成对应目录即可。
 
@@ -123,15 +127,17 @@ python3 -m http.server 8000
 ## SEO 相关文件
 
 - `robots.txt`：允许全站抓取，屏蔽 `txt/` 原始文本目录（避免正文被当作重复内容单独收录），并声明站点地图位置。
-- `sitemap.xml`：包含首页、8 个栏目页与全部文章详情页，共 197 条 URL。
+- `sitemap.xml`：包含首页、8 个栏目页与全部文章静态页，共 197 条 URL。
+- `tools/prerender.js`：把每篇 `.txt` 预渲染成 `<栏目>/<id>.html` 静态页，让不执行 JavaScript 的爬虫也能读到完整正文。渲染逻辑直接从 `article.html` 里取，与线上表现一致，不会分叉。
 
-新增或删除文章后，重新生成站点地图：
+新增或删除文章后，依次重新生成静态页与站点地图：
 
 ```bash
-python3 tools/gen_sitemap.py
+node tools/prerender.js      # 生成/更新 188 个文章静态页
+python3 tools/gen_sitemap.py # 重建 sitemap.xml
 ```
 
-脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时改脚本顶部的 `BASE_URL` 即可。
+站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
 
 ## 参与贡献
 

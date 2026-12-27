@@ -709,7 +709,7 @@ contentBox.innerHTML = `<div class="error-text">读取文档失败，请确认�
 }
 (function init(){
 const params = new URLSearchParams(location.search);
-const fileId = params.get("file");
+const fileId = params.get("file") || (document.body && document.body.dataset.file);
 const contentBox = document.getElementById("contentBox");
 if(!fileId || !/^[\w\-]+$/.test(fileId)){
 contentBox.innerHTML = `<div class="error-text">未指定合法知识库，<a href="/index.html">返回首页</a></div>`;

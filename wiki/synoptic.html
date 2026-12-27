@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e4f9c">
+<meta name="description" content="大气运动基本方程组（张量形式）动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i``u_i`：速度分量；`ρ`：密">
+<meta property="og:title" content="第一章 大气动力学基础（公式级深度）｜MCRC脉创气象研究基地">
+<meta property="og:description" content="大气运动基本方程组（张量形式）动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i``u_i`：速度分量；`ρ`：密">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mcrc.de5.net/wiki/synoptic.html">
+<meta property="og:site_name" content="MCRC脉创气象研究基地">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://mcrc.de5.net/wiki/synoptic.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"第一章 大气动力学基础（公式级深度）","description":"大气运动基本方程组（张量形式）动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i``u_i`：速度分量；`ρ`：密","url":"https://mcrc.de5.net/wiki/synoptic.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
+</script>
+<title>第一章 大气动力学基础（公式级深度）｜MCRC脉创气象研究基地</title>
+<style>
+:root{
+--brand:#1667c4;
+--brand-dark:#0e4f9c;
+--brand-deep:#0a3c78;
+--brand-soft:#eaf2fc;
+--bg:#ffffff;
+--page-bg:#f4f6f9;
+--text:#333333;
+--text-2:#666666;
+--text-3:#999999;
+--title:#1f2d3d;
+--line:#e3e8ef;
+--line-light:#eef1f5;
+--card-bg:#ffffff;
+--sidebar-bg:#ffffff;
+--error:#c0341a;
+--r:4px;
+--shadow-sm:0 1px 2px rgba(31,45,61,.06);
+--shadow-md:0 4px 14px rgba(31,45,61,.10);
+--content-font-size:15px;
+--ease:cubic-bezier(0.2,0.8,0.2,1);
+--t-fast:0.15s var(--ease);
+--t-base:0.22s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+min-height:100vh;background:var(--page-bg);color:var(--text);
+font-family:"Microsoft YaHei",system-ui,-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+font-size:var(--content-font-size);line-height:1.8;
+-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none;transition:color var(--t-fast);}
+a:hover{color:var(--brand-dark);}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select{font-family:inherit;font-size:inherit;color:inherit;}
+img{max-width:100%;height:auto;display:block;}
+pre,code,table{max-width:100%;}
+pre,table{overflow-x:auto;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+.top-bar{background:var(--brand-dark);font-size:12px;line-height:1;color:rgba(255,255,255,.72);}
+.top-bar-inner{height:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.top-links a{color:rgba(255,255,255,.85);font-size:12px;}
+.top-links a:hover{color:#fff;text-decoration:underline;}
+.top-links .sep{color:rgba(255,255,255,.35);}
+.top-meta{color:rgba(255,255,255,.65);white-space:nowrap;}
+
+.site-header{background:var(--bg);border-bottom:1px solid var(--line);}
+.header-inner{
+min-height:74px;display:flex;align-items:center;gap:16px;
+padding-top:12px;padding-bottom:12px;
+}
+.site-logo-link{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+width:44px;height:44px;border-radius:var(--r);
+object-fit:contain;flex:none;
+}
+.logo-txt{display:flex;flex-direction:column;line-height:1.25;}
+.logo-cn{font-size:20px;font-weight:700;color:var(--title);letter-spacing:.5px;white-space:nowrap;}
+.logo-cn .accent{color:var(--brand);}
+.logo-en{font-size:11px;color:var(--text-3);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+
+.main-nav{
+background:var(--brand);
+box-shadow:0 2px 6px rgba(14,79,156,.18);
+position:sticky;top:0;z-index:50;
+}
+.nav-inner{
+display:flex;align-items:stretch;flex-wrap:nowrap;
+overflow-x:auto;-webkit-overflow-scrolling:touch;
+scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;white-space:nowrap;}
+
+.nav-inner > a{
+position:relative;padding:0 26px;height:44px;
+display:flex;align-items:center;
+font-size:15px;font-weight:600;color:#fff;letter-spacing:.5px;
+transition:background var(--t-fast);
+}
+.nav-inner > a:hover{background:var(--brand-dark);color:#fff;}
+.nav-inner > a.active{background:var(--brand-dark);}
+.nav-inner > a.active::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;background:#fff;}
+
+.crumb{
+font-size:13px;color:var(--text-3);
+padding:14px 0 0;
+}
+.crumb a{color:var(--text-2);}
+.crumb a:hover{color:var(--brand);}
+.crumb .sep{margin:0 6px;color:var(--text-3);}
+
+.main-wrap{
+max-width:1200px;margin:0 auto;padding:16px 20px 32px;
+display:grid;grid-template-columns:250px 1fr;gap:16px;
+align-items:start;
+}
+
+.left-sidebar{
+position:sticky;top:60px;align-self:start;
+background:var(--sidebar-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+max-height:calc(100vh - 90px);overflow-y:auto;
+}
+.sidebar-title{
+display:flex;align-items:center;gap:9px;
+font-size:16px;font-weight:700;color:var(--title);letter-spacing:.5px;
+padding:13px 16px;
+background:var(--brand-soft);
+border-bottom:1px solid var(--line);
+}
+.sidebar-title .bar{width:4px;height:16px;background:var(--brand);border-radius:2px;display:inline-block;}
+.sidebar-list{padding:8px;}
+.sidebar-item{margin:2px 0;}
+.sidebar-item a{
+display:block;color:var(--text-2);text-decoration:none;
+font-size:14px;padding:9px 12px;
+border-left:3px solid transparent;border-radius:var(--r);
+transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+cursor:pointer;line-height:1.6;
+}
+.sidebar-item a:hover{background:var(--bg-soft,#f7f9fc);color:var(--brand);}
+.sidebar-item a.active{
+background:var(--brand-soft);color:var(--brand);
+font-weight:700;border-left-color:var(--brand);
+}
+
+.right-content{
+background:var(--card-bg);border:1px solid var(--line);
+border-radius:var(--r);box-shadow:var(--shadow-sm);
+padding:0 0 28px;overflow:hidden;
+}
+.search-bar{
+display:flex;align-items:center;gap:0;
+padding:18px 24px 14px;
+border-bottom:1px solid var(--line-light);
+background:linear-gradient(180deg,#fbfcfe,#ffffff);
+}
+.search-field{
+flex:1;max-width:460px;
+display:flex;align-items:stretch;
+border:1px solid #d5dce6;border-radius:var(--r);
+overflow:hidden;background:#fff;
+transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px rgba(22,103,196,.12);}
+#search-input{
+flex:1;min-width:0;
+padding:9px 12px;border:none;outline:none;
+background:transparent;font-size:14px;color:var(--text);
+}
+#search-input::placeholder{color:var(--text-3);}
+.search-btn{
+width:42px;flex:none;
+background:var(--brand);color:#fff;
+display:flex;align-items:center;justify-content:center;
+transition:background var(--t-fast);
+}
+.search-btn:hover{background:var(--brand-dark);}
+.search-btn svg{width:16px;height:16px;}
+.search-hint{margin-left:auto;font-size:12.5px;color:var(--text-3);padding-left:14px;}
+
+.content-area{
+padding:8px 24px 0;
+line-height:1.9;font-size:var(--content-font-size);
+transition:opacity 0.25s ease,transform 0.25s ease;
+}
+.content-area.is-leaving{opacity:0;transform:translateY(6px);}
+.content-area h3{
+display:flex;align-items:center;gap:10px;
+font-size:20px;font-weight:700;color:var(--title);
+margin:26px 0 14px;letter-spacing:.3px;
+padding-bottom:10px;border-bottom:1px solid var(--line-light);
+scroll-margin-top:76px;
+}
+.content-area h3::before{
+content:"";width:4px;height:20px;border-radius:2px;background:var(--brand);flex:none;
+}
+.content-area h4{
+font-size:17px;font-weight:700;color:var(--title);
+margin:22px 0 8px;padding-left:10px;
+border-left:3px solid var(--brand-soft);
+scroll-margin-top:76px;
+}
+.content-area p{margin-bottom:12px;color:var(--text-2);}
+.content-area ul{padding-left:1.5rem;margin:12px 0;list-style:none;}
+.content-area li{margin-bottom:8px;color:var(--text-2);}
+.content-area figure.wiki-figure{
+margin:24px 0;padding:12px;
+background:#fbfcfe;border:1px solid var(--line);
+border-radius:var(--r);text-align:center;
+}
+.content-area figure.wiki-figure img{
+max-width:100%;height:auto;border-radius:var(--r);
+display:block;margin:0 auto;
+}
+.content-area figure.wiki-figure figcaption{
+margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+font-size:12.5px;line-height:1.7;color:var(--text-3);text-align:center;
+}
+.search-result-count{
+font-size:13.5px;color:var(--text-2);
+margin:14px 0;padding:10px 12px;
+background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:var(--r);
+}
+.load-tip{color:var(--text-3);padding:24px 0;}
+.error-text{color:var(--error);padding:24px 0;}
+.error-text a{color:var(--brand);}
+.search-highlight{background:#fff0b8;color:inherit;padding:0 2px;border-radius:2px;font-weight:700;}
+.content-area a.cite-ref{
+font-size:.72em;vertical-align:super;color:var(--brand);
+border-bottom:1px dashed var(--brand);text-decoration:none;margin:0 1px;
+}
+.content-area a.cite-ref:hover{color:var(--brand-dark);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--brand);color:#fff;
+padding:9px 14px;border-radius:var(--r);font-size:13px;transition:top var(--t-fast);}
+.skip-link:focus{top:12px;color:#fff;}
+
+footer{background:var(--brand-deep);color:rgba(255,255,255,.72);}
+.footer-inner{padding:26px 20px 30px;text-align:center;}
+.footer-links{
+display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+padding-bottom:14px;margin-bottom:14px;
+border-bottom:1px solid rgba(255,255,255,.14);
+font-size:13px;
+}
+.footer-links a{color:rgba(255,255,255,.82);}
+.footer-links a:hover{color:#fff;text-decoration:underline;}
+.footer-links .sep{color:rgba(255,255,255,.3);}
+.footer-copy{font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.62);}
+
+@media (max-width:900px){
+.main-wrap{grid-template-columns:1fr;padding-top:14px;}
+.left-sidebar{position:static;max-height:none;}
+.search-hint{display:none;}
+}
+@media (max-width:768px){
+.top-bar-inner{height:auto;padding:8px 0;flex-direction:column;align-items:flex-start;gap:6px;}
+.top-meta{font-size:11.5px;}
+.header-inner{min-height:auto;gap:10px;}
+.logo-mark{width:38px;height:38px;}
+.logo-cn{font-size:17px;}
+.logo-en{font-size:10px;}
+.nav-inner > a{padding:0 16px;height:42px;font-size:14px;flex:none;justify-content:center;}
+.nav-inner > a.active::after{left:16px;right:16px;}
+.search-bar{padding:14px 16px 12px;}
+.content-area{padding:4px 16px 0;font-size:14.5px;}
+.right-content{padding-bottom:20px;}
+}
+
+@media (max-width:600px){
+.wrap{padding-left:14px;padding-right:14px;}
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+
+.top-bar-inner{gap:6px;}
+.top-links{gap:6px;}
+.top-links a{font-size:11.5px;}
+.top-links .sep{font-size:11px;}
+
+.site-logo-link{gap:9px;min-width:0;}
+.logo-txt{min-width:0;}
+.logo-cn{font-size:15.5px;white-space:normal;line-height:1.35;letter-spacing:0;}
+.logo-en{font-size:9px;white-space:normal;line-height:1.4;letter-spacing:.2px;}
+.header-inner{gap:10px;}
+
+.nav-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;padding:0 16px;height:46px;font-size:13.5px;
+  justify-content:center;text-align:center;white-space:nowrap;}
+
+.nav-inner > a:active,.btn:active,.card:active{transform:scale(.98);}
+
+.footer-inner{padding:20px 14px 24px;}
+.footer-copy{font-size:11.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+
+@media (max-width:600px){
+.main-wrap{padding:12px 14px 26px;gap:12px;}
+.crumb{font-size:12px;padding:10px 0 0;}
+
+.left-sidebar{position:static;max-height:none;}
+.sidebar-title{padding:10px 12px;font-size:14px;}
+.sidebar-list{display:flex;gap:6px;overflow-x:auto;padding:8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+.sidebar-item{flex:none;margin:0;}
+.sidebar-item a{white-space:nowrap;font-size:12.5px;padding:7px 11px;
+  border-left:none;border:1px solid var(--line);border-radius:999px;}
+.sidebar-item a.active{border-color:var(--brand);border-left-color:var(--brand);}
+
+.search-bar{padding:12px 12px 10px;}
+#search-input{font-size:13.5px;padding:9px 10px;}
+.search-btn{width:40px;}
+.content-area{padding:4px 14px 0;font-size:14.5px;}
+.content-area h3{font-size:17px;margin:20px 0 12px;scroll-margin-top:64px;}
+.content-area h4{font-size:15.5px;scroll-margin-top:64px;}
+.content-area p{font-size:14px;}
+.content-area figure.wiki-figure{padding:8px;margin:18px 0;}
+.content-area figure.wiki-figure figcaption{font-size:11.5px;}
+.search-result-count{font-size:12.5px;padding:8px 10px;}
+.footer-links{font-size:12px;gap:8px;}
+}
+
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-file="synoptic">
+<a class="skip-link" href="#contentBox">跳转到正文</a>
+
+<div class="top-bar">
+<div class="wrap top-bar-inner">
+<div class="top-links">
+<a href="https://www.cma.gov.cn/" target="_blank" rel="noopener noreferrer">中国气象局</a>
+<span class="sep">|</span>
+<a href="https://www.nmc.cn/" target="_blank" rel="noopener noreferrer">中央气象台</a>
+<span class="sep">|</span>
+<a href="https://www.weather.com.cn/" target="_blank" rel="noopener noreferrer">中国天气网</a>
+</div>
+<div class="top-meta" id="topDate"></div>
+</div>
+</div>
+
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-logo-link" href="/index.html">
+<img class="logo-mark" src="/mcrc.png" alt="MCRC脉创气象研究基地">
+<span class="logo-txt">
+<span class="logo-cn">MCRC<span class="accent"> · </span>脉创气象研究基地</span>
+<span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
+</span>
+</a>
+</div>
+</header>
+
+<nav class="main-nav" aria-label="全站栏目导航">
+<div class="wrap nav-inner" id="mainNav">
+<a href="/index.html" data-nav="/index.html">首页</a>
+<a href="/article/index.html" data-nav="/article/">文章</a>
+<a href="/wiki/index.html" data-nav="/wiki/">知识库</a>
+<a href="/research/index.html" data-nav="/research/">研究</a>
+<a href="/last-year-climate/index.html" data-nav="/last-year-climate/">历年气候</a>
+<a href="/lasttyphoon/index.html" data-nav="/lasttyphoon/">历年台风</a>
+<a href="/ElNino/index.html" data-nav="/ElNino/">厄尔尼诺</a>
+<a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
+<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
+<a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+</div>
+</nav>
+
+<div class="wrap crumb">
+<a href="/index.html">首页</a><span class="sep">&gt;</span><span>知识库正文</span>
+</div>
+
+<div class="main-wrap">
+
+<aside class="left-sidebar">
+<div class="sidebar-title"><span class="bar"></span>本页目录</div>
+<div class="sidebar-list" id="sidebarBox"><div class="sidebar-item"><a href="#sec_0" role="button" data-sec-id="sec_0">第一章 大气动力学基础（公式级深度）</a></div><div class="sidebar-item"><a href="#sec_7" role="button" data-sec-id="sec_7">第二章 大气环流与行星尺度系统（深度版）</a></div><div class="sidebar-item"><a href="#sec_12" role="button" data-sec-id="sec_12">第三章 锋面与气旋动力学（究极版）</a></div><div class="sidebar-item"><a href="#sec_17" role="button" data-sec-id="sec_17">第四章 东亚季风系统（深度版）</a></div><div class="sidebar-item"><a href="#sec_21" role="button" data-sec-id="sec_21">第五章 ENSO与气候模态（深度版）</a></div><div class="sidebar-item"><a href="#sec_25" role="button" data-sec-id="sec_25">第六章 中尺度过程与天气尺度耦合（究极版）</a></div><div class="sidebar-item"><a href="#sec_29" role="button" data-sec-id="sec_29">第七章 天气图分析与诊断技术（业务级深度）</a></div><div class="sidebar-item"><a href="#sec_33" role="button" data-sec-id="sec_33">第八章 数值预报与天气学（究极版）</a></div><div class="sidebar-item"><a href="#sec_37" role="button" data-sec-id="sec_37">第九章 天气学个例分析框架（究极实战）</a></div><div class="sidebar-item"><a href="#sec_40" role="button" data-sec-id="sec_40">第十章 天气学前沿与未来方向（2026视角）</a></div><div class="sidebar-item"><a href="#sec_44" role="button" data-sec-id="sec_44">第十一章 常见误区与判读要点（爱好者实战·究极版）</a></div><div class="sidebar-item"><a href="#sec_49" role="button" data-sec-id="sec_49">第十二章 参考规范与资料来源</a></div></div>
+</aside>
+
+<div class="right-content">
+<div class="search-bar">
+<div class="search-field">
+<label class="sr-only" for="search-input">搜索标题或正文内容</label>
+<input id="search-input" placeholder="搜索标题或正文内容" autocomplete="off">
+<button class="search-btn" type="button" aria-label="搜索">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</button>
+</div>
+<div class="search-hint">输入关键词即时检索本章节库</div>
+</div>
+<div class="content-area" id="contentBox"><h3 id="sec_0"><b>第一章 大气动力学基础（公式级深度）</b></h3><br><br><h4 id="sec_1">大气运动基本方程组（张量形式）</h4><br><li>动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i`</li><br><li>`u_i`：速度分量；`ρ`：密度；`p`：气压；`Ω_j`：地球自转角速度；`ε_ijk`：Levi-Civita张量；`g_i`：重力；`ν`：运动粘度</li><br><li>连续方程：`∂ρ/∂t + ∂(ρu_j)/∂x_j = 0`（质量守恒）</li><br><li>热力学方程：`c_p dT/dt - α dp/dt = Q`（能量守恒，`Q`为非绝热加热）</li><br><li>状态方程：`p = ρRT`（理想气体，`R`为气体常数）</li><br><li>水汽方程：`d(q_v)/dt = S`（水汽源汇，`q_v`为比湿）</li><br><br><h4 id="sec_2">位势涡度（PV, Potential Vorticity）</h4><br><li>Ertel PV定义：`PV = (ζ_a · ∇θ) / ρ`，`ζ_a = ζ + f`（绝对涡度矢量），`θ`为位温</li><br><li>物理意义：大气的“旋转-层结”综合属性，绝热无摩擦条件下守恒；是天气系统诊断的“黄金物理量”</li><br><li>应用：</li><br><li>PV异常（&gt;2PVU，1PVU=10⁻⁶m²s⁻¹Kkg⁻¹）识别高空冷涡、切断低压</li><br><li>PV反演（PV Inversion）：由PV场反演风场与温度场，用于数值模式初始化</li><br><li>锋面分析：PV梯度大值区对应锋区，PV舌侵入识别干空气入侵</li><br><li>联动手册：(详见nwp.txt PV同化)、(详见cloudmap.txt 高空冷涡识别)</li><br><br><h4 id="sec_3">准地转理论（进阶·自然坐标形式）</h4><br><li>地转风自然坐标分解：`V_g = V_g s`（`s`为流线单位矢量），地转偏差`V' = V - V_g`</li><br><li>准地转涡度方程（自然坐标）：`(∂/∂t + V_g·∇)(ζ_g + f) + βV_g = -∇·(V'ζ_g) + f_0∇·V'`</li><br><li>左端：绝对涡度平流；右端：散度项（涡度制造/耗散）</li><br><li>准地转ω方程（诊断垂直运动）：`σ∇²ω + f₀²∂²ω/∂p² = f₀∇·(V_gζ_g) + ∇·(V_g·∇∂Φ/∂p)`</li><br><li>右端第一项：涡度平流随高度变化（槽前上升）；第二项：厚度平流拉普拉斯（暖平流上升）</li><br><li>应用：判断地面气旋发展、槽脊加深、降水落区</li><br><li>联动手册：(详见glossary.txt 准地转涡度)、(详见nwp.txt 准地转模式)</li><br><br><h4 id="sec_4">Q矢量（Q-Vector，完整张量形式）</h4><br><li>定义：`Q_i = -R/(2σp) (∂V_g/∂x_i · ∇T)`，矢量方向指向次级环流上升区（其中 σ = -(α/θ)(∂θ/∂p) 为静力稳定度参数，α=1/ρ 为比容）</li><br><li>物理意义：Q矢量辐合`∇·Q &lt; 0`对应上升运动，是锋面、急流次级环流的定量诊断工具</li><br><li>应用：弥补涡度方程在斜压区的不足，精准定位暖锋上升区、急流出口区降水</li><br><li>联动手册：(详见glossary.txt Q矢量)、(详见radar.txt 降水回波落区)</li><br><br><h4 id="sec_5">Rossby波理论（频散关系）</h4><br><li>线性化涡度方程：`(∂/∂t + ū∂/∂x)∇²ψ + β∂ψ/∂x = 0`（`ψ`为流函数，`ū`为基本西风）</li><br><li>频散关系：`ω = ūk - βk/(k² + l²)`（`k,l`为x,y方向波数）</li><br><li>物理意义：长波（小波数）移速慢，短波移速快；群速度`c_g = dω/dk = ū - β(k²-l²)/(k²+l²)²`，长波能量可向西频散</li><br><li>应用：解释长波驻留、阻塞高压维持、西风带波动传播</li><br><li>联动手册：(详见glossary.txt Rossby波)、(详见nwp.txt 波动频散)</li><br><br><h4 id="sec_6">斜压不稳定性（Eady/Charney模型）</h4><br><li>Eady模型（表面边界层）：斜压不稳定性判据 Ri &lt; 0.25（部分文献取 0.31，取决于上下边界条件）</li><br><li>Charney模型（自由大气）：考虑静力稳定度与风切变，临界Richardson数`Ri_c ≈ 0.25`</li><br><li>物理意义：斜压不稳定性是温带气旋发展的能量来源，温度梯度与风切变共同决定不稳定增长率</li><br><li>应用：判断气旋发展潜势、锋面强度</li><br><li>联动手册：(详见glossary.txt 斜压不稳定)、(详见severe_convection.txt 对流能量)</li><br><br>
+<h3 id="sec_7"><b>第二章 大气环流与行星尺度系统（深度版）</b></h3><br><br><h4 id="sec_8">三圈环流与角动量输送</h4><br><li>哈德莱环流：低纬直接环流，角动量向极输送，维持副热带急流</li><br><li>费雷尔环流：中纬间接环流，角动量耗散，与天气尺度波动相互作用</li><br><li>极地环流：高纬直接环流，角动量向极输送，维持极夜急流</li><br><li>角动量平衡：dM/dt = -∇·F_M + S（F_M为角动量通量，S为源汇项，M = ua cosφ + Ωa²cos²φ），波动输送是角动量输送的核心</li><br><li>联动手册：(详见glossary.txt 角动量守恒)、(详见cloudmap.txt 环流云型)</li><br><br><h4 id="sec_9">东亚大槽的季节演变</h4><br><li>冬季型：东亚大槽位于110-130°E（平均约115°E），槽底深达20°N，引导冷空气频繁南下</li><br><li>夏季型：东亚大槽减弱东移至150°E，西风带北抬至40°N，副高西伸北跳</li><br><li>季节转换：4月（华南前汛期）、6月（江淮梅雨）、7月（华北雨季）对应大槽位置突变</li><br><li>动力机制：青藏高原热力作用（夏季热源、冬季冷源）与海陆热力差异共同调制</li><br><li>联动手册：(详见marine_meteorology.txt 东亚季风)、(详见climate_science.txt 季节转换)</li><br><br><h4 id="sec_10">阻塞高压的生命周期</h4><br><li>形成阶段：上游长波能量频散、正PV异常下传，导致高压脊向北发展</li><br><li>维持阶段：Rossby波能量频散维持高压，PV异常与地形强迫共同作用，持续时间通常≥3-5天（不同业务标准有差异，WMO常用≥5天）</li><br><li>崩溃阶段：下游波动切断高压脊、PV异常耗散，西风带恢复纬向环流</li><br><li>天气影响：下游持续阴雨（如1998年长江流域洪水）、持续高温（如2022年北半球热浪）</li><br><li>联动手册：(详见glossary.txt 阻塞高压)、(详见nwp.txt 中期预报)</li><br><br><h4 id="sec_11">急流次级环流（Sawyer-Eliassen方程）</h4><br><li>方程形式：`A∂²ψ/∂x² + B∂²ψ/∂x∂y + C∂²ψ/∂y² = -F`（`ψ`为流函数，`A,B,C`为动力系数，`F`为强迫项，强迫项 F = (f₀/σ) ∂/∂p (V_g·∇θ) + ...（包含热成风涡度平流、变形场、非绝热加热等））</li><br><li>物理意义：急流轴入口区左侧/出口区右侧下沉，出口区左侧/入口区右侧上升；强迫项`F`包含热成风涡度平流、变形场</li><br><li>应用：诊断急流下方次级环流强度，判断暴雨、强对流落区</li><br><li>联动手册：(详见glossary.txt 西风急流)、(详见aviation_meteorology.txt 急流颠簸)</li><br><br>
+<h3 id="sec_12"><b>第三章 锋面与气旋动力学（究极版）</b></h3><br><br><h4 id="sec_13">锋生函数（完整张量形式）</h4><br><li>定义：`F = |∇T|·√(D² + δ²)`，其中`D = ∂u/∂x - ∂v/∂y`（变形场），`δ = ∂u/∂x + ∂v/∂y`（散度）</li><br><li>物理意义：`F&gt;0`锋生（温度梯度增强），`F&lt;0`锋消（温度梯度减弱）；变形场与散度共同决定锋生强度</li><br><li>锋生类型：</li><br><li>变形锋生：气流拉伸导致等温线密集（如冷锋南下）</li><br><li>辐合锋生：气流汇合导致等温线密集（如静止锋徘徊）</li><br><li>应用：判断锋面加强、降水增强、气旋发展</li><br><li>联动手册：(详见glossary.txt 锋生函数)、(详见cloudmap.txt 锋面云带)</li><br><br><h4 id="sec_14">温带气旋发展的物理机制</h4><br><li>斜压能量转换：有效位能→动能，暖平流区上升、冷平流区下沉，释放斜压不稳定能量</li><br><li>涡度平流：高空槽前正涡度平流→地面减压→气旋加深；槽后负涡度平流→地面加压→气旋填塞</li><br><li>潜热释放：凝结潜热加热大气，增强上升运动，加速气旋发展（如爆发性气旋）</li><br><li>挪威模型：初生→发展→锢囚→消亡，对应锋面演变序列</li><br><li>现代修正：气旋发展分“斜压阶段”（锋面主导）与“正压阶段”（潜热主导）</li><br><li>联动手册：(详见glossary.txt 温带气旋)、(详见severe_convection.txt 气旋暴雨)</li><br><br><h4 id="sec_15">西南涡的动力学机制（东移vs消亡）</h4><br><li>生成条件：青藏高原东侧地形强迫、低层辐合、高层辐散、充足水汽</li><br><li>东移阈值：</li><br><li>高空槽前正涡度平流强度 &gt; 1×10⁻⁵ s⁻¹（绝对值，具体阈值依文献口径，此处取常用下限）</li><br><li>低空急流轴位于西南涡东侧（水汽输送充足）</li><br><li>500hPa西风风速&gt;10m/s（引导气流）</li><br><li>消亡条件：</li><br><li>地形摩擦耗散（原地滞留）</li><br><li>高空下沉运动（槽后干冷空气入侵）</li><br><li>水汽供应切断（低空急流减弱）</li><br><li>天气影响：东移过程中引发长江流域、江淮地区暴雨（如2021年郑州“7·20”暴雨）</li><br><li>联动手册：(详见glossary.txt 西南涡)、(详见rain.txt 暴雨机制)</li><br><br><h4 id="sec_16">锋面与中尺度对流系统（MCS）的耦合</h4><br><li>锋面抬升触发MCS：锋面坡度、抬升速度决定对流触发阈值</li><br><li>MCS反馈锋面：对流潜热释放增强锋面斜压性，加速锋生</li><br><li>组织类型：</li><br><li>暖锋前MCS：层状云与对流云共存，降水持续时间长</li><br><li>冷锋后MCS：对流云带呈线状（飑线），降水强度大、历时短</li><br><li>联动手册：(详见radar.txt MCS结构)、(详见severe_convection.txt 飑线)</li><br><br>
+<h3 id="sec_17"><b>第四章 东亚季风系统（深度版）</b></h3><br><br><h4 id="sec_18">季风环流的动力机制</h4><br><li>海陆热力差异：夏季大陆热低压、海洋副高，气压梯度驱动夏季风；冬季反之</li><br><li>青藏高原作用：</li><br><li>夏季：热源加热大气，增强南亚高压，加强季风环流</li><br><li>冬季：冷源冷却大气，增强东亚冬季风，引导冷空气南下</li><br><li>副热带高压季节性北跳：6月中旬脊线越过20°N（华南→江淮），7月中旬脊线越过25°N（江淮→华北），引导夏季风分阶段推进</li><br><li>联动手册：(详见marine_meteorology.txt 季风环流)、(详见climate_science.txt 海气相互作用)</li><br><br><h4 id="sec_19">雨季进程的天气学特征</h4><br><li>华南前汛期（4-6月）：夏季风首先影响华南，冷暖空气交绥于南岭，多对流性降水</li><br><li>江淮梅雨（6-7月）：夏季风推进至江淮，准静止锋建立，500hPa西风槽稳定于120-125°E附近，降水持续20-30天</li><br><li>华北雨季（7-8月）：夏季风推进至华北，副高北缘锋区活动，多暴雨过程（如“七下八上”）</li><br><li>华西秋雨（9-10月）：夏季风撤退阶段，华西地区受高原东侧环流影响，多连续性降水</li><br><li>联动手册：(详见rain.txt 雨季降水)、(详见cloudmap.txt 梅雨云型)</li><br><br><h4 id="sec_20">冬季风与寒潮的动力机制</h4><br><li>寒潮爆发条件：</li><br><li>蒙古-西伯利亚高压加强（中心气压&gt;1040hPa）</li><br><li>东亚大槽加深（槽底达20°N）</li><br><li>高空急流增强（风速&gt;40m/s）</li><br><li>寒潮路径：</li><br><li>西北路：经河套南下，影响我国大部，降温剧烈</li><br><li>北路：经蒙古南下，影响东北、华北，风力强</li><br><li>西路：经新疆、河西走廊东移，影响西北、华北西部，翻越秦岭后影响西南（减弱）</li><br><li>寒潮指标（全国性参考）：</li><br><li>中央气象台标准：24小时降温≥8℃ 且 过程最低温≤4℃（适用于中东部大部）</li><br><li>华南各省有独立标准（如广东：24h降温≥6℃且最低≤5℃），具体以各省气象局发布为准</li><br><li>海南一般不发布寒潮预警</li><br><li>联动手册：(详见glossary.txt 寒潮)、(详见aviation_meteorology.txt 寒潮大风)</li><br><br>
+<h3 id="sec_21"><b>第五章 ENSO与气候模态（深度版）</b></h3><br><br><h4 id="sec_22">ENSO的物理机制（Bjerknes反馈）</h4><br><li>正反馈链：赤道东风减弱→东太平洋上升流减弱→海温升高→沃克环流减弱→东风进一步减弱</li><br><li>负反馈链：Kelvin波、Rossby波调整，赤道海温异常耗散</li><br><li>事件分类：</li><br><li>东部型（Canonical El Niño）：海温异常集中于东太平洋（Nino3区，150-90°W）</li><br><li>中部型（El Niño Modoki）：海温异常集中于中太平洋（Nino3.4区，170-120°W）</li><br><li>联动手册：(详见glossary.txt ENSO)、(详见marine_meteorology.txt 海温异常)</li><br><br><h4 id="sec_23">ENSO对我国天气的影响机制</h4><br><li>大气桥：ENSO→Walker环流异常→西太平洋副高异常→东亚夏季风异常</li><br><li>夏季影响：</li><br><li>El Niño：副高偏弱偏南，雨带偏南，华南、江南降水偏多，江淮、华北偏少</li><br><li>La Niña：副高偏强偏北，雨带偏北，江淮、华北降水偏多，华南偏少</li><br><li>冬季影响：</li><br><li>El Niño：冬季风偏弱，北方暖冬概率增大</li><br><li>La Niña：冬季风偏强，北方冷冬概率增大</li><br><li>联动手册：(详见climate_science.txt ENSO遥相关)、(详见nwp.txt 季节预报)</li><br><br><h4 id="sec_24">其他气候模态的调制作用</h4><br><li>PDO（太平洋年代际振荡）：20-30年尺度，暖相位时ENSO暖事件影响增强，冷相位时减弱</li><br><li>NAO（北大西洋涛动）：北大西洋冰岛低压与亚速尔高压气压差，负位相时东亚冬季风偏强</li><br><li>AO（北极涛动）：北极与中纬度气压差，负位相时极地冷空气易南下影响我国</li><br><li>MJO（ Madden-Julian Oscillation）：30-90天尺度，活跃位相经过印度洋-西太平洋时，利于热带气旋生成与强降水</li><br><li>联动手册：(详见glossary.txt PDO/NAO/AO/MJO)、(详见climate_science.txt 年代际变率)</li><br><br>
+<h3 id="sec_25"><b>第六章 中尺度过程与天气尺度耦合（究极版）</b></h3><br><br><h4 id="sec_26">地形强迫的中尺度机制</h4><br><li>机械强迫：气流遇山脉爬坡，冷却凝结，迎风坡降水增强（如台湾东北、喜马拉雅南麓）</li><br><li>热力强迫：山地昼夜温差导致山谷风环流，触发局地对流（如川西高原午后对流）</li><br><li>背风坡效应：气流过山后产生重力波、旋转涡，触发背风坡对流（如美国落基山东侧）</li><br><li>应用：我国地形降水预报需考虑地形高度、坡度、风向</li><br><li>联动手册：(详见boundary_layer.txt 地形边界层)、(详见severe_convection.txt 地形触发)</li><br><br><h4 id="sec_27">边界层过程的中尺度作用</h4><br><li>海陆风：昼夜温差导致沿海局地环流，白天海风辐合触发对流，夜间陆风辐散抑制对流</li><br><li>山谷风：山地昼夜热力差异导致谷风（白天）、山风（夜间），影响局地对流触发</li><br><li>城市热岛：城市感热通量高，形成热低压，触发局地对流，改变降水分布（如“雨岛效应”）</li><br><li>应用：城市暴雨预报需考虑热岛效应、边界层辐合线</li><br><li>联动手册：(详见boundary_layer.txt 城市边界层)、(详见radar.txt 边界层辐合线)</li><br><br><h4 id="sec_28">MCS的组织化机制（天气尺度背景）</h4><br><li>天气尺度上升区：高空槽前、急流出口区左侧、锋面附近，提供大尺度抬升</li><br><li>中尺度抬升：地形、边界层辐合线、重力波，触发对流单体</li><br><li>组织机制：</li><br><li>涡度旋转：中气旋组织对流单体（超级单体）</li><br><li>阵风锋：雷暴 outflow 边界触发新对流（飑线）</li><br><li>重力波：上游对流激发重力波，触发下游对流（MCC）</li><br><li>联动手册：(详见radar.txt MCS结构)、(详见severe_convection.txt 对流组织化)</li><br><br>
+<h3 id="sec_29"><b>第七章 天气图分析与诊断技术（业务级深度）</b></h3><br><br><h4 id="sec_30">地面天气图分析要点</h4><br><li>等压线：识别高压、低压、鞍形场；中心气压值判断系统强度</li><br><li>锋线：冷锋、暖锋、静止锋位置；锋区温度梯度、移动方向判断天气强度</li><br><li>风场：地转偏差判断辐合辐散；风速风向判断气压梯度力与科氏力平衡</li><br><li>天气区：降水、雾、雷暴标注；结合云图、雷达验证</li><br><li>联动手册：(详见cloudmap.txt 地面云型)、(详见radar.txt 地面回波)</li><br><br><h4 id="sec_31">高空天气图（500hPa）分析要点</h4><br><li>等高线（位势高度）：识别槽脊、阻塞高压；槽线/脊线位置判断系统移动</li><br><li>温度场与高度场配置：冷槽（槽区冷于两侧）、暖脊（脊区暖于两侧），判断系统发展</li><br><li>涡度与散度：槽前正涡度平流+高空辐散，利于地面减压与气旋发展</li><br><li>急流轴：200-300hPa风速≥30m/s区域，判断次级环流与上升区</li><br><li>联动手册：(详见glossary.txt 位势高度)、(详见nwp.txt 高空分析)</li><br><br><h4 id="sec_32">物理量诊断技术（进阶）</h4><br><li>涡度平流：500hPa正涡度平流区对应地面气旋发展</li><br><li>Q矢量：Q矢量辐合区对应上升运动，精准定位降水落区</li><br><li>PV分析：PV异常区识别高空冷涡、切断低压；PV反演风场与温度场</li><br><li>锋生函数：锋生区（F&gt;0）对应锋面加强、降水增强</li><br><li>联动手册：(详见glossary.txt 物理量诊断)、(详见nwp.txt 诊断工具)</li><br><br>
+<h3 id="sec_33"><b>第八章 数值预报与天气学（究极版）</b></h3><br><br><h4 id="sec_34">数值模式物理过程对天气系统的影响</h4><br><li>微物理过程：云水、雨水、冰晶转化影响降水效率，对流参数化影响气旋发展</li><br><li>边界层过程：感热/潜热通量影响低层温湿，地形边界层影响气流爬坡</li><br><li>辐射过程：云辐射效应影响大气加热率，调制天气系统发展</li><br><li>应用：模式偏差常源于物理过程参数化缺陷（如对流触发过早、降水落区偏差）</li><br><li>联动手册：(详见nwp.txt 物理参数化)、(详见rain.txt 微物理机制)</li><br><br><h4 id="sec_35">集合预报的初值敏感性分析</h4><br><li>敏感区：台风路径敏感区位于初始涡旋东侧；气旋发展敏感区位于高空槽前</li><br><li>方法：集合卡尔曼滤波（EnKF）扰动、奇异向量（SV）扰动，识别敏感区</li><br><li>应用：针对性加密观测（如台风飞机侦察），改进初值质量</li><br><li>联动手册：(详见nwp.txt 集合预报)、(详见marine_meteorology.txt 台风路径)</li><br><br><h4 id="sec_36">资料同化在天气学中的应用</h4><br><li>同化方法：3D/4D-Var、EnKF，融合多源观测资料</li><br><li>应用：</li><br><li>卫星辐射率同化：改进云顶温度、水汽场，提升高空分析精度</li><br><li>雷达径向速度同化：改进风场、涡度场，提升对流系统分析精度</li><br><li>飞机报同化：改进高空风场，提升急流、槽脊分析精度</li><br><li>联动手册：(详见nwp.txt 资料同化)、(详见radar.txt 雷达同化)</li><br><br>
+<h3 id="sec_37"><b>第九章 天气学个例分析框架（究极实战）</b></h3><br><br><h4 id="sec_38">个例分析步骤（究极版）</h4><br>1. 事件定义：时间、地点、类型（暴雨/寒潮/台风等），明确分析目标<br><br>2. 大尺度背景：500hPa槽脊位置、副高脊线、急流轴、阻塞形势，判断天气型<br><br>3. 地面系统：锋面位置、气压系统、风场、天气区，分析地面触发机制<br><br>4. 水汽条件：可降水量（PWAT）、低空急流水汽输送、湿度场，判断水汽供应<br><br>5. 动力条件：涡度平流、Q矢量、锋生函数、垂直运动，诊断上升运动强度<br><br>6. 中尺度耦合：地形、边界层辐合线、卫星/雷达回波演变，分析对流触发与组织<br><br>7. 数值验证：对比ECMWF、CMA-MESO、GFS预报，分析模式偏差<br><br>8. 复盘总结：降水分布、强度与预报/分析一致性，提炼预报经验<br><br><li>联动手册：(详见nwp.txt 个例复盘)、(详见severe_convection.txt 强对流分析)</li><br><br><h4 id="sec_39">典型个例分析示例（2021年郑州“7·20”暴雨）</h4><br><li>大尺度背景：500hPa副高北抬至35°N，高空槽稳定于115°E，低空急流（850hPa风速≥20m/s）输送水汽</li><br><li>地面系统：黄河气旋生成，锋面位于河南北部，地面辐合线触发对流</li><br><li>水汽条件：PWAT≥70mm，低空急流输送南海、孟加拉湾水汽至河南</li><br><li>动力条件：Q矢量辐合区位于河南，锋生函数F≥5×10⁻⁵K/(100km·h)，上升运动强烈</li><br><li>中尺度耦合：太行山地形强迫抬升，对流单体列车效应，导致极端降水</li><br><li>数值验证：CMA-MESO（当时业务版，约10km分辨率）24h预报郑州站约150mm，实况郑州国家站624.1mm（2021-07-20 08时至21日08时），模式严重低估地形抬升与对流组织效应</li><br><li>联动手册：(详见rain.txt 极端降水)、(详见radar.txt 列车效应)</li><br><br>
+<h3 id="sec_40"><b>第十章 天气学前沿与未来方向（2026视角）</b></h3><br><br><h4 id="sec_41">高分辨率数值模式与天气学</h4><br><li>公里级模式：水平分辨率1-3km，可解析对流尺度过程，改进暴雨、强对流预报</li><br><li>耦合模式：大气-海洋-陆面-海冰耦合，改进季风、ENSO预报</li><br><li>应用：天气学分析从“天气尺度”向“对流尺度”延伸，中尺度过程成为核心</li><br><li>联动手册：(详见nwp.txt 高分辨率模式)、(详见marine_meteorology.txt 耦合模式)</li><br><br><h4 id="sec_42">人工智能与天气学</h4><br><li>深度学习：CNN识别天气系统（台风、气旋、锋面），Transformer预测天气型演变</li><br><li>物理约束AI：将天气学原理（如PV守恒、准地转平衡）嵌入AI模型，提升预报可解释性</li><br><li>应用：AI辅助天气图分析、物理量诊断、预报决策，成为天气学的新工具</li><br><li>联动手册：(详见nwp.txt AI预报)、(详见cloudmap.txt AI云图识别)</li><br><br><h4 id="sec_43">天气学教育的普及化</h4><br><li>可视化工具：卫星云图、雷达回波动画，降低天气学学习门槛</li><br><li>开源数据：CMA、ECMWF、NASA开放数据，支持爱好者自主分析</li><br><li>社区互动：MCRC等气象社区，推动天气学知识普及与交流</li><br><li>联动手册：(详见glossary.txt 学习资源)、(详见cloudmap.txt 观测数据)</li><br><br>
+<h3 id="sec_44"><b>第十一章 常见误区与判读要点（爱好者实战·究极版）</b></h3><br><br><h4 id="sec_45">动力学误区</h4><br><li>误区1：地转风=实际风。地转风是理想平衡，实际风存在地转偏差，是垂直运动的原因。</li><br><li>误区2：PV守恒=PV不变。PV守恒仅适用于绝热无摩擦过程，非绝热加热（如潜热释放）会改变PV。</li><br><li>误区3：Rossby波一定西移。长波群速度可向东，短波能量可向西频散，需结合波数判断。</li><br><li>误区4：斜压不稳定=气旋一定发展。斜压不稳定是必要条件，还需触发机制（如高空槽、锋面抬升）。</li><br><br><h4 id="sec_46">天气系统误区</h4><br><li>误区1：阻塞高压=静止。阻塞高压可缓慢移动（5-10°/天），崩溃时天气型突变。</li><br><li>误区2：ENSO=直接决定天气。ENSO通过遥相关调制环流，需结合其他模态（如AO、PDO）综合判断。</li><br><li>误区3：锋面=一条线。锋面是宽数十至数百公里的过渡带，锋区天气随高度变化。</li><br><li>误区4：西南涡=一定东移。西南涡原地消亡概率高，东移需满足高空槽、低空急流等阈值条件。</li><br><br><h4 id="sec_47">分析技术误区</h4><br><li>误区1：天气图=唯一依据。天气图需结合卫星、雷达、数值模式综合判断，避免单一数据源偏差。</li><br><li>误区2：物理量诊断=绝对真理。Q矢量、锋生函数等诊断工具依赖模式初值，存在误差。</li><br><li>误区3：个例分析=普适规律。个例分析需结合气候背景、天气型，避免以偏概全。</li><br><li>误区4：数值模式=完美预报。数值模式存在初值误差、物理过程缺陷，需结合天气学原理修正。</li><br><br><h4 id="sec_48">判读要点（实战进阶）</h4><br>1. 看尺度：区分行星尺度（环流）、天气尺度（气旋/锋面）、中尺度（对流），避免尺度混淆。<br><br>2. 看物理：用涡度平流、Q矢量、PV等物理量诊断，避免仅看现象。<br><br>3. 看耦合：分析天气尺度背景与中尺度过程的相互作用，避免孤立分析。<br><br>4. 看模式：对比多模式预报，分析离散度，判断预报不确定性。<br><br>5. 看实况：结合卫星、雷达、地面观测，验证分析结论，避免主观臆断。<br><br>6. 看联动：跨手册交叉验证（如radar+cloudmap+nwp），提升分析完整性。<br><br><br>
+<h3 id="sec_49"><b>第十二章 参考规范与资料来源</b></h3><br><br><h4 id="sec_50">参考规范与经典教材</h4><br><li><span style="color:#1d4ed8">WMO 天气学分析指南</span></li><br><li><span style="color:#1d4ed8">中国气象局 QX/T 天气学分析规范系列</span></li><br><li><span style="color:#1d4ed8">Holton &amp; Hakim, An Introduction to Dynamic Meteorology</span></li><br><li><span style="color:#1d4ed8">Wallace &amp; Hobbs, Atmospheric Science: An Introductory Survey</span></li><br><li><span style="color:#1d4ed8">Martin, Mid-Latitude Atmospheric Dynamics: A First Course</span></li><br><li><span style="color:#1d4ed8">Markowski &amp; Richardson, Mesoscale Meteorology in Midlatitudes</span></li><br><br><h4 id="sec_51">常用业务资料来源</h4><br><li>天气图：CMA天气图（https://data.cma.cn）、NCEP Reanalysis（https://psl.noaa.gov）</li><br><li>物理量诊断：NCAR Command Language（NCL）、Python MetPy库</li><br><li>数值模式：ECMWF（https://www.ecmwf.int）、CMA-MESO（https://www.cma.gov.cn）、WRF（https://www.mmm.ucar.edu）</li><br><li>观测资料：FY-4A/B（https://data.cma.cn）、CINRAD雷达（https://data.cma.cn）、探空资料（https://weather.uwyo.edu）</li><br><li>气候资料：NOAA PSDA（https://psl.noaa.gov）、CMA气候中心（https://cmdp.ncc-cma.net）</li><br><br></div>
+</div>
+</div>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-links">
+<a href="/index.html">首页</a><span class="sep">|</span>
+<a href="/article.html?file=introduction">介绍</a><span class="sep">|</span>
+<a href="/article.html?file=about">关于我们</a>
+</div>
+<div class="footer-copy">
+© 2026 MCRC脉创气象研究基地｜爱好者科普，非官方气象资料<br>
+全部内容仅供圈内交流，防灾请以 CMA、JTWC 等官方发布为准。
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+var el = document.getElementById("topDate");
+if(!el) return;
+var d = new Date();
+var w = ["日","一","二","三","四","五","六"][d.getDay()];
+el.textContent = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日 星期" + w;
+})();
+
+let parsedData = [];
+let allSections = [];
+let activeSectionId = null;
+let isPageEntering = true;
+const docCache = {};
+let currentSearchKw = "";
+
+function updateSeo(title, rawText){
+if(!title) return;
+document.title = title + "｜MCRC脉创气象研究基地";
+const plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+const desc = plain.slice(0,120);
+const setMeta = (sel, attr, val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
+if(desc) setMeta('meta[name="description"]','content',desc);
+setMeta('meta[property="og:title"]','content',title + "｜MCRC脉创气象研究基地");
+setMeta('meta[property="og:description"]','content',desc || "气象爱好者开源科普知识库。");
+setMeta('meta[property="og:url"]','content',location.origin + location.pathname + location.search);
+setMeta('link[rel="canonical"]','href',location.origin + location.pathname + location.search);
+}
+
+function highlightInHtml(html, kw) {
+if (!kw) return html;
+const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
+return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
+}
+function parseRawText(text){
+const sections = [];
+const lines = text.replace(/\r/g,"\n").split("\n");
+let currentHtml = "";
+let titleIdCounter = 0;
+let currentSection = null;
+let brCount = 0;
+for(let rawLine of lines){
+let line = rawLine;
+line = line.replace(/;;[\s\S]*?;;/g,"");
+const trimLine = line.trim();
+const titleMatch = trimLine.match(/^\/\/(.+?)\/\//);
+if(titleMatch){
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+const titleText = titleMatch[1];
+const sid = "sec_"+titleIdCounter;
+currentSection = {
+id:sid,
+title:titleText,
+html:`<h3 id="${sid}"><b>${escapeHtml(titleText)}</b></h3>`
+};
+titleIdCounter++;
+currentHtml = "";
+brCount=0;
+continue;
+}
+const h4Match = trimLine.match(/^===(.+?)===/);
+if(h4Match){
+const subId = "sec_"+titleIdCounter;
+titleIdCounter++;
+currentHtml += `<h4 id="${subId}">${escapeHtml(h4Match[1])}</h4>`;
+brCount=0;
+continue;
+}
+const photoOuter = trimLine.match(/^[ \t]*“(.+?)”[ \t]*$/);
+if(photoOuter){
+let inner = photoOuter[1];
+const sepIdx = inner.search(/[，,]\s*"/);
+let fname, caption = "";
+if(sepIdx >= 0){
+fname = inner.slice(0, sepIdx);
+caption = inner.slice(sepIdx).replace(/^[，,]"?/,"").replace(/[”"]$/,"").trim();
+} else {
+fname = inner;
+}
+fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
+if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
+currentHtml += `<figure class="wiki-figure">`
++   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
++   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
++ `</figure>`;
+brCount=0;
+continue;
+}
+}
+const listMatch = trimLine.match(/^- (.*)/);
+if(listMatch){
+currentHtml += `<li>${parseInline(escapeHtml(listMatch[1]))}</li>`;
+brCount=0;
+continue;
+}
+if(trimLine === ""){
+if(brCount<2){
+currentHtml += "<br>";
+brCount++;
+}
+continue;
+}
+brCount=0;
+currentHtml += parseInline(escapeHtml(line)) + "<br>";
+}
+if(currentSection){
+currentSection.html += currentHtml;
+sections.push(currentSection);
+}
+return sections;
+}
+function safeUrl(u){
+const s = String(u).trim();
+if(/^https?:\/\//i.test(s) || s.startsWith("/") || s.startsWith("./") || s.startsWith("#")) return s;
+return "#";
+}
+function parseInline(str){
+str = str.replace(/\[\[([^\]]+)\]\]\(\s*(https?:[^)\s"]+)(?:\s+"[^"]*")?\)/g,function(m,label,url){
+return `<a class="cite-ref" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${label}">${label}</a>`;
+});
+str = str.replace(/\[\[([^\]]+)\]\]/g,"$1");
+str = str.replace(/\((https?:\/\/[^\s,()]+),([^()]+?)\)/gi,function(m,url,name){
+name = name.trim();
+return `<figure class="wiki-figure">`
++   `<img src="${safeUrl(url)}" alt="${name}" loading="lazy">`
++   (name ? `<figcaption>${name}</figcaption>` : "")
++ `</figure>`;
+});
+str = str.replace(/\((.+?),"((?:https?:\/\/|\/).+?)"\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),((?:https?:\/\/|\/).+?)\)/g,function(m,text,url){
+const style = 'style="color:var(--brand);text-decoration:underline"';
+if(url.startsWith('http')){
+return `<a ${style} target="_blank" rel="noopener noreferrer" href="${safeUrl(url)}">${text}</a>`;
+}else{
+return `<a ${style} href="${safeUrl(url)}">${text}</a>`;
+}
+});
+str = str.replace(/\((.+?),(#[\da-fA-F]{6})\)/g,`<span style="color:$2">$1</span>`);
+return str;
+}
+function escapeHtml(str){
+return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderSidebar(data){
+const box = document.getElementById("sidebarBox");
+let html = "";
+allSections = data.filter(s=>s.title);
+allSections.forEach(sec=>{
+html += `<div class="sidebar-item"><a href="#${sec.id}" role="button" data-sec-id="${sec.id}">${escapeHtml(sec.title)}</a></div>`;
+});
+box.innerHTML = html||"<div class='load-tip'>暂无目录</div>";
+box.querySelectorAll("a[data-sec-id]").forEach(a=>{
+a.addEventListener("click",e=>{e.preventDefault();showSection(a.dataset.secId);});
+});
+}
+function syncSidebarActive(secId){
+document.querySelectorAll(".sidebar-item a").forEach(el=>{
+const on = el.dataset.secId===secId;
+el.classList.toggle("active",on);
+if(on){el.setAttribute("aria-current","true");}else{el.removeAttribute("aria-current");}
+});
+}
+function showSection(secId){
+activeSectionId = secId;
+const box = document.getElementById("contentBox");
+const target = allSections.find(s=>s.id===secId);
+if(!target){
+box.innerHTML = `<div class="load-tip">找不到该章节</div>`;
+return;
+}
+const renderedHtml = currentSearchKw ? highlightInHtml(target.html, currentSearchKw) : target.html;
+if(isPageEntering){
+box.innerHTML = renderedHtml;
+box.dataset.rendered = "1";
+history.replaceState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+return;
+}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+const runTransition = !reduceMotion && box.dataset.rendered==="1";
+if(runTransition){
+box.classList.add("is-leaving");
+box.addEventListener("transitionend",function once(){
+box.removeEventListener("transitionend",once);
+box.innerHTML = renderedHtml;
+void box.offsetWidth;
+box.classList.remove("is-leaving");
+});
+}else{
+box.innerHTML = renderedHtml;
+box.classList.remove("is-leaving");
+}
+box.dataset.rendered = "1";
+history.pushState(null,"","#"+secId);
+syncSidebarActive(secId);
+const dom = document.getElementById(secId);
+if(dom){
+requestAnimationFrame(()=>{
+const navH = document.querySelector(".main-nav").offsetHeight;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+}
+}
+function applyHashRoute(){
+if(!allSections || allSections.length===0) return;
+let hash = window.location.hash.replace("#","");
+if(hash && allSections.find(s=>s.id===hash)){
+showSection(hash);
+}else{
+showSection(allSections[0].id);
+}
+}
+function renderSearch(keyword){
+const kw = keyword.trim();
+const kwLower = kw.toLowerCase();
+const box = document.getElementById("contentBox");
+if(!kw){
+currentSearchKw = "";
+if(activeSectionId && allSections.find(s=>s.id===activeSectionId)){
+showSection(activeSectionId);
+}else{
+box.innerHTML = `<div class="load-tip">请点击左侧目录条目查看对应章节</div>`;
+}
+return;
+}
+currentSearchKw = kw;
+const hit = allSections.filter(s=>s.title.toLowerCase().includes(kwLower)||s.html.toLowerCase().includes(kwLower));
+if(hit.length===0){
+box.innerHTML = `<div class="load-tip">没有匹配「${escapeHtml(kw)}」的结果</div>`;
+return;
+}
+let out = `<div class="search-result-count">找到 ${hit.length} 个匹配「${escapeHtml(kw)}」的章节，点击跳转：</div>`;
+hit.forEach(h=>{
+const highlightedTitle = highlightInHtml(escapeHtml(h.title), kw);
+out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highlightedTitle}</a></p>`;
+});
+box.innerHTML = out;
+}
+async function loadDocument(fileId){
+const contentBox = document.getElementById("contentBox");
+if(docCache[fileId]){
+const raw = docCache[fileId];
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+return;
+}
+const ac = new AbortController();
+const timeout = setTimeout(()=>ac.abort(),8000);
+try{
+const res = await fetch(`./txt/${fileId}.txt`,{signal:ac.signal});
+clearTimeout(timeout);
+if(!res.ok) throw new Error("文档读取失败");
+const raw = await res.text();
+docCache[fileId] = raw;
+parsedData = parseRawText(raw);
+renderSidebar(parsedData);
+if(parsedData.length>0){
+updateSeo(parsedData[0].title, raw);
+}
+applyHashRoute();
+}catch(e){
+clearTimeout(timeout);
+console.error(e);
+contentBox.innerHTML = `<div class="error-text">读取文档失败，请确认文档存在。<a href="/index.html">返回首页</a></div>`;
+}
+}
+(function init(){
+const params = new URLSearchParams(location.search);
+const fileId = params.get("file") || (document.body && document.body.dataset.file);
+const contentBox = document.getElementById("contentBox");
+if(!fileId || !/^[\w\-]+$/.test(fileId)){
+contentBox.innerHTML = `<div class="error-text">未指定合法知识库，<a href="/index.html">返回首页</a></div>`;
+return;
+}
+loadDocument(fileId);
+})();
+(function highlightNav(){
+const path = location.pathname;
+document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
+const prefix = a.dataset.nav;
+let on = false;
+if(prefix === "/index.html"){ on = path === "/" || path.endsWith("/index.html"); }
+else{ on = path.startsWith(prefix); }
+if(on){ a.classList.add("active"); }
+});
+})();
+window.addEventListener("load",function(){
+requestAnimationFrame(function(){
+setTimeout(function(){ isPageEntering = false; }, 400);
+});
+});
+document.getElementById("search-input").addEventListener("input",ev=>renderSearch(ev.target.value));
+window.addEventListener("hashchange",()=>applyHashRoute());
+</script>
+</body>
+</html>
