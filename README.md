@@ -51,6 +51,7 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 └── tools/
     ├── gen_sitemap.py      # 站点地图生成脚本
     ├── prerender.js        # 文章静态页生成脚本
+    ├── prerender_lists.py  # 栏目页列表静态化脚本
     ├── build_search.py     # 搜索索引与搜索页生成脚本
     └── build_assets.py     # WebP / 尺寸清单 / 社交封面 / 图标 / RSS 生成脚本
 ```
@@ -119,8 +120,9 @@ python3 -m http.server 8000
 4. 生成该篇的静态页：`node tools/prerender.js`（会按 `list.txt` 重新生成全部文章页）；
 5. 重新生成站点地图：`python3 tools/gen_sitemap.py`；
 6. 重建搜索索引：`python3 tools/build_search.py`；
-7. 有新增配图时转 WebP 并刷新尺寸清单：`python3 tools/build_assets.py`；
-8. 本地 `python3 -m http.server` 预览确认，提交并推送。
+7. 重新生成栏目页静态列表：`python3 tools/prerender_lists.py`；
+8. 有新增配图时转 WebP 并刷新尺寸清单：`python3 tools/build_assets.py`；
+9. 本地 `python3 -m http.server` 预览确认，提交并推送。
 
 其它栏目同理，把 `article/` 换成对应目录即可。
 
@@ -143,10 +145,11 @@ python3 -m http.server 8000
 新增或删除文章后，依次重新生成静态页与站点地图：
 
 ```bash
-python3 tools/build_assets.py  # 新配图转 WebP + 刷新尺寸清单 / 封面 / 图标 / RSS
-node tools/prerender.js        # 生成/更新 188 个文章静态页（含上下篇与相关阅读）
-python3 tools/gen_sitemap.py   # 重建 sitemap.xml
-python3 tools/build_search.py  # 重建搜索索引
+python3 tools/build_assets.py    # 新配图转 WebP + 刷新尺寸清单 / 封面 / 图标 / RSS
+node tools/prerender.js          # 生成/更新 188 个文章静态页（含上下篇与相关阅读）
+python3 tools/prerender_lists.py # 把各栏目首页的列表写成静态卡片
+python3 tools/gen_sitemap.py     # 重建 sitemap.xml
+python3 tools/build_search.py    # 重建搜索索引
 ```
 
 站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
@@ -180,7 +183,7 @@ python3 tools/build_search.py   # 重建 search-index.json（并补齐各页导�
 
 ## 已知取舍
 
-- 首页与栏目页的正文卡片仍然靠 `fetch` 读 `list.txt`；文章页则已完全静态化。这样改内容不必重新渲染列表页，代价是列表页对不执行 JS 的爬虫不友好（首页有静态化的栏目卡片兜底）。
+- 栏目页与首页的列表卡片现在已经预渲染成静态 HTML（不执行 JS 也能看到全部文章链接）；页面脚本在加载后会用同一份 `list.txt` 重新渲染，覆盖掉静态层。所以**新增文章后必须重跑 `tools/prerender_lists.py`**，否则爬虫看到的还是旧列表。
 - 搜索索引按 6000 字截断长文，索引约 2.1 MB（brotli 后约 600 KB），首次检索加载一次后长缓存。
 - 统计与搜索词日志目前没有接入（需要第三方统计服务或边缘函数），这也是下一步最值得补的数据来源。
 
