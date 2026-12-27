@@ -85,6 +85,14 @@ try {
   // 末尾的 DOM 绑定会抛错，忽略即可；渲染函数在此之前已经定义好了
 }
 
+let PHOTO_SIZES = {};
+try {
+  PHOTO_SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, "photo-sizes.json"), "utf8"));
+} catch (e) {
+  console.warn("[提示] 没有 photo-sizes.json，先跑 python3 tools/build_assets.py");
+}
+sandbox.__PHOTO_SIZES = PHOTO_SIZES;
+
 const parseRawText = sandbox.parseRawText;
 const stripBom =
   sandbox.stripBom ||
@@ -123,7 +131,7 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, description }) {
+function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, description, prev, next, related }) {
   const url = `${BASE_URL}${section}/${id}.html`;
   const fullTitle = `${docTitle}｜${SITE}`;
   const ld = {
@@ -164,6 +172,20 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
     /<link rel="canonical" href="[\s\S]*?">/,
     `<link rel="canonical" href="${url}">`
   );
+
+  // 有配图的文章，社交预览用文章首图
+  const photoMatch = sectionsHtml.match(/src="\.\/photo\/([^"]+)"/);
+  if (photoMatch) {
+    const img = `${BASE_URL}${section}/photo/${photoMatch[1]}`;
+    html = html.replace(
+      /<meta property="og:image" content="[^"]*">/,
+      `<meta property="og:image" content="${img}">`
+    );
+    html = html.replace(
+      /<meta name="twitter:image" content="[^"]*">/,
+      `<meta name="twitter:image" content="${img}">`
+    );
+  }
   html = html.replace(
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>`
@@ -181,15 +203,74 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
     throw new Error("模板占位块已变动，请同步更新 tools/prerender.js");
   }
   html = html.replace(sidebarPlaceholder, `<div class="sidebar-list" id="sidebarBox">${sidebarHtml}</div>`);
+  const navParts = [];
+  if (prev || next) {
+    navParts.push('<div class="article-nav">');
+    if (prev) {
+      navParts.push(
+        `<a href="./${prev.id}.html"><span class="an-label">上一篇</span><span class="an-title">${esc(
+          prev.title
+        )}</span></a>`
+      );
+    }
+    if (next) {
+      navParts.push(
+        `<a class="an-next" href="./${next.id}.html"><span class="an-label">下一篇</span><span class="an-title">${esc(
+          next.title
+        )}</span></a>`
+      );
+    }
+    navParts.push("</div>");
+  }
+  if (related && related.length) {
+    navParts.push('<div class="related-block"><div class="related-title">相关阅读</div><div class="related-list">');
+    related.forEach((r) => navParts.push(`<a href="./${r.id}.html">${esc(r.title)}</a>`));
+    navParts.push("</div></div>");
+  }
+
   html = html.replace(
     contentPlaceholder,
-    `<div class="content-area" id="contentBox">${sectionsHtml}</div>`
+    `<div class="content-area" id="contentBox">${sectionsHtml}</div>\n${navParts.join("")}`
   );
 
   // 正文已经预渲染，去掉“需要 JavaScript”的提示块
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>\n?/, "");
 
   return html;
+}
+
+
+function bigrams(str) {
+  const set = new Set();
+  const clean = String(str).replace(/[\s\p{P}]/gu, "");
+  for (let i = 0; i < clean.length - 1; i++) set.add(clean.slice(i, i + 2));
+  return set;
+}
+function similarity(a, b) {
+  const A = bigrams(a), B = bigrams(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  A.forEach((g) => { if (B.has(g)) inter += 1; });
+  return inter / (A.size + B.size - inter);
+}
+function pickRelated(items, index, limit = 3) {
+  const self = items[index];
+  const scored = items
+    .map((it, i) => ({ it, i, score: i === index ? -1 : similarity(self.title, it.title) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+  const out = scored.map((x) => x.it);
+  if (out.length < limit) {
+    for (let d = 1; d < items.length && out.length < limit; d++) {
+      [index - d, index + d].forEach((j) => {
+        if (j >= 0 && j < items.length && j !== index && !out.includes(items[j]) && out.length < limit) {
+          out.push(items[j]);
+        }
+      });
+    }
+  }
+  return out;
 }
 
 let total = 0;
@@ -202,7 +283,9 @@ for (const section of SECTIONS) {
   }
 
   const items = parseList(listFile);
-  for (const item of items) {
+  for (let idx = 0; idx < items.length; idx++) {
+    const item = items[idx];
+    sandbox.__SECTION = section;
     const txtFile = path.join(dir, "txt", `${item.id}.txt`);
     if (!fs.existsSync(txtFile)) {
       console.warn(`[跳过] ${section}/${item.id}：缺少 txt`);
@@ -241,6 +324,9 @@ for (const section of SECTIONS) {
       sectionsHtml,
       sidebarHtml,
       description,
+      prev: items[idx - 1] || null,
+      next: items[idx + 1] || null,
+      related: pickRelated(items, idx, 3),
     });
     fs.writeFileSync(path.join(dir, `${item.id}.html`), html, "utf8");
     total += 1;

@@ -42,12 +42,17 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 │
 ├── search.html             # 全站搜索页（纯前端）
 ├── search-index.json       # 全站搜索索引（自动生成）
+├── photo-sizes.json        # 配图尺寸清单（自动生成，用于写 width/height）
+├── og-cover.png            # 社交预览封面 1200×630
+├── favicon.ico             # 传统图标（另保留 favicon.svg）
+├── feed.xml                # RSS 订阅（自动生成，最新 30 篇）
 ├── robots.txt              # 搜索引擎抓取规则
 ├── sitemap.xml             # 站点地图
 └── tools/
     ├── gen_sitemap.py      # 站点地图生成脚本
     ├── prerender.js        # 文章静态页生成脚本
-    └── build_search.py     # 搜索索引与搜索页生成脚本
+    ├── build_search.py     # 搜索索引与搜索页生成脚本
+    └── build_assets.py     # WebP / 尺寸清单 / 社交封面 / 图标 / RSS 生成脚本
 ```
 
 每个内容栏目的结构都是一致的：
@@ -114,7 +119,8 @@ python3 -m http.server 8000
 4. 生成该篇的静态页：`node tools/prerender.js`（会按 `list.txt` 重新生成全部文章页）；
 5. 重新生成站点地图：`python3 tools/gen_sitemap.py`；
 6. 重建搜索索引：`python3 tools/build_search.py`；
-7. 本地 `python3 -m http.server` 预览确认，提交并推送。
+7. 有新增配图时转 WebP 并刷新尺寸清单：`python3 tools/build_assets.py`；
+8. 本地 `python3 -m http.server` 预览确认，提交并推送。
 
 其它栏目同理，把 `article/` 换成对应目录即可。
 
@@ -137,8 +143,10 @@ python3 -m http.server 8000
 新增或删除文章后，依次重新生成静态页与站点地图：
 
 ```bash
-node tools/prerender.js      # 生成/更新 188 个文章静态页
-python3 tools/gen_sitemap.py # 重建 sitemap.xml
+python3 tools/build_assets.py  # 新配图转 WebP + 刷新尺寸清单 / 封面 / 图标 / RSS
+node tools/prerender.js        # 生成/更新 188 个文章静态页（含上下篇与相关阅读）
+python3 tools/gen_sitemap.py   # 重建 sitemap.xml
+python3 tools/build_search.py  # 重建搜索索引
 ```
 
 站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
@@ -161,6 +169,20 @@ python3 tools/gen_sitemap.py # 重建 sitemap.xml
 ```bash
 python3 tools/build_search.py   # 重建 search-index.json（并补齐各页导航入口）
 ```
+
+## 配图与静态资源
+
+- **WebP**：`tools/build_assets.py` 会为 `*/photo/` 下每张 jpg/png 生成同名 `.webp`（质量 82）。页面里用 `<picture>` 输出，支持 WebP 的浏览器走 WebP，不支持的自动回退原图；原图始终保留，不会被删除或覆盖。
+- **尺寸清单**：同一脚本输出 `photo-sizes.json`（路径 → 宽高），渲染器据此写 `width`/`height`，避免图片加载时的布局跳动。新图入库后务必重跑一次脚本。
+- **社交预览**：`og-cover.png` 是全站默认分享图；有配图的文章会自动改用该文首图。EdgeOne 项目设置里的 Social preview 也建议上传这张图。
+- **RSS**：`feed.xml` 抓取各栏目最新 30 篇，日期优先取正文里的「发布日期」，读不到时用文件修改时间。页面 `<head>` 已声明该订阅源。
+- **文章底部导航**：`tools/prerender.js` 会按 `list.txt` 顺序生成「上一篇 / 下一篇」，并按标题相似度为每篇挑 3 条「相关阅读」，全部是静态链接。
+
+## 已知取舍
+
+- 首页与栏目页的正文卡片仍然靠 `fetch` 读 `list.txt`；文章页则已完全静态化。这样改内容不必重新渲染列表页，代价是列表页对不执行 JS 的爬虫不友好（首页有静态化的栏目卡片兜底）。
+- 搜索索引按 6000 字截断长文，索引约 2.1 MB（brotli 后约 600 KB），首次检索加载一次后长缓存。
+- 统计与搜索词日志目前没有接入（需要第三方统计服务或边缘函数），这也是下一步最值得补的数据来源。
 
 ## 参与贡献
 

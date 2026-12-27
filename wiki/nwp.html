@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/nwp.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 数值天气预报（NWP）基本原理","description":"大气运动方程组（控制方程）运动方程（动量方程）：描述风场受气压梯度力、科氏力、摩擦力、惯性力共同驱动，是预报风场的核心。水平运动方程：x、y 方向动量方程，决定风速与风向演变。垂直运动方程：静力平衡近似下，垂直气压梯度力与重力平衡，简化计算","url":"https://mcrc.de5.net/wiki/nwp.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -438,6 +461,7 @@ font-size:13px;
 <h3 id="sec_16"><b>第四章 数值预报使用原则与避坑指南</b></h3><br><br><h4 id="sec_17">使用原则</h4><br><li>多模式交叉比对：单一模式存在系统性偏差，ECMWF+GFS+CMA-MESO 交叉验证更可靠；不同模式对同一致灾天气的预报差异，反映预报不确定性。</li><br><li>关注趋势而非绝对值：模式预报的绝对值（如精确风速、降水量）误差较大，关注空间分布与发展趋势更有价值；如“华南沿海 PW 持续偏高”比“广州明日 14:00 PW=62mm”更有意义。</li><br><li>短期可信、中期参考、长期谨慎：24-72h 确定性预报可信度较高；4-7 天产品需结合集合预报概率；7-10 天产品以趋势参考为主；10 天以上产品仅作气候背景参考。</li><br><li>实况优先于模式：卫星、雷达、地面实况的优先级高于模式预报；模式与实况冲突时，以实况为准；如模式预报无降水，但雷达显示强回波逼近，应以雷达为准。</li><br><li>结合天气学原理：模式产品需结合天气学原理（如锋面、槽脊、急流、气团）解读，避免孤立看数值；如 PW 高但无抬升，降水概率低；CAPE 高但 CIN 大，对流难触发。</li><br><li>警惕“完美风暴”陷阱：模式可能同时报出高 CAPE、强切变、高 PW、低 CIN，看似“完美”的强对流条件，但实际可能因微小偏差（如 CIN 略高、抬升不足）而无对流，需谨慎解读。</li><br><br><h4 id="sec_18">常见误区（避坑）</h4><br><li>误区1：把模式降水产品当“精确降雨量”。实为概率性/网格平均值，局地极值常显著偏大或偏小；如模式报 50mm，实际可能为 10mm 或 100mm，需结合地形、对流类型判断。</li><br><li>误区2：模式没报对流就等于没有。模式分辨率不足会漏掉中小尺度对流，需结合稳定度参数（CAPE、CIN、LI）与雷达；如模式 CAPE&gt;2000、CIN&lt;50，即使模式未显式报对流，也需警惕。</li><br><li>误区3：集合离散度大时强行选一个“最可能”成员。离散度大代表不确定性高，应给概率区间而非单值结论；如集合降水概率 60%，意味着 10 次中有 6 次发生，而非一定发生。</li><br><li>误区4：过度相信自家模式。任何模式都有区域/季节偏差，如 GFS 对北美预报好，对东亚可能偏差；CMA-MESO 对中国预报好，对欧洲可能偏差；交叉比对是基本素养。</li><br><li>误区5：忽略模式物理方案差异。同一模式不同物理方案（如微物理、对流参数化）会导致预报差异，尤其是强对流与降水；爱好者使用 WRF 时需谨慎选择方案，避免盲目相信。</li><br><li>误区6：混淆确定性预报与集合预报。确定性预报是单一“最佳估计”，集合预报是概率分布；用确定性预报替代集合概率会低估不确定性。</li><br><li>误区7：忽视模式初始化时间。模式初始化时间（如 00Z、12Z）影响初始场质量，00Z 有全球探空，12Z 探空较少；初始化后 6-12h 的预报（模式自旋-up）可能不可靠。</li><br><br><h4 id="sec_19">爱好者观测与推演边界</h4><br><li>爱好者使用公开模式产品（ECMWF、GFS、CMA 产品图）仅作学习与趋势研判，**不能替代官方预报预警**。</li><br><li>防灾决策请以 CMA、JMA、JTWC 等官方机构发布的预报预警为准。</li><br><li>爱好者主观分析会存在很大误差，模式预报不等于实测，需结合实况与雷达动态调整。</li><br><li>避免对外发布“预报”，尤其是涉及灾害的确定性结论；可分享“趋势分析”“可能性讨论”，但需注明“非官方”。</li><br><br>
 <h3 id="sec_20"><b>第五章 数值预报产品与强对流判读联动</b></h3><br><br><h4 id="sec_21">雷暴大风模式判读链</h4><br>1. 环境场：“PW 45mm（中等），CAPE 2800J/kg（高），0-6km 风切变 28kt（强），DCAPE 1600J/kg（高），中高层干层明显。”<br><br>2. 模式产品：“ECMWF 显示 500hPa 槽东移，200hPa 急流轴入口区左侧辐散，850hPa 低空急流 15m/s，地面冷锋南下。”<br><br>3. 逻辑链：高 CAPE+强风切变→对流组织化潜力大；高 DCAPE+干层→下沉对流强，下击暴流风险高；低空急流+冷锋→抬升触发；急流辐散→对流维持。<br><br>4. 结论：雷暴大风（含下击暴流）高风险，关注冷锋过境时段与雷达阵风锋、速度谱宽特征。<br><br><br><h4 id="sec_22">冰雹模式判读链</h4><br>1. 环境场：“CAPE 3200J/kg（极高），0-6km 风切变 25kt（强），0℃层高度 4.0km（适中），-10℃层高度 5.5km（适中），湿层厚度适中。”<br><br>2. 模式产品：“GFS 显示 500hPa 槽前强上升运动，850hPa 暖平流明显，700hPa 相对湿度&gt;80%，200hPa 急流轴靠近。”<br><br>3. 逻辑链：极高 CAPE+强风切变→超级单体潜力大；适中 0/-10℃层→冰雹生长环境好；湿层适中→冰雹落地前融化少；槽前上升+急流辐散→对流深厚。<br><br>4. 结论：大冰雹高风险，关注雷达 dBZ&gt;55、ZDR&lt;1.0、CC&lt;0.9、TBSS 特征。<br><br><br><h4 id="sec_23">短时强降水模式判读链</h4><br>1. 环境场：“PW 62mm（极高），CAPE 1800J/kg（高），0-6km 风切变 15kt（中等），低空急流 18m/s（强），CIN&lt;30J/kg（弱抑制）。”<br><br>2. 模式产品：“CMA-MESO 显示 700hPa 强水汽通量辐合，500hPa 短波槽叠加，地面静止锋维持，地形抬升明显。”<br><br>3. 逻辑链：极高 PW+强低空急流→水汽供应充足；高 CAPE+弱抑制→对流易触发；中等风切变→多单体或线状对流；槽前上升+锋面抬升+地形→持续抬升。<br><br>4. 结论：短时强降水高风险，关注雷达 dBZ&gt;40 延续至-10℃层以上、VIL 快速上升、回波顶高&gt;10km。<br><br><br><h4 id="sec_24">雷电模式判读链</h4><br>1. 环境场：“CAPE 2200J/kg（高），K 指数 38℃（高），0-6km 风切变 18kt（中等），PW 55mm（高）。”<br><br>2. 模式产品：“ECMWF 显示 500hPa 槽东移，850hPa 暖平流，700hPa 湿层深厚，地面加热明显。”<br><br>3. 逻辑链：高 CAPE+高 K 指数→层结不稳定；高 PW→水汽充足；中等风切变→对流组织化；槽前上升+地面加热→对流触发。<br><br>4. 结论：雷电活动频繁，关注闪电定位系统 CG/IC 频数变化与卫星 TBB 低值区。<br><br><br>
 <h3 id="sec_25"><b>第六章 参考规范与观测资料</b></h3><br><br><h4 id="sec_26">参考规范来源</h4><br><li><span style="color:#1d4ed8">QX/T 396-2017 强对流天气监测预报业务规范</span></li><br><li><span style="color:#1d4ed8">QX/T 116-2010 温带气旋监测预报业务规范</span></li><br><li><span style="color:#1d4ed8">中国气象局数值预报业务规范</span></li><br><li><span style="color:#1d4ed8">WMO 数值天气预报业务手册</span></li><br><li><span style="color:#1d4ed8">NOAA/NCEP 模式产品使用指南</span></li><br><li><span style="color:#1d4ed8">ECMWF IFS 文档</span></li><br><li><span style="color:#1d4ed8">CMA-GFS/CMA-MESO 技术文档</span></li><br><br><h4 id="sec_27">常用观测资料来源</h4><br><li>数值模式产品：ECMWF、GFS、CMA-GFS、CMA-MESO、JMA GSM、HRRR、WRF 输出</li><br><li>再分析资料：ERA5、NCEP/NCAR Reanalysis、CMA Reanalysis</li><br><li>卫星：FY-4A/B 可见光、红外、水汽、闪电成像仪；GOES 系列；Himawari-8/9</li><br><li>雷达：反射率因子(dBZ)、差分反射率(ZDR)、相关系数(CC)、径向速度、VIL、ET</li><br><li>闪电：ADTD 闪电定位系统、LIS/OTD 卫星闪电产品</li><br><li>地面实况：自动气象站、雨量站、风廓线雷达、探空站</li><br><li>数值模式可视化平台：Windy、VentuSky、Earth NullSchool、CMA 数值预报产品平台</li><br><br></div>
+<div class="article-nav"><a href="./severe_convection.html"><span class="an-label">上一篇</span><span class="an-title">强对流知识手册</span></a><a class="an-next" href="./extratropical.html"><span class="an-label">下一篇</span><span class="an-title">温带天气系统手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./meteo_data_handbook.html">气象数据获取与预报产品解读手册</a><a href="./radar.html">天气雷达手册</a><a href="./aviation_meteorology.html">航空气象手册</a></div></div>
 </div>
 </div>
 
@@ -490,6 +514,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -540,10 +601,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -714,6 +772,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

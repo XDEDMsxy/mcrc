@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/dynamic_meteorology.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 动力气象学基础与坐标系","description":"大气作为旋转流体大气是薄层旋转流体：地球半径约6371km，对流层厚度约10-15km，大气相对于地球非常薄，可近似为薄层流体。旋转效应：地球自转引入科里奥利力科氏力，是中纬度大气运动的主导因子之一。分层效应：大气密度随高度快速减小（标高约","url":"https://mcrc.de5.net/wiki/dynamic_meteorology.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -443,6 +466,7 @@ font-size:13px;
 <h3 id="sec_42"><b>第九章 动力气象与数值预报·天气学联动</b></h3><br><br><h4 id="sec_43">动力气象 → 数值预报</h4><li>方程组求解：NWP求解第二章基本方程组，物理过程参数化闭合方程组。</li><li>地转/梯度风：中尺度模式需考虑非静力、非地转效应；全球模式以静力、准地转近似为主。</li><li>涡度/PV：集合预报中PV异常可指示预报不确定性（如切断低压、阻塞）。</li><li>不稳定机制：CAPE/CIN、斜压不稳定、对称不稳定等参数化进入模式物理方案。</li><br><h4 id="sec_44">动力气象 → 天气学</h4><li>地转风：天气图上风场与等压线关系的基础；地转偏差导致垂直运动与天气。</li><li>热成风：两层风场差异推断温度场，判断锋面与温度平流。</li><li>涡度/散度：正涡度平流对应地面减压（气旋发展），负涡度平流对应地面加压（反气旋发展）。</li><li>罗斯贝波：长波槽脊移动决定天气形势演变；短波槽触发局地对流。</li><br><h4 id="sec_45">动力气象 → 强对流</h4><li>CAPE/CIN：对流有效位能与抑制能量，判断对流触发与强度。</li><li>垂直风切变：0-6km风切变影响对流组织化（超级单体、多单体、普通单体）。</li><li>对称不稳定：锋面带状对流、急流轴附近中尺度对流带。</li><li>边界层辐合：边界层内水平辐合线（海风锋、干线）触发对流。</li><br><h4 id="sec_46">动力气象 → 温带天气</h4><li>斜压不稳定：温带气旋发展的能量来源；斜压能量转换驱动气旋加深。</li><li>涡度平流/温度平流：500hPa正涡度平流 + 850hPa暖平流 → 地面气旋发展。</li><li>锋生函数：与涡度平流、变形场、非绝热加热相关；锋生函数大值区对应锋面增强。</li><li>PV：高空PV异常（如PV鼻）指示冷空气下传、对流发展。</li><br>
 <h3 id="sec_47"><b>第十章 常见误区与判读要点</b></h3><br><br><h4 id="sec_48">常见误区</h4><li>误区1：地转风等于实际风。实际风存在地转偏差，地转偏差是天气现象的直接原因；仅在高空、大尺度、无摩擦时地转风近似成立。</li><li>误区2：科氏力使风转向。科氏力不改变风的速度大小，只改变方向；在旋转坐标系中表现为偏转，是表观力。</li><li>误区3：CAPE高就一定有对流。CAPE高仅表示潜在能量大，需有抬升触发（如锋面、地形、急流）且CIN不过大。</li><li>误区4：涡度大就一定有气旋。涡度是局部旋转强度，气旋是大尺度环流；小尺度强涡度（如龙卷）与大尺度正涡度（如气旋）机制不同。</li><li>误区5：静力平衡永远成立。静力平衡适用于水平尺度远大于垂直尺度（中尺度以上）；对流、声波、边界层需非静力处理。</li><li>误区6：罗斯贝波一定东移。长波可准静止或西移（如阻塞高压、逆流波）；波数、β效应、基本流共同决定传播方向。</li><br><h4 id="sec_49">判读要点（爱好者实战）</h4><li>看风场：地转风平行等压线，等高线密集处风大；地转偏差指示辐合/辐散。</li><li>看温度场：热成风由两层风场差异推断温度梯度；暖平流区对应上升/气旋发展，冷平流区对应下沉/反气旋发展。</li><li>看涡度：正涡度平流（500hPa）对应地面减压/气旋发展；负涡度平流对应地面加压/反气旋发展。</li><li>看不稳定：CAPE/CIN、LI、K指数综合判断对流潜力；垂直风切变判断组织化类型。</li><li>看波动：长波槽脊决定大尺度形势；短波槽叠加触发局地对流；重力波影响对流组织化。</li><br>
 <h3 id="sec_50"><b>第十一章 参考规范与观测资料</b></h3><br><br><h4 id="sec_51">参考规范与经典教材</h4><li><span style="color:#1d4ed8">Holton &amp; Hakim, Dynamic Meteorology, 5th ed.</span></li><li><span style="color:#1d4ed8">Vallis, Atmospheric and Oceanic Fluid Dynamics</span></li><li><span style="color:#1d4ed8">Pedlosky, Geophysical Fluid Dynamics</span></li><li><span style="color:#1d4ed8">QX/T 116-2010 温带气旋监测预报业务规范</span></li><li><span style="color:#1d4ed8">中国气象局动力气象学业务规范</span></li><br><h4 id="sec_52">常用观测与计算资料</h4><li>再分析资料：ERA5、NCEP/NCAR Reanalysis、CMA Reanalysis（风场、温度、涡度、PV、热成风）</li><li>数值模式输出：ECMWF、GFS、CMA-MESO 的 500hPa/850hPa/200hPa 风场、位势高度、温度、涡度、垂直速度</li><li>探空资料：无线电探空仪（温度、露点、风廓线），用于计算CAPE/CIN、静力稳定度、热成风</li><li>地面天气图：等压线、温度、风向风速、变压，用于地转风/梯度风分析</li><li>卫星/雷达：辅助判断对流、锋面、急流位置，与动力参数结合判读</li><br><br></div>
+<div class="article-nav"><a href="./extratropical.html"><span class="an-label">上一篇</span><span class="an-title">温带天气系统手册</span></a><a class="an-next" href="./cloud_physics.html"><span class="an-label">下一篇</span><span class="an-title">云降水物理与人工影响天气手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./aviation_meteorology.html">航空气象手册</a><a href="./marine_meteorology.html">海洋气象手册</a><a href="./space_weather.html">空间天气学手册</a></div></div>
 </div>
 </div>
 
@@ -495,6 +519,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -545,10 +606,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -719,6 +777,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

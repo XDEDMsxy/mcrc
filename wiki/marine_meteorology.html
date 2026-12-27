@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/marine_meteorology.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 海洋气象基础","description":"海洋与大气的耦合关系热容量差异：单位质量海水比热容约为空气的4倍；按单位体积计算，海水热容量比空气大近三千倍。海洋响应慢、记忆长（数月到数十年）；大气响应快（数日到数周）。热量交换：海洋向大气输送感热感热、潜热潜热（蒸发）、长波辐射；暖海面","url":"https://mcrc.de5.net/wiki/marine_meteorology.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -442,6 +465,7 @@ font-size:13px;
 <h3 id="sec_39"><b>第八章 海洋气象与现有手册联动</b></h3><br><br><h4 id="sec_40">海洋气象 → 气候学（climate_science.txt）</h4><br><li>ENSO/IOD/PDO/AMO/NAO/AO：climate_science.txt 讲气候模态定义/影响；marine_meteorology.txt 补充海温异常物理机制与海气耦合过程。</li><br><li>气候反馈：冰雪反照率反馈、海冰-大气反馈、海洋热含量变化；海洋气象补充海洋侧物理。</li><br><br><h4 id="sec_41">海洋气象 → 台风（typhoon_wiki.txt）</h4><br><li>台风与海温：台风生成/intensification 依赖海温&gt;26.5℃与海洋热含量<span style="color:#7c3aed">热带气旋热含量</span>（OHC）；海洋气象补充海温/热含量观测与阈值。</li><br><li>风暴潮：typhoon_wiki.txt 讲台风风雨结构；marine_meteorology.txt 讲风暴潮（台风+天文潮+地形）的物理机制与预警。</li><br><br><h4 id="sec_42">海洋气象 → 卫星云图（cloudmap.txt）</h4><br><li>卫星海温(SST)：cloudmap.txt 讲卫星通道识别海温（红外/微波）；marine_meteorology.txt 讲海温异常(SSTA)判读与气候/天气意义。</li><br><li>卫星海冰：cloudmap.txt 讲卫星识别海冰（微波/可见光）；marine_meteorology.txt 讲海冰气候/天气意义。</li><br><li>卫星海雾：cloudmap.txt 讲卫星识别海雾（可见光/红外）；marine_meteorology.txt 讲海雾形成机制与沿海影响。</li><br><br><h4 id="sec_43">海洋气象 → 大气探测（atmospheric_sounding.txt）</h4><br><li>海洋观测：船舶报(SHIP/BUOY)、浮标、Argo 浮标剖面（温度/盐度/海流）；atmospheric_sounding.txt 讲常规/非常规观测，marine_meteorology.txt 讲海洋观测平台。</li><br><li>卫星散射计/测高：海洋风场/海面高度观测；与大气探测的卫星遥感互补。</li><br><br><h4 id="sec_44">海洋气象 → 数值预报（nwp.txt）</h4><br><li>海气耦合模式：NWP/气候模式(AOGCM/ESM)含海洋模式（OGCM），模拟海温/洋流/海冰；海洋气象补充海洋模式变量。</li><br><li>台风/风暴潮模式：耦合台风模式+风暴潮模式（如 ADCIRC/FVCOM）预报台风路径/强度/风暴潮；海洋气象是风暴潮预报的物理基础。</li><br><br>
 <h3 id="sec_45"><b>第九章 常见误区与判读要点</b></h3><br><br><h4 id="sec_46">常见误区</h4><br><li>误区1：海温高=台风一定强。海温&gt;26.5℃是台风 intensification 的必要非充分条件；还需弱风切变、高湿、良好的外流通道等；高海温区未必都有台风。</li><br><li>误区2：风暴潮=台风带来的降水。风暴潮是海面异常升高（增水），与降水（雨）是不同物理过程；风暴潮危害是"海水淹没"，降水危害是"淡水洪涝"，二者可叠加（如台风"风+雨+潮+浪"）。</li><br><li>误区3：海雾=陆地雾。海雾以平流雾为主（暖湿空气流经冷洋面），陆地雾以辐射雾为主（夜间辐射冷却）；机制与发生区域不同。</li><br><li>误区4：涌浪=风浪。涌浪是风浪离开风区后自由传播的波浪（长周期、规则），风浪是当地风直接生成（短周期、不规则）；涌浪可先于台风到达海岸。</li><br><li>误区5：北极海冰减少=全球变冷。北极海冰减少通过反照率反馈加剧北极放大增温（正反馈），是气候变暖的表现/放大器，而非变冷信号。</li><br><li>误区6：ENSO=厄尔尼诺。ENSO 包含厄尔尼诺（暖相位）、拉尼娜（冷相位）与中性状态；二者影响不同，不可混淆。</li><br><br><h4 id="sec_47">判读要点（爱好者实战）</h4><br><li>看海温(SST/SSTA)：赤道中东太平洋(NINO3.4)、印度洋(DMI)、北太平洋(PDO)、北大西洋(AMO)关键区；SSTA 场+风应力异常+OLR 判断耦合模态。</li><br><li>看海雾：沿海平流雾（暖湿空气流经冷洋面）、蒸发雾（冷空气流经暖水面）；卫星可见光+红外TBB+探空近海面逆温/高湿。</li><br><li>看海浪：SWH 等值线+波向+波周期；台风外围涌浪先于台风到达海岸（长周期涌浪预警）。</li><br><li>看风暴潮：台风路径/强度+风场+气压场+海岸地形+天文潮表；总水位=风暴潮增水+天文潮；风潮碰头最危险。</li><br><li>看海冰：北极海冰范围（9月最小/3月最大）、海冰浓度/厚度；微波辐射计识别海冰范围（不受云/昼夜影响）。</li><br><br>
 <h3 id="sec_48"><b>第十章 参考规范与观测资料</b></h3><br><br><h4 id="sec_49">参考规范与经典教材</h4><br><li><span style="color:#1d4ed8">Chelton et al., Satellite Observations of Ocean Winds and SST</span></li><br><li><span style="color:#1d4ed8">Stewart, Introduction to Physical Oceanography</span></li><br><li><span style="color:#1d4ed8">QX/T 海洋气象观测规范系列</span></li><br><li><span style="color:#1d4ed8">中国气象局/自然资源部海洋预报业务规范</span></li><br><li><span style="color:#1d4ed8">中国气象局海雾预报业务规范</span></li><br><li><span style="color:#1d4ed8">WMO 海洋气象与海洋学服务手册</span></li><br><br><h4 id="sec_50">常用观测与资料来源</h4><br><li>海温：OSTIA、ERA5 SST、Reynolds OISST、GHRSST、CMA SST；卫星红外/微波辐射计(AVHRR/AMSR-E/MWRI)</li><br><li>海面风场：ASCAT、QuikSCAT、HY-2 散射计；ERA5/NCEP 再分析风场</li><br><li>海面高度：Jason-3、Sentinel-6、HY-2 测高；AVISO/CMEMS 海面高度异常(SLA)</li><br><li>海冰：NSIDC 海冰范围/浓度（被动微波 SSMI/AMSR-E）、OSI-SAF 海冰产品、ICESat-2/ CryoSat-2 海冰厚度</li><br><li>海浪：WW3/WAM/SWAN 模式输出（SWH/波向/波周期）；卫星高度计/散射计波高</li><br><li>海洋浮标/Argo：TAO/TRITON 浮标阵列（赤道太平洋）、Argo 浮标（全球温盐剖面）</li><br><li>风暴潮模式：ADCIRC、FVCOM、CMA 风暴潮模式；耦合台风+风暴潮预报</li><br><br></div>
+<div class="article-nav"><a href="./aviation_meteorology.html"><span class="an-label">上一篇</span><span class="an-title">航空气象手册</span></a><a class="an-next" href="./space_weather.html"><span class="an-label">下一篇</span><span class="an-title">空间天气学手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./aviation_meteorology.html">航空气象手册</a><a href="./dynamic_meteorology.html">动力气象学手册</a><a href="./glossary.html">气象专业术语解读手册</a></div></div>
 </div>
 </div>
 
@@ -494,6 +518,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -544,10 +605,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -718,6 +776,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/severe_convection.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 雷电（地闪与云闪）","description":"电荷分离机制（物理本质）非感应机制（主导）：冰相粒子（冰晶、软雹、霰）在-10℃~-25℃层碰撞，因温度/相态差异发生电荷转移；霰/软雹带负电，冰晶带正电，被上升气流分选，形成上正下负的偶极电荷结构。感应机制（辅助）：云内电场作用下，粒子极","url":"https://mcrc.de5.net/wiki/severe_convection.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -439,6 +462,7 @@ font-size:13px;
 <h3 id="sec_23"><b>第五章 四类强对流关联与综合判读</b></h3><br><br><h4 id="sec_24">四类强对流关联矩阵</h4><li>雷电：指示强对流活动与电荷分离强度；CG频数突增→对流旺盛；IC频数突增→对流组织化。</li><li>短时强降水：看PW+抬升+dBZ垂直延伸；与冰雹可共存（湿冰雹过程）；与雷暴大风常共生（冷池出流）。</li><li>雷暴大风：看干层+DCAPE+径向速度场；可独立于强降水出现（干下击暴流）；与冰雹共生（超级单体）。</li><li>冰雹：看CAPE+风切变+双偏振（ZDR/CC）；与强降水、大风常共生；超级单体是四类强对流的高风险系统。</li><li>复合风险：超级单体常同时具备强反射率、中气旋、三体散射、ZDR/CC异常，是雷电+短时强降水+雷暴大风+大冰雹的复合风险系统。</li><br><h4 id="sec_25">综合判读逻辑链（实战进阶）</h4>1. 环境场判读：“PW 58mm，CAPE 2800J/kg，0-6km风切变25kt，0℃层4.0km，中高层干层明显（500hPa RH=35%）。”<br>→ 逻辑：高PW+高CAPE→强对流能量足；强风切变→组织化；0℃层适中→冰雹环境；干层→下击暴流风险。结论：短时强降水+大冰雹+雷暴大风复合风险。<br>2. 雷达判读：“dBZ 56，-10℃层以上，ZDR 0.3，CC 0.85，TBSS旁瓣，径向速度零速度线扭曲，辐散对明显。”<br>→ 逻辑：dBZ极高→大粒子；ZDR偏低+CC偏低→冰雹/混合相态；TBSS→大冰雹特征；速度场扭曲+辐散对→强风切变/中气旋。结论：超级单体，大冰雹+雷暴大风，伴短时强降水。<br>3. 卫星/闪电判读：“CG频数快速上升（&gt;15次/分钟），IC频数同步增加（&gt;120次/分钟），TBB&lt;-70℃中心通过LLCC，红外云顶亮温梯度大。”<br>→ 逻辑：闪电频增→对流旺盛；TBB极低→云顶极高；IC突增→对流组织化；亮温梯度大→强上升运动。结论：强对流（雷电+短时强降水）活跃，关注组织化与持续。<br>4. 模式判读：“ECMWF 0-3km CAPE=1800J/kg，DCAPE=1200J/kg，0-6km风切变=28kt，PW异常=+2σ。”<br>→ 逻辑：高CAPE+高DCAPE→强对流与下击暴流潜力；强风切变→组织化；PW异常→极端降水风险。结论：数值模式支持强对流复合风险，需结合实况验证。<br><br><h4 id="sec_26">预报误区总结（究极版）</h4><li>误区1：单一指标定性强对流。需多指标（环境场+雷达+卫星+闪电）、多源信息综合；一个指标异常可能是噪声。</li><li>误区2：数值模式预报绝对化。模式是工具，实况与雷达才是真理；模式对中小尺度（&lt;10km）刻画能力有限。</li><li>误区3：忽视中小尺度特征。地形、城市热岛、局地抬升、边界层过程可显著改变强对流落区与强度；模式难以完全刻画。</li><li>误区4：过度依赖经验。气候背景、环流形势变化需动态评估；历史个例不能直接套用。</li><li>误区5：混淆“极端”与“平均”。极端强对流事件超出气候平均值，统计规律可能失效；需关注概率预报与集合预报。</li><li>误区6：低估冰雹融化。0℃层过高时，冰雹落地前融化，直径减小；需结合温度层高度判断落地冰雹大小。</li><br>
 <h3 id="sec_27"><b>第六章 参考规范与观测资料</b></h3><br><br><h4 id="sec_28">参考规范来源</h4><li><span style="color:#1d4ed8">QX/T 396-2017 强对流天气监测预报业务规范</span></li><li><span style="color:#1d4ed8">中国气象局强对流天气短期预报业务规范</span></li><li><span style="color:#1d4ed8">NOAA/NSSL 双偏振雷达冰雹识别技术规范</span></li><li><span style="color:#1d4ed8">WMO 强对流天气预警指南</span></li><li><span style="color:#1d4ed8">AMS 强对流天气术语定义</span></li><br><h4 id="sec_29">常用观测资料来源</h4><li>雷达：反射率因子(dBZ)、差分反射率(ZDR)、相关系数(CC)、径向速度、VIL、ET、KDP、SRH</li><li>卫星：FY-4A/B 可见光、红外、闪电成像仪(LMI)、TBB、云顶高度</li><li>闪电：ADTD 闪电定位系统、LIS/OTD 卫星闪电产品、CG/IC频数</li><li>数值模式：ECMWF、GFS、CMA-MESO 的 CAPE、CIN、PW、DCAPE、风场、垂直速度、0-6km风切变</li><li>地面实况：自动气象站、雨量站、风廓线雷达、雨滴谱仪</li><li>探空：温度/湿度/风廓线，计算CAPE、CIN、DCAPE、PW、0℃层高度</li><br>
 <h3 id="sec_30"><b>第七章 强对流与现有手册联动图谱</b></h3><br><br><h4 id="sec_31">强对流 → 降水原理（rain.txt）</h4><li>rain.txt讲降水微物理（凝结、碰并、贝格隆过程）；severe_convection.txt讲强对流背景下的极端降水（短时强降水）。</li><li>联动点：Z-R关系、雨滴谱、暖云/冷云过程、自动转化率；强对流降水是rain.txt中“极端降水”的天气尺度体现。</li><br><h4 id="sec_32">强对流 → 数值预报（nwp.txt）</h4><li>nwp.txt讲模式物理过程（微物理、对流参数化）；severe_convection.txt讲模式输出的CAPE、CIN、DCAPE、风切变等强对流参数。</li><li>联动点：对流参数化方案（Kain-Fritsch、BMJ）、微物理方案（WSM6、Thompson）、集合预报；模式对强对流的预报能力是nwp.txt的重要评估指标。</li><br><h4 id="sec_33">强对流 → 边界层（boundary_layer.txt）</h4><li>boundary_layer.txt讲边界层结构、低空急流、抬升触发；severe_convection.txt讲这些边界层过程如何触发/维持强对流。</li><li>联动点：低空急流（LLJ）、边界层高度（PBLH）、抬升触发（锋面、切变线、地形）、冷池出流；边界层是强对流的“发动机”。</li><br><h4 id="sec_34">强对流 → 航空气象（aviation_meteorology.txt）</h4><li>aviation_meteorology.txt讲低空风切变、微下击暴流、雷暴规避；severe_convection.txt讲这些天气现象的物理机制与雷达识别。</li><li>联动点：微下击暴流、阵风锋、METAR/TAF/SIGMET中的雷暴/风切变告警；强对流是航空气象的核心危险天气。</li><br><h4 id="sec_35">强对流 → 海洋气象（marine_meteorology.txt）</h4><li>marine_meteorology.txt讲海气相互作用、大气河流（AR）；severe_convection.txt讲AR与强对流的关联（PW异常、水汽输送）。</li><li>联动点：可降水量（PW）、低空急流（LLJ）、ENSO对强对流的影响；海洋是强对流的水汽“燃料库”。</li><br><h4 id="sec_36">强对流 → 空间天气（space_weather.txt）</h4><li>space_weather.txt讲宇宙射线、太阳活动；severe_convection.txt提及宇宙射线作为雷暴起电的初始电离源（假说）。</li><li>联动点：宇宙射线与雷电频次关系（研究前沿）；太阳活动极小期宇宙射线增强可能影响高纬雷电活动。</li><br><br></div>
+<div class="article-nav"><a href="./glossary.html"><span class="an-label">上一篇</span><span class="an-title">气象专业术语解读手册</span></a><a class="an-next" href="./nwp.html"><span class="an-label">下一篇</span><span class="an-title">数值预报与预报产品手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./cloudmap.html">卫星云图完整通识手册</a><a href="./atmospheric_sounding.html">大气探测与遥感通识手册</a><a href="./radar.html">天气雷达手册</a></div></div>
 </div>
 </div>
 
@@ -491,6 +515,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -541,10 +602,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -715,6 +773,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

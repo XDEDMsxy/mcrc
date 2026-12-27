@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/climate_science.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 气候学基础与气候系统","description":"气候与天气的关系天气：某一时刻/时段的具体大气状态（温度、降水、风等），时间尺度小时至天。气候：天气要素在长时间（通常30年以上）的统计特征（均值、极值、概率分布），时间尺度季至百年。联系：气候决定天气的“概率分布”（如季风区夏季多雨），天","url":"https://mcrc.de5.net/wiki/climate_science.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -444,6 +467,7 @@ font-size:13px;
 <h3 id="sec_47"><b>第十章 气候学与现有手册联动</b></h3><br><br><h4 id="sec_48">气候学 → 天气学（synoptic.txt）</h4><li>天气学讲“几天”的天气系统（锋面、气旋、槽脊），气候学讲这些系统的气候态分布与季节演变（如季风进退、副高季节内振荡）。</li><li>气候背景决定天气系统的频率/强度：如厄尔尼诺年台风偏少、拉尼娜年寒潮频繁，是天气过程的气候调制。</li><br><h4 id="sec_49">气候学 → 数值预报（nwp.txt）</h4><li>NWP模式（如ECMWF、GFS）是天气尺度预报，气候模式（如CMIP6）是气候尺度预估；二者物理基础相通（大气运动方程组），但时间尺度与边界条件不同。</li><li>气候模式为NWP提供边界条件（如海温、海冰），NWP初始场依赖气候态与再分析资料。</li><br><h4 id="sec_50">气候学 → 强对流（severe_convection.txt）</h4><li>气候背景影响强对流频率/强度：如全球变暖背景下，CAPE呈增加趋势，强对流（冰雹/雷暴大风/短时强降水）极端事件可能增多。</li><li>季风/梅雨期间，持续暖湿气流与锋面抬升为强对流提供有利环境（如梅雨期强对流频发）。</li><br><h4 id="sec_51">气候学 → 台风（typhoon_wiki.txt）</h4><li>台风活动受气候调制：ENSO（拉尼娜年台风偏多偏西）、PDO、印度洋偶极子（IOD）影响台风生成数与路径。</li><li>气候变暖背景下，强台风比例可能增加、台风降水增强、台风移动速度减慢（导致局地降水累积增加）。</li><br><h4 id="sec_52">气候学 → 云降水物理（cloud_physics.txt）</h4><li>气候模式中云微物理参数化影响辐射与降水模拟，是气候敏感度不确定性的主要来源（云反馈）。</li><li>气溶胶（CCN/IN）通过云反照率效应（Twomey效应）与降水效率影响气候，是气候强迫的重要因子。</li><br>
 <h3 id="sec_53"><b>第十一章 常见误区与判读要点</b></h3><br><br><h4 id="sec_54">常见误区</h4><li>误区1：某一年偏冷=全球变暖不存在。单年天气异常不代表气候趋势；全球变暖是长期（30年+）统计趋势，单年波动属自然变率。</li><li>误区2：气候=天气平均。气候不仅是平均，还包括变率、极值、概率分布；极端事件变化是气候变化的重要方面。</li><li>误区3：ENSO=厄尔尼诺。ENSO包含厄尔尼诺（暖相位）、拉尼娜（冷相位）与中性状态；厄尔尼诺与拉尼娜影响不同，不可混淆。</li><li>误区4：气候模式=天气预报。气候模式预估趋势与概率（如“本世纪末升温1.5-4.5℃”），不是确定性天气预报；模式不确定性需区间表达。</li><li>误区5：人为气候变暖=所有极端事件都人为。单个极端事件归因信度有限（如台风/龙卷），需区分“气候尺度变化”与“单个事件归因”。</li><li>误区6：CO₂是污染物。CO₂是温室气体，适量维持地球温度；过量排放导致辐射强迫失衡，是气候变暖主导因子。</li><br><h4 id="sec_55">判读要点（爱好者实战）</h4><li>看气候态：以30年气候平均（如1991-2020）为基准，判断要素距平（如某年气温距平+0.8℃）。</li><li>看ENSO：关注NINO3.4海温距平与SOI，判断厄尔尼诺/拉尼娜事件及其对我国季节气候的影响。</li><li>看趋势：气温/海平面/北极海冰等序列的长期趋势（线性趋势、滑动平均）反映气候变化方向。</li><li>看极端指数：高温日数、强降水日数等极端指数变化比均值更能反映气候风险变化。</li><li>看模式预估：多模式集合平均+不确定性区间（如IPCC likely范围），避免单一模式/单一情景结论。</li><br>
 <h3 id="sec_56"><b>第十二章 参考规范与观测资料</b></h3><br><br><h4 id="sec_57">参考规范与经典教材</h4><li><span style="color:#1d4ed8">IPCC AR6 Climate Change 2021/2022/2023</span></li><li><span style="color:#1d4ed8">Trenberth et al., Climate System Modeling</span></li><li><span style="color:#1d4ed8">Peixoto &amp; Oort, Physics of Climate</span></li><li><span style="color:#1d4ed8">QX/T 396-2017 强对流天气监测预报业务规范</span>（极端事件业务参考）</li><li><span style="color:#1d4ed8">中国气象局气候监测与预测业务规范</span></li><li><span style="color:#1d4ed8">中国气象局ENSO监测业务规范</span></li><br><h4 id="sec_58">常用观测与再分析资料</h4><li>再分析：ERA5（ECMWF）、NCEP/NCAR Reanalysis、CRA（CMA Reanalysis）</li><li>全球气温：HadCRUT5、GISTEMP、NOAAGlobalTemp、Berkeley Earth</li><li>降水：GPCP、GPCC、PREC/L、CMORPH、GSMaP</li><li>海温：ERSST（NOAA）、HadISST、OSTIA（UKMO）、CMA SST</li><li>海冰：NSIDC海冰范围、OSI-SAF海冰浓度</li><li>气候指数：NINO3.4、SOI、AO/NAO、PDO、AMO、IOD（各机构发布，如NOAA CPC、JMA、CMA）</li><li>卫星：FY-4A/B、Himawari-8/9、GOES、GRACE（重力卫星）、Jason/Sentinel（测高）</li><br><br></div>
+<div class="article-nav"><a href="./cloud_physics.html"><span class="an-label">上一篇</span><span class="an-title">云降水物理与人工影响天气手册</span></a><a class="an-next" href="./atmospheric_sounding.html"><span class="an-label">下一篇</span><span class="an-title">大气探测与遥感通识手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./rain.html">降水原理专题</a><a href="./meteorology_collection.html">气象专题合集</a><a href="./typhoon_wiki.html">台风专题科普知识库</a></div></div>
 </div>
 </div>
 
@@ -496,6 +520,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -546,10 +607,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -720,6 +778,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

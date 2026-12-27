@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/meteorology_collection.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"气象专题合集 · 使用说明","description":"本合集将全站手册归纳为10个专题，每个专题给出\"核心手册+配套手册+查阅要点\"。手册名称采用站点的中文展示名（与首页按钮/list.txt一致），便于在站内定位。本合集不替代任何手册，仅作为\"从哪里开始读\"的导览。阅读路线建议：先按①天气学","url":"https://mcrc.de5.net/wiki/meteorology_collection.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -444,6 +467,7 @@ font-size:13px;
 <h3 id="sec_9"><b>⑨ 云物理与人工影响天气专题</b></h3>目标：掌握云微物理过程（暖云/冷云/混合相），理解人工影响天气的物理依据。<br>核心手册：云降水物理与人工影响天气手册、降水原理专题<br>配套手册：气象专业术语解读手册<br>查阅要点：<br><li>云降水物理与人工影响天气手册覆盖云凝结核（CCN）/冰核（IN）、暖云/冷云/混合相过程、云微物理参数化、人工增雨（雪）/防雹/消雨消雾。</li><li>降水原理专题补充降水形成的宏观机制、Z-R关系、雨滴谱与QPE。</li><li>微物理术语（贝格隆过程/自动转化率/云水/雨水/冰晶含量）见气象专业术语解读手册。</li>建议路线：云降水物理与人工影响天气手册 → 降水原理专题 →（按需）气象专业术语解读手册<br><br>
 <h3 id="sec_10"><b>⑩ 术语速查与学习路线专题</b></h3>目标：把本合集作为"查术语+定路线"的工具型入口，快速定位到对应手册章节。<br>核心手册：气象专业术语解读手册<br>配套手册：list.txt（全站文件目录）<br>查阅要点：<br><li>气象专业术语解读手册按"大气物理/天气系统/云与降水/雷达与卫星/数值模式/农业与航空/海洋与空间天气/气候诊断/报文"分章，支持从术语反查物理本质、公式、业务用法、误区与联动手册。</li><li>确定学习路线时，先用list.txt定位目标手册文件，再按本合集①~⑨的路线进入对应章节。</li>两条推荐路线：<br><li>业务预报路线：①天气学基础 → ②观测与同化 → ③强对流与暴雨 → ④台风 → ⑤数值预报 → ⑩术语速查</li><li>气候研究路线：①天气学基础 → ⑥气候与气候变化 → ⑧海洋气象与空间天气 → ⑨云物理与人工影响 → ⑩术语速查</li><br>
 <h3 id="sec_11"><b>封板说明</b></h3>本合集为顶层导览，不替代任何内容手册；手册名称均采用站点中文展示名（与首页按钮/list.txt一致）。<br>全站手册与首页按钮已一一对应，章节序号与格式均已校验无误，本合集纳入后全库正式封板。<br><br><br></div>
+<div class="article-nav"><a href="./space_weather.html"><span class="an-label">上一篇</span><span class="an-title">空间天气学手册</span></a><a class="an-next" href="./cold_wave.html"><span class="an-label">下一篇</span><span class="an-title">寒潮与冷空气专题手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./glossary.html">气象专业术语解读手册</a><a href="./rain.html">降水原理专题</a><a href="./aviation_meteorology.html">航空气象手册</a></div></div>
 </div>
 </div>
 
@@ -496,6 +520,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -546,10 +607,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -720,6 +778,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

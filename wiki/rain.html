@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/rain.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 降水形成的宏观物理机制（深度）","description":"水汽条件（物质基础与输送机制）大气中必须含有足以凝结成水的气态水，且具备持续输送通道。热带洋面：海温≥26.5℃（TC生成阈值），蒸发旺盛，是全球热带气旋、季风降水的主要水汽源地；潜热释放是热带系统维持的关键。夏季风环流：我国夏季降水的水汽","url":"https://mcrc.de5.net/wiki/rain.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -443,6 +466,7 @@ font-size:13px;
 <h3 id="sec_36"><b>第九章 降水研究前沿与争议</b></h3><br><br><h4 id="sec_37">云微物理参数化</h4><br><li>问题：数值模式中云微物理过程（凝结、碰并、冻结）的简化表达存在不确定性；微物理方案（如WSM6、Thompson、Morrison）对降水预报影响显著。</li><br><li>影响：导致降水预报误差，尤其强对流降水；不同微物理方案对冰相过程、暖云过程的模拟差异可达30%‑50%。</li><br><li>方向：发展更精细的微物理方案（如双参数、三参数方案），结合观测数据（雨滴谱、雷达、卫星）优化参数；机器学习辅助参数化是新兴方向。</li><br><br><h4 id="sec_38">气溶胶‑云‑降水相互作用</h4><br><li>问题：气溶胶如何通过影响云滴数、云寿命、降水效率，进而影响降水？气溶胶的"第一间接效应"（云反照率）与"第二间接效应"（云寿命）存在争议。</li><br><li>争议：气溶胶增多的"减雨效应"（Twomey）与"增雨效应"（暖云碰并）在不同条件下可能相反；气溶胶对冰相过程的影响更复杂。</li><br><li>方向：加强外场试验（如ARM计划）、实验室研究、模式模拟；区分人为气溶胶与自然气溶胶的贡献；气溶胶‑云‑降水相互作用是IPCC评估的最大不确定性来源之一。</li><br><br><h4 id="sec_39">对流参数化</h4><br><li>问题：模式网格无法解析对流单体（尺度&lt;10km），需参数化其对大尺度环流的影响；对流参数化方案（如Kain‑Fritsch、Betts‑Miller）存在系统性偏差。</li><br><li>影响：导致强降水落区、强度预报偏差；对流参数化是数值模式降水预报误差的主要来源之一。</li><br><li>方向：发展对流允许尺度（&lt;3km）模式，减少参数化依赖；对流可分辨模式（CRM）是未来趋势；超级计算机性能提升使其业务应用成为可能。</li><br><br><h4 id="sec_40">极端降水可预报性</h4><br><li>问题：极端降水的"混沌特性"使其可预报性低于平均气温；初始场误差、模式误差均会放大。</li><br><li>争议：极端降水的"重现期"概念在气候变化背景下是否仍然适用？非平稳时间序列使统计推断复杂化。</li><br><li>方向：发展集合预报（Ensemble Forecasting）量化不确定性；结合AI/ML提升极端降水识别与预警能力；多模式集合（MME）是业务主流。</li><br><br>
 <h3 id="sec_41"><b>第十章 降水判读与误区（爱好者实战）</b></h3><br><br><h4 id="sec_42">常见误区</h4><br><li>误区1：雷达反射率dBZ高=降水强。dBZ高可能是冰雹、大霰（粒子大但地面积水未必多）；需结合ZDR、CC、KDP判断降水类型。</li><br><li>误区2：卫星TBB低=降水强。TBB低反映云顶冷（高），但薄高云（如卷云）TBB也可较低；需结合可见光纹理、微波降水产品。</li><br><li>误区3：24小时降水量达标=暴雨灾害。短时强降水（1小时&gt;50mm）对城市内涝更致命；累积降水对流域洪水更重要；需区分"雨强"与"累积量"。</li><br><li>误区4：人工增雨能"呼风唤雨"。人工增雨需具备充分的自然云条件（过冷水、上升气流）；不是"无中生有"，而是"锦上添花"。</li><br><li>误区5：地形降水=迎风坡一定多雨。背风坡"雨影效应"显著；风向与山脉走向的夹角决定抬升效率；焚风效应可使背风坡干燥。</li><br><li>误区6：气候变化=到处降水增多。变暖导致"干者越干、湿者越湿"；我国北方极端降水增加，但年总降水可能减少（干旱化）；需区分"极端"与"平均"。</li><br><h4 id="sec_43">判读要点（爱好者实战）</h4><br><li>看水汽：PWAT&gt;50mm、水汽通量散度负值区、LLJ脉动；水汽条件是降水的"燃料"。</li><br><li>看动力：抬升凝结高度（LCL）、自由对流高度（LFC）、CAPE&gt;2000J/kg；动力条件是降水的"引擎"。</li><br><li>看微物理：雷达ZDR、CC、KDP识别降水粒子类型；雨滴谱观测验证微物理过程；0℃层高度判断降水形态。</li><br><li>看天气模型：对流（飑线、超级单体）、锋面（暖锋/冷锋）、地形（迎风坡）、涡旋（台风、西南涡）；不同模型对应不同降水特征。</li><br><li>看观测融合：QPE产品结合地面、雷达、卫星；雨量计校准雷达，雷达填补雨量计空白；多源融合提升精度。</li><br><li>看气候背景：ENSO相位、PDO相位、北极涛动（AO）；气候背景决定降水异常的大尺度环境。</li><br>
 <h3 id="sec_44"><b>第十一章 参考规范与观测资料</b></h3><br><br><h4 id="sec_45">参考规范与经典教材</h4><br><li><span style="color:#1d4ed8">GB/T 28592‑2012 降水量等级</span></li><br><li><span style="color:#1d4ed8">中国气象局：降水观测规范</span></li><br><li><span style="color:#1d4ed8">WMO 云物理与降水手册</span></li><br><li><span style="color:#1d4ed8">AMS 气象术语词典</span></li><br><li><span style="color:#1d4ed8">Wallace &amp; Hobbs, Atmospheric Science: An Introductory Survey</span></li><br><li><span style="color:#1d4ed8">Houze, Cloud Dynamics</span></li><br><li><span style="color:#1d4ed8">IPCC AR6 气候变化报告</span></li><br><h4 id="sec_46">常用观测与资料来源</h4><br><li>地面：中国气象数据网（https://data.cma.cn）、全球地面站网（GSOD）</li><br><li>雷达：中国天气雷达网（S/C波段）、NEXRAD（美国）、双偏振雷达产品</li><br><li>卫星：FY‑4A/B（中国）、Himawari‑8/9（日本）、GOES‑16/17（美国）、GPM（全球降水测量计划）</li><br><li>QPE产品：CMORPH、IMERG、GSMaP、CLDAS</li><br><li>雨滴谱：ARM计划、中国雨滴谱观测网</li><br><li>模式：GRAPES（中国）、ECMWF、GFS、WRF（研究用）</li><br><br></div>
+<div class="article-nav"><a href="./cloudmap.html"><span class="an-label">上一篇</span><span class="an-title">卫星云图完整通识手册</span></a><a class="an-next" href="./radar.html"><span class="an-label">下一篇</span><span class="an-title">天气雷达手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./meteorology_collection.html">气象专题合集</a><a href="./synoptic.html">天气学原理手册</a><a href="./typhoon_wiki.html">台风专题科普知识库</a></div></div>
 </div>
 </div>
 
@@ -495,6 +519,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -545,10 +606,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -719,6 +777,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

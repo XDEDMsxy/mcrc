@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/cloudmap.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 气象卫星轨道与观测几何（物理深度）","description":"静止轨道力学（地球同步轨道）轨道参数：高度35786km，倾角≈0°，周期=恒星日（23h56m4s）；星下点经度固定，相对地面静止观测几何：天顶角（VZA）在星下点为0°，向边缘增大至&gt;70°；VZA越大，路径越长，大气吸收越强，空","url":"https://mcrc.de5.net/wiki/cloudmap.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -445,6 +468,7 @@ font-size:13px;
 <h3 id="sec_67"><b>第十一章 常见误区与判读要点（爱好者实战）</b></h3><br><br><h4 id="sec_68">常见误区</h4><li>误区1：TBB低=降水强。TBB反映云顶高度，不直接反映地面降水；薄卷云TBB也可很低</li><li>误区2：水汽通道亮=降水强。水汽通道看中层干湿，与降水无直接关系</li><li>误区3：单张云图=系统演变。单张图仅为快照，动画才是趋势</li><li>误区4：可见光清晰=云系强。可见光看反射率，与云顶高度、对流强度无关</li><li>误区5：极轨高分辨率=演变依据。极轨每日仅2次，静止动画才是连续监测</li><li>误区6：卫星可穿透云层。红外/可见光无法穿透云层，微波是唯一穿透手段</li><br><h4 id="sec_69">判读要点（实战进阶）</h4><li>看动画：优先分析连续动画，判断移动、生消、流出、干侵</li><li>看TBB：用10.8μm通道定强，TBB≤-70℃为极强对流阈值</li><li>看水汽：用6.7μm通道看环境干湿，判断急流轴、槽脊</li><li>看分裂窗：用11μm-12μm差值判断云相态</li><li>看微波：用89GHz/165GHz穿透云雨，反演降水、海温</li><li>看联动：卫星+雷达+地面+模式，多源信息综合判读</li><br>
 <h3 id="sec_70"><b>第十二章 参考规范与观测资料</b></h3><br><br><h4 id="sec_71">参考规范与经典教材</h4><li><span style="color:#1d4ed8">WMO 气象卫星手册</span></li><li><span style="color:#1d4ed8">Kidder &amp; Vonder Haar, Satellite Meteorology</span></li><li><span style="color:#1d4ed8">中国气象局FY-4A/AGRI用户手册</span></li><li><span style="color:#1d4ed8">JMA Himawari-8/9用户手册</span></li><li><span style="color:#1d4ed8">NOAA GOES-16/18用户手册</span></li><li><span style="color:#1d4ed8">QX/T 气象卫星数据应用规范系列</span></li><br><h4 id="sec_72">常用观测资料来源</h4><li>静止卫星：FY-4A/B（CMA）、Himawari-8/9（JMA）、GOES-16/18（NOAA）、MTG（EUMETSAT）</li><li>极轨卫星：FY-3系列（CMA）、NOAA-20/21（NOAA）、MetOp-B/C（EUMETSAT）、SNPP（NASA）</li><li>微波卫星：GPM/DPR（NASA/JAXA）、AMSR-E（JAXA）、SSM/I（DMSP）</li><li>激光雷达：CALIPSO（NASA/CNES）、CATS（NASA）、ATLID（ESA）</li><li>数据平台：CMA气象数据网（https://data.cma.cn）、JMA P-Tree、NOAA CLASS、EUMETSAT EUMETView</li><br>
 <h3 id="sec_73"><b>免责声明</b></h3>本页面所有内容为MCRC脉创气象研究基地爱好者科普整理，非官方教材、非业务指导文件。<br>所有卫星观测原理、云图判读、天气分析技巧仅用于气象爱好者学习交流。<br>严禁作为防灾减灾、应急预警、工程决策依据。<br>正式气象预报、灾害预警、防灾决策请以CMA、JMA、JTWC、NOAA等官方机构公报为准。<br><br><br></div>
+<div class="article-nav"><a href="./typhoon_wiki.html"><span class="an-label">上一篇</span><span class="an-title">台风专题科普知识库</span></a><a class="an-next" href="./rain.html"><span class="an-label">下一篇</span><span class="an-title">降水原理专题</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./atmospheric_sounding.html">大气探测与遥感通识手册</a><a href="./severe_convection.html">强对流知识手册</a><a href="./radar.html">天气雷达手册</a></div></div>
 </div>
 </div>
 
@@ -497,6 +521,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -547,10 +608,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -721,6 +779,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

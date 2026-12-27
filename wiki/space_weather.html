@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/space_weather.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 空间天气学基础","description":"空间天气定义与圈层结构定义：太阳爆发活动→行星际空间→磁层→电离层→中高层大气→近地空间的连锁物理过程，及其对技术系统（GNSS、电网、卫星、航空）的影响。日地空间圈层：太阳大气：光球→色球→日冕（太阳活动发源地）。行星际空间：太阳风+行星","url":"https://mcrc.de5.net/wiki/space_weather.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -443,6 +466,7 @@ font-size:13px;
 <h3 id="sec_40"><b>第九章 空间天气与现有手册联动</b></h3><br><br><h4 id="sec_41">空间天气 → 气候学（climate_science.txt）</h4><li>太阳活动周期：11年黑子周期、世纪尺度蒙德极小期；与全球温度/降水关联（如小冰期假说）。</li><li>宇宙射线-云量假说：太阳活动弱→宇宙射线强→低云量增加→全球降温；争议性假说，需气候模型验证。</li><li>平流层-对流层耦合：空间天气能量沉降影响平流层温度/风场；通过波流相互作用影响对流层天气。</li><li>联动要点：climate_science.txt中太阳活动章节需引用空间天气观测数据；气候模型需考虑太阳强迫参数化。</li><br><h4 id="sec_42">空间天气 → 卫星云图（cloudmap.txt）</h4><li>高层大气电离：空间天气扰动电离层电子密度；影响卫星信号传输（如云图接收质量）。</li><li>臭氧层影响：太阳EUV增强→平流层臭氧生成增加→臭氧层温度变化；影响卫星红外/紫外通道观测。</li><li>极光云图：极光区可见光/紫外通道观测极光；空间天气驱动极光活动。</li><li>联动要点：cloudmap.txt中卫星通道说明需提及空间天气影响；极光云图判读需结合空间天气警报。</li><br><h4 id="sec_43">空间天气 → 数值预报（nwp.txt）</h4><li>上层边界条件：热层-电离层作为NWP上层边界；空间天气扰动热层温度/风场→影响中层大气初始场。</li><li>数据同化：GNSS TEC数据同化进NWP；改进高层大气温度/风场分析；空间天气扰动TEC需偏差校正。</li><li>模式验证：空间天气事件（如地磁暴）期间NWP预报偏差分析；验证模式对高层大气过程的刻画能力。</li><li>联动要点：nwp.txt中初始场章节需提及空间天气数据；NWP模式需包含热层-电离层模块。</li><br><h4 id="sec_44">空间天气 → 航空气象（aviation_meteorology.txt）</h4><li>极区辐射风险：极区航线辐射剂量监测；SEP事件期间航线调整；空间天气警报指导航空决策。</li><li>GNSS导航降级：电离层闪烁/定位误差→精密导航（RNP-AR）降级；空间天气预警保障飞行安全。</li><li>HF通信中断：耀斑/地磁暴期间D层吸收增强→HF通信中断；备用通信方案（卫星通信）需空间天气支持。</li><li>联动要点：aviation_meteorology.txt中导航/通信章节需引用空间天气影响；航空气象服务需包含空间天气产品。</li><br><h4 id="sec_45">空间天气 → 海洋气象（marine_meteorology.txt）</h4><li>海面GNSS反射：GNSS-R技术用于海面高度/风速/海冰监测；空间天气扰动TEC→干涉相位误差。</li><li>极地航行：极区海冰监测依赖GNSS-R；电离层闪烁→海冰识别误差；极光区辐射风险影响船员安全。</li><li>海洋模型：海洋数据同化需GNSS-R观测；空间天气扰动需偏差校正。</li><li>联动要点：marine_meteorology.txt中卫星观测章节需提及空间天气影响；极地航行气象服务需包含空间天气预警。</li><br>
 <h3 id="sec_46"><b>第十章 常见误区与判读要点</b></h3><br><br><h4 id="sec_47">常见误区</h4><li>误区1：太阳耀斑=地磁暴。耀斑是电磁辐射，CME是物质抛射；耀斑不必然引发地磁暴（需伴随CME+IMF南向）；X级耀斑若无CME，地磁影响有限。</li><li>误区2：地磁暴=全球同步影响。地磁暴影响具有纬度/地方时依赖性：高纬（极光区）影响最强，低纬较弱；夜间/晨侧影响大于午侧。</li><li>误区3：TEC高=一定闪烁。TEC反映总电子含量，闪烁反映小尺度不规则体；TEC高但梯度平滑时无闪烁；闪烁高发于赤道/极区，与TEC无直接线性关系。</li><li>误区4：空间天气=太阳活动。空间天气包含太阳活动、行星际过程、磁层/电离层/热层响应；太阳活动弱时，高速流/CIR仍可引发地磁暴。</li><li>误区5：辐射带=卫星轨道。辐射带分内/外带；低轨卫星（&lt;1000km）主要受内辐射带SAA影响；GEO卫星（~6.6Re）受外辐射带影响；轨道高度决定辐射风险类型。</li><li>误区6：空间天气预警=精确预报。空间天气预报仍具不确定性：CME方向/速度预测误差、磁层响应非线性、电离层扰动局地性；预警需结合实时监测与概率预报。</li><br><h4 id="sec_48">判读要点（爱好者实战）</h4><li>看太阳：SOHO/LASCO图像识别CME方向/速度；GOES X射线图监测耀斑级别；NOAA太阳黑子图识别βγδ型黑子群。</li><li>看行星际：ACE/DSCOVR数据Bz分量（南向&lt;-10nT为危险信号）；太阳风速度（&gt;600km/s为高速流）；密度/温度剖面识别CIR。</li><li>看地磁：Kp指数（≥5为地磁暴）；Dst指数（&lt;-100nT为强暴）；AE指数（&gt;500nT为强亚暴）；SYM-H指数（1分钟分辨率）捕捉急始。</li><li>看电离层：IGS TEC格网图（TECU&gt;50为高值区）；S4闪烁指数（&gt;0.5为强闪烁）；foF2临界频率（NmF2∝foF2²）；TID波浪状扰动。</li><li>看辐射：GOES电子/质子通量（&gt;2MeV电子通量突增）；SAA区域质子通量；SWPC辐射风暴警报（S1-S5级）。</li><li>看影响：GNSS定位误差日志；电网GIC警报；卫星健康状态；极区航线辐射剂量；HF通信可用性。</li><br>
 <h3 id="sec_49"><b>第十一章 参考规范与观测资料</b></h3><br><br><h4 id="sec_50">参考规范与经典教材</h4><li><span style="color:#1d4ed8">NASA, Space Weather Fundamentals</span></li><li><span style="color:#1d4ed8">ESA, Space Weather User Manual</span></li><li><span style="color:#1d4ed8">NOAA SWPC, Space Weather Forecast Guide</span></li><li><span style="color:#1d4ed8">Schrijver &amp; Cliverd, Space Weather: Physics and Applications</span></li><li><span style="color:#1d4ed8">Kivelson &amp; Russell, Introduction to Space Physics</span></li><li><span style="color:#1d4ed8">中国气象局空间天气业务规范</span></li><li><span style="color:#1d4ed8">WMO 空间天气服务手册</span></li><li><span style="color:#1d4ed8">刘振兴, 空间物理学进展</span></li><li><span style="color:#1d4ed8">涂传诒, 日地空间物理学</span></li><br><h4 id="sec_51">常用观测与资料来源</h4><li>太阳观测：SOHO（LASCO/EIT）、SDO（AIA/HMI）、STEREO（COR/SECCHI）、GOES（X射线）</li><li>行星际观测：ACE（SWEPAM/MAG）、DSCOVR（PlasMag）、WIND（SWE/MFI）</li><li>磁层观测：THEMIS（5卫星）、MMS（4卫星）、Cluster（4卫星）、GOES（SEM）</li><li>电离层观测：IGS（GNSS TEC）、SuperDARN（雷达网）、DMSP（SSUSI）、SWARM（三卫星）</li><li>地磁观测：全球地磁台链（Intermagnet）、SuperMAG、中国地磁台网</li><li>辐射带观测：范艾伦探测器（RBSP）、POES（SEM）、GOES（EPEAD/HEPAD）</li><li>模型与产品：WSA-Enlil（CME传播）、TIE-GCM（热层-电离层）、GITM（全球电离层）、BHM（GIC预报）、IONEX（TEC格网）</li><li>业务中心：NOAA SWPC（美国）、SIDC（ESA）、CSES（中国）、MOSWOC（英国）、JAXA（日本）</li><br><br></div>
+<div class="article-nav"><a href="./marine_meteorology.html"><span class="an-label">上一篇</span><span class="an-title">海洋气象手册</span></a><a class="an-next" href="./meteorology_collection.html"><span class="an-label">下一篇</span><span class="an-title">气象专题合集</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./synoptic.html">天气学原理手册</a><a href="./radar.html">天气雷达手册</a><a href="./dynamic_meteorology.html">动力气象学手册</a></div></div>
 </div>
 </div>
 
@@ -495,6 +519,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -545,10 +606,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -719,6 +777,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

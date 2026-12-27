@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/glossary.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"手册使用说明","description":"本手册不提供简单定义，而是提供“判读逻辑”。阅读官方产品时，重点不在于“这个词什么意思”，而在于“为什么报文要写这个词”。所有术语解释均围绕“如何从产品反推天气实况与预报逻辑”展开。语法自2026-08-22起永久冻结。 第一章 大气物理与","url":"https://mcrc.de5.net/wiki/glossary.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -445,6 +468,7 @@ font-size:13px;
 <h3 id="sec_69"><b>第十章 实战判读逻辑链（综合示例·究极版）</b></h3><br><br><h4 id="sec_70">示例1：强对流天气报文判读逻辑链</h4><br><li>报文：“500hPa副高脊线25°N，588线控制江南，CAPE 2500J/kg，CIN 20J/kg，0-3km螺旋度200m²/s²，低空急流12级（20m/s），LCL 800m，LFC 1500m，DCAPE 1200J/kg。”</li><br><li>逻辑链：</li><br>  1. 副高脊线25°N+588线→江南晴热背景，低层暖湿平流强（θe&gt;340K）。<br><br>  2. CAPE 2500J/kg + CIN 20J/kg→对流能量充足，启动阻力小，午后加热易触发。<br><br>  3. 0-3km螺旋度200m²/s²→环境风切变利于风暴组织化，超级单体潜势高。<br><br>  4. 低空急流12级→水汽输送强，暴雨潜势大；低空急流左侧辐合触发对流。<br><br>  5. LCL 800m + LFC 1500m→云底低，对流易爆发；LFC-LCL差值小，对流启动快。<br><br>  6. DCAPE 1200J/kg→下沉气流强，雷暴大风/微下击暴流风险高。<br><br><li>结论：江南地区午后至夜间易发雷暴大风（&gt;25m/s）、短时强降水（&gt;50mm/h）、冰雹（直径&gt;2cm），局地可能有超级单体/龙卷；需发布暴雨橙色、雷暴大风橙色、冰雹橙色预警；航空需关注低空风切变与颠簸。</li><br><br><h4 id="sec_71">示例2：台风报文判读逻辑链</h4><br><li>报文：“TYPHOON 2026 15W (DOKSURI)，CMA-MESO预报路径：22日08Z中心25.5°N，118.0°E，P 960hPa，Vmax 45m/s，RMW 80km；TBB -75℃中心位于LLCC上方，CDO对称，眼墙清晰，T值6.0；SST 29.5℃；22-24日移动速度15kt，方向NNW；风暴潮增水1.5m，高潮位叠加。”</li><br><li>逻辑链：</li><br>  1. 中心气压960hPa + Vmax 45m/s→强台风级；RMW 80km→眼墙结构紧凑，风雨集中。<br><br>  2. TBB -75℃→云顶极高（&gt;15km），对流极强；CDO对称+眼墙清晰→结构完整，强度维持或增强。<br><br>  3. T值6.0→Dvorak强度估计强台风；眼墙置换可能尚未开始，需警惕置换期间的强度波动。<br><br>  4. SST 29.5℃→海温极高，台风能量供应充足；海洋热含量（OHC）&gt;75kJ/cm²，利于维持强度。<br><br>  5. 移动速度15kt + 方向NNW→稳定西北行，登陆闽浙沿海概率高；22-24日为关键影响时段。<br><br>  6. 风暴潮增水1.5m + 高潮位叠加→沿海风暴潮红色预警，需防范海水倒灌、堤防损毁。<br><br><li>结论：台风“杜苏芮”将维持强台风级，22日夜间至23日上午登陆闽浙沿海；需发布台风红色预警、风暴潮红色预警；沿海需撤离、加固；航空需关注台风眼墙附近极端颠簸与风切变；海洋需关注巨浪与海啸风险。</li><br><br><h4 id="sec_72">示例3：航空气象报文判读逻辑链</h4><br><li>报文：“METAR ZGGG 220800Z 12015G25KT 0800 +TSRA BKN008 OVC020 FEW040CB 25/22 Q1008 WS RWY02 TEMPO 0600 TSRA HZ RMK CB SE MOV NE”</li><br><li>逻辑链：</li><br>  1. 12015G25KT→风向120°风速15kt，阵风25kt；低空风切变风险（阵风）。<br><br>  2. 0800 +TSRA→能见度800m，强雷暴降水；RVR可能&lt;550m（CAT I ILS最低标准）。<br><br>  3. BKN008 OVC020 FEW040CB→低云（800ft）覆盖，积雨云顶4000ft；雷暴云顶低，对流浅薄但强。<br><br>  4. 25/22→气温25℃露点22℃，高湿（RH&gt;80%），利于对流维持；θe&gt;350K，能量充足。<br><br>  5. Q1008→气压1008hPa，正常；无强气压梯度。<br><br>  6. WS RWY02→02号跑道风切变告警；微下击暴流/阵风锋风险高。<br><br>  7. TEMPO 0600 TSRA HZ→短时能见度600m，雷暴降水，霾；天气波动剧烈，着陆窗口窄。<br><br>  8. RMK CB SE MOV NE→积雨云东南方向，向东北移动；需关注云团移向机场。<br><br><li>结论：广州白云机场08Z处于强雷暴影响中，能见度低（800m），风切变风险高，短时能见度可能降至600m；航班需备降或等待；起飞/着陆需规避02号跑道；机组需警惕微下击暴流与颠簸；气象台需持续监测雷达与卫星，更新TAF。</li><br><br>
 <h3 id="sec_73"><b>第十一章 常见误区与判读要点（爱好者实战·究极版）</b></h3><br><br><h4 id="sec_74">大气物理误区</h4><br><li>误区1：CAPE高=一定出对流。需配合CIN、抬升触发、湿度；CAPE高但CIN&gt;100J/kg时，对流难触发。</li><br><li>误区2：θse高=一定暖湿。θse高可能是高温低湿（如沙漠气团），需结合q或RH判断湿度。</li><br><li>误区3：DCAPE高=一定下击暴流。需配合干层（500hPa RH&lt;40%）、蒸发冷却；DCAPE高但无干层时，下沉气流弱。</li><br><li>误区4：螺旋度高=一定龙卷。需配合CAPE&gt;1000J/kg、LCL&lt;1000m；低螺旋度也可能因局地强抬升出现龙卷。</li><br><br><h4 id="sec_75">天气系统误区</h4><br><li>误区1：副高强=一定晴热。副高边缘若有充足水汽与触发（如切变线、低涡），仍可出现强降水；副高控制区也可能出现局地热对流。</li><br><li>误区2：阻塞高压=静止。阻塞高压可能缓慢移动（5-10°/天），其崩溃常伴随急流轴调整与天气型转折。</li><br><li>误区3：ENSO=直接决定天气。ENSO通过遥相关调制大尺度环流，需结合AO、NAO、MJO等模态综合判断；其影响存在季节与区域差异。</li><br><li>误区4：锋面=一条线。锋面是宽数十至数百公里的过渡带；锋面过境后天气并非立即转好，可能有后续系统影响。</li><br><br><h4 id="sec_76">观测技术误区</h4><br><li>误区1：dBZ高=降水量大。dBZ高可能是冰雹（粒子大但地面积水少）；需结合ZDR、CC、KDP判断降水类型；Z-R关系受降水类型影响。</li><br><li>误区2：TBB低=强对流。TBB低可能是薄卷云（云顶高但无降水）；需结合可见光纹理、雷达回波验证；TBB受云光学厚度影响。</li><br><li>误区3：径向速度=真实风速。径向速度仅为波束方向分量；垂直风分量无法由单部雷达直接测得；需多雷达或风廓线雷达反演。</li><br><li>误区4：CC低=一定杂波。CC低可能是强冰雹区（粒子形状不规则→退极化）；需结合ZDR、dBZ、速度场综合判断。</li><br><br><h4 id="sec_77">数值模式误区</h4><br><li>误区1：ECMWF=绝对正确。ECMWF对极端天气或初值误差时可能偏差；其确定性预报需结合集合离散度判断可信度；ECMWF对热带气旋强度预报仍有挑战。</li><br><li>误区2：集合平均=最可能结果。集合平均可能是多个极端成员的折中；需关注极端成员（如90%分位数）；离散度小不代表一定准确，可能所有成员系统性偏差。</li><br><li>误区3：同化=简单插值。同化涉及复杂数学优化；观测误差大或覆盖不足会限制同化效果；同化可能引入新误差（如雷达径向速度偏差）。</li><br><li>误区4：参数化=真实物理。参数化是次网格过程的简化近似；不同方案对同天气过程模拟差异显著；模式偏差常源于参数化缺陷。</li><br><br><h4 id="sec_78">应用服务误区</h4><br><li>误区1：RVR=气象能见度。RVR是跑道特定条件下的视程，受跑道灯光强度影响；气象能见度是水平方向大气消光；两者差值可达数百米。</li><br><li>误区2：霜冻=霜。无霜也可能发生霜冻（黑霜）；地面温度≠气温，霜冻常由辐射冷却导致地面温度更低；霜冻预警需提前24-48小时发布。</li><br><li>误区3：风暴潮=海浪。风暴潮是水位升高，海浪是波动；风暴潮危害取决于增水与天文潮相位（高潮位叠加最危险）；风暴潮可伴随海啸，但成因不同。</li><br><li>误区4：SIGMET=仅针对大型机。SIGMET对小型机同样危险；AIRMET针对小型机，但强度弱于SIGMET；两者需结合TAF/METAR综合判断。</li><br><br><h4 id="sec_79">判读要点（实战进阶）</h4><br>1. 看能量：CAPE、CIN、θse、DCAPE，判断对流潜势与强度。<br><br>2. 看动力：螺旋度、风切变、急流、切变线，判断风暴组织化与移动。<br><br>3. 看水汽：θe、PWAT、低空急流、SST，判断水汽供应与输送。<br><br>4. 看云图：TBB、云型、纹理、动画，判断对流发展与演变。<br><br>5. 看雷达：dBZ、ZDR、CC、KDP、速度场，判断降水类型、强度、风场。<br><br>6. 看模式：ECMWF、CMA-MESO、集合离散度，判断预报可信度与不确定性。<br><br>7. 看报文：METAR、TAF、SIGMET、PIREP，判断实况与预警。<br><br>8. 看联动：多源信息交叉验证，避免单一数据源误判。<br><br><br>
 <h3 id="sec_80"><b>第十二章 参考规范与资料来源</b></h3><br><br><h4 id="sec_81">参考规范与经典教材</h4><br><li><span style="color:#1d4ed8">WMO 气象术语国际标准</span></li><br><li><span style="color:#1d4ed8">中国气象局 QX/T 气象术语规范系列</span></li><br><li><span style="color:#1d4ed8">ECMWF 模式产品用户指南</span></li><br><li><span style="color:#1d4ed8">NCEP GFS 技术文档</span></li><br><li><span style="color:#1d4ed8">Markowski &amp; Richardson, Mesoscale Meteorology in Midlatitudes</span></li><br><li><span style="color:#1d4ed8">Houze, Cloud Dynamics</span></li><br><li><span style="color:#1d4ed8">Doviak &amp; Zrnic, Doppler Radar and Weather Observations</span></li><br><li><span style="color:#1d4ed8">Kidder &amp; Vonder Haar, Satellite Meteorology</span></li><br><br><h4 id="sec_82">常用业务资料来源</h4><br><li>全球模式：ECMWF（https://www.ecmwf.int）、NCEP GFS（https://www.ncep.noaa.gov）</li><br><li>区域模式：CMA-MESO（https://www.cma.gov.cn）、JMA GSM（https://www.jma.go.jp）</li><br><li>雷达资料：中国CINRAD网（https://data.cma.cn）、NEXRAD（https://www.nssl.noaa.gov）</li><br><li>卫星资料：FY-4A/B（https://data.cma.cn）、Himawari-8/9（https://www.jma.go.jp）、GOES-16/18（https://www.goes.noaa.gov）</li><br><li>报文资料：AVIATION WEATHER CENTER（https://www.aviationweather.gov）、中国民航气象中心（https://www.cma.gov.cn）</li><br><li>气候资料：NOAA PSDA（https://psl.noaa.gov）、CMA气候中心（https://cmdp.ncc-cma.net）</li><br><br></div>
+<div class="article-nav"><a href="./synoptic.html"><span class="an-label">上一篇</span><span class="an-title">天气学原理手册</span></a><a class="an-next" href="./severe_convection.html"><span class="an-label">下一篇</span><span class="an-title">强对流知识手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./meteo_data_handbook.html">气象数据获取与预报产品解读手册</a><a href="./aviation_meteorology.html">航空气象手册</a><a href="./marine_meteorology.html">海洋气象手册</a></div></div>
 </div>
 </div>
 
@@ -497,6 +521,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -547,10 +608,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -721,6 +779,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

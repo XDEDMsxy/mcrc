@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/research/ah.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"MCRC改进A-H台风定强与停编标准研究","description":"本文档为MCRC（脉创气象）基于Atkinson-Holliday台风强度估算方法改良的定强与停编标准研究记录，标准编号MCRC-TY-001，版本v1.0（封板），2026年8月发布。本标准仅供圈内交流，防灾请以CMA、JTWC等官方机构","url":"https://mcrc.de5.net/research/ah.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -433,6 +456,7 @@ font-size:13px;
 <div class="search-hint">输入关键词即时检索本章节库 · 全站搜索用页面顶部搜索框</div>
 </div>
 <div class="content-area" id="contentBox"><h3 id="sec_0"><b>MCRC改进A-H台风定强与停编标准研究</b></h3><br><br>本文档为MCRC（脉创气象）基于Atkinson-Holliday台风强度估算方法改良的定强与停编标准研究记录，标准编号MCRC-TY-001，版本v1.0（封板），2026年8月发布。<br><br><br>本标准仅供圈内交流，防灾请以CMA、JTWC等官方机构发布为准。<br><br><br><h4 id="sec_1">概述</h4><br><br>本规范由MCRC基于Atkinson-Holliday台风强度估算方法改良，并经2026年8月西北太平洋四台风（沙德尔、紫檀、简拉维、艾莎尼）实测数据校验。<br><br><br>核心定强链路：环境气压与中心气压 → 改进A-H公式计算V公式 → 结合结构做人工校准得V最终 → 与CMA 2分钟平均风速对标 → 停编状态判定。<br><br><br>核心绝对规则（优先级最高）：<br><br><br><li>唯一定级、唯一算风速的参数：V最终（经人工校准后的最终风速）</li><br><li>V公式仅为中间计算值，禁止单独定级、单独对外报强度</li><br><li>弱系统（V公式&lt;20 m/s）人工校准受相对误差≤30%额外约束</li><br><li>所有判定严格受采样与持续时间约束，禁止跳变、禁止超限</li><br><br><h4 id="sec_2">定强公式（改进A-H）</h4><br><br><h4 id="sec_3">核心公式</h4><br><br>V = C × √(P0 − P)<br><br><br>其中：<br><br><li>V为2分钟平均最大风速（m/s）</li><br><li>P0为环境气压（hPa）</li><br><li>P为中心气压（hPa）</li><br><li>C为动态系数，按海域/状态取值（见「动态系数取值标准」章节）</li><br><br>关键改良：将原始Atkinson-Holliday公式中的"(P0−P)的0.644次幂"改为"根号下(P0−P)"（即0.5次幂）。该改动使低压差区间的风速曲线更平滑，实测结果与CMA最佳路径风速高度吻合。<br><br><br><h4 id="sec_4">公式改良依据</h4><br><br>基于2026年西北太平洋台风个例（沙德尔、紫檀、艾莎尼、简拉维）反推校准：<br><br><br><li>沙德尔（52 m/s）：公式输出51.73 m/s，误差−0.27 m/s（−0.5%）</li><br><li>紫檀（23 m/s）：公式输出22.03 m/s，误差−0.97 m/s（−4.2%）</li><br><li>艾莎尼（18 m/s）：公式输出约13 m/s，经人工校准后16 m/s，误差−2 m/s</li><br><br><h4 id="sec_5">输入要求</h4><br><br>环境气压P0与中心气压P必须使用同一时次、同一数据源的实时数据；每次定强必须使用当前最新数据，禁止沿用旧时次压差。<br><br><br>压差ΔP = P0 − P。压差越小，系统越弱；压差趋近0时，系统已不具备维持热带气旋特征的能量来源。<br><br><br><h4 id="sec_6">动态系数取值标准</h4><br><br>系数C随海域背景与系统状态变化，严禁使用固定单一数值。取值依据系统所在海域的热力学环境（暖池核心、冷暖水交界、登陆后冷水上翻等）确定。<br><br><br><h4 id="sec_7">系数取值表</h4><br><br><li>正常海域（通用）：系数6.7，西北太平洋开阔洋面通用基准值</li><br><li>南海：系数6.5，海温梯度陡、冷空气侵入频繁，环境抑制更强</li><br><li>菲律宾以东（暖池核心）：系数7.0，暖水层厚、能量充足，相同压差下风速更大</li><br><li>登陆台风（压差&gt;6 hPa）：系数6.1，摩擦+冷水上翻导致能量切断，进入衰减</li><br><li>登陆/近岸弱系统（压差≤6 hPa）：系数6.0，结构松散、中心填塞，按弱系统处理</li><br><br><h4 id="sec_8">系数取值红线</h4><br><br><li>系数一经按海域/状态确定，单次定强内禁止中途更换</li><br><li>登陆后系统必须下调至6.1或6.0，严禁继续沿用6.7/7.0</li><br><li>弱系统（V公式&lt;20 m/s）除系数约束外，另受「人工校准约束」章节相对误差限制</li><br><br><h4 id="sec_9">人工校准约束</h4><br><br>改进A-H公式计算值为V公式。结合环流结构、云系对称度、环境风场等客观特征，可对V公式做人工校准，得到最终定强值V最终。<br><br><br>|V最终 − V公式| ≤ 5 m/s<br><br><br>人工校准结果与公式原始输出之差，绝对值不得超过5 m/s；超出即属"篡改"而非"修正"，必须重新核对P0、P、系数C并重测。<br><br><br><h4 id="sec_10">±5 m/s约束说明</h4><br><br><li>对齐CMA业务定强的可允许误差区间（约±5 m/s）</li><br><li>允许双向修正：弱系统结构严重不对称时可向下校准，强系统环境风场偏强时可向上校准</li><br><li>校准依据必须可追溯（环流结构、云系对称度、环境风场、实测风场等）</li><br><br><h4 id="sec_11">弱系统额外约束</h4><br><br>弱系统（V公式&lt;20 m/s）：相对误差≤30%<br><br><br>当V公式&lt;20 m/s时，除±5 m/s绝对值约束外，另要求|V最终−V公式| / V公式 ≤ 30%。该约束防止对弱系统（如热带低压、停编临界态）做过大幅度的主观修正。<br><br><br>实测示例（艾莎尼）：公式输出V公式=12.12 m/s，人工校准V最终=15 m/s，差值+2.88 m/s（&lt;5 m/s），相对误差约24%（&lt;30%），双约束均满足，合规。<br><br><br><h4 id="sec_12">风速口径</h4><br><br>统一采用：近地面10 m高度、2分钟平均最大风速，单位m/s。该口径与CMA业务定强标准完全一致，因此MCRC定强结果可直接与CMA公报对标，不存在采样时长不一致导致的偏差。<br><br><br><h4 id="sec_13">单位换算</h4><br><br><li>米每秒→节（kt）：kt = m/s ÷ 0.5144</li><br><li>节→米每秒（m/s）：m/s = kt × 0.5144</li><br><li>热带低压（TD）下限：10.8 m/s（约21 kt，8级风下限）</li><br><li>热带低压（TD）上限：17.1 m/s（约33 kt，8级风上限）</li><br><br><h4 id="sec_14">远海台风停编规则</h4><br><br><h4 id="sec_15">采样与判定窗口</h4><br><br><li>采样频率：每10分钟定强一次（基于当前时次压差与动态系数）</li><br><li>判定窗口：任意连续30分钟区间，恰好包含3个采样点（t、t+10、t+20）</li><br><br><h4 id="sec_16">停编条件</h4><br><br>3次采样风速必须全部&lt;10.8 m/s；任一次≥10.8 m/s，则该窗口不成立，需重新开始累积。<br><br><br><h4 id="sec_17">3-for-3硬性要求（停编核心规则）</h4><br><br><li>30分钟内3次定强，每次间隔10分钟</li><br><li>3次风速必须全部低于10.8 m/s（热带低压下限）</li><br><li>只要有一次≥10.8 m/s，整个30分钟窗口作废，重新计时</li><br><li>该规则严于CMA远海"单次低于阈值即停编"口径，要求系统级持续衰减、无任何反弹</li><br><br>设计逻辑：2分钟平均平滑阵风→10分钟采样捕捉趋势→3次连续判定滤除瞬时波动。三层滤波叠加，仅在系统真正、持续、无反弹地跌破阈值时触发停编。<br><br><br><h4 id="sec_18">近岸/登陆台风停编规则（简拉维口径）</h4><br><br>当系统位于近岸或已登陆，中心气压填塞、环流中心定位困难、压差极小时（如≤25 hPa），可基于公式计算风速结合结构判定直接停编，不强制等待3-for-3窗口。<br><br><br><h4 id="sec_19">简拉维实测案例（2026-08-24）</h4><br><br><li>判定时间：2026年8月24日18时40分（MCRC）</li><br><li>环境气压1003 hPa，中心气压1000.5 hPa，压差2.5 hPa，系数6.0</li><br><li>计算最大风速 = 6.0 × √(2.5) ≈ 9.49 m/s（&lt;10.8 m/s）</li><br><li>判定依据：中心气压填塞、结构松散、环流中心定位困难，已不具备维持热带气旋特征</li><br><br>结论：MCRC对热带低压"简拉维"停止编号，较CMA停编公报早2小时08分。<br><br><br><h4 id="sec_20">与CMA口径对照</h4><br><br><li>风速定义：CMA为2分钟平均，MCRC为2分钟平均（一致）</li><br><li>定强方法：CMA为多源观测综合分析，MCRC为改进A-H公式+人工校准（±5约束）</li><br><li>远海停编：CMA为单次低于10.8即停，MCRC为连续3次全部&lt;10.8才停（更严）</li><br><li>停编时效：CMA为官方公报，MCRC可独立判定、早于官方</li><br><li>校准依据：CMA为业务分析体系，MCRC为四台风实测反演校准</li><br><br><h4 id="sec_21">标准化定强记录模板</h4><br><br>每次定强必填以下字段，确保全程可追溯：<br><br><br><li>台风名称：填写当前系统名称/编号</li><br><li>判定时间：年-月-日 时:分</li><br><li>环境气压P0（hPa）：实时数据</li><br><li>中心气压P（hPa）：实时数据</li><br><li>压差ΔP（hPa）：P0−P</li><br><li>系数C：按「动态系数取值标准」取值</li><br><li>公式输出V公式（m/s）：C × √(ΔP)</li><br><li>人工校准值V最终（m/s）：≤±5 m/s</li><br><li>校准差值|Δ|（m/s）：≤5，弱系统另需≤30%</li><br><li>最终定强结论：热带低压/热带风暴/强热带风暴/台风/强台风/超强台风</li><br><li>停编判定：是/否（若适用，注明依据）</li><br><br><h4 id="sec_22">四台风校验记录（2026-08，封板归档）</h4><br><br><li>沙德尔：CMA 52 m/s → 公式51.73 m/s（−0.27，−0.5%）</li><br><li>紫檀：CMA 23 m/s → 公式22.03 m/s（−0.97，−4.2%）</li><br><li>艾莎尼：CMA 18 m/s → 公式12.12 m/s，人工校准15 m/s（7级热带低压）</li><br><li>简拉维：CMA停编，MCRC 18:40停编（压差2.5 hPa，9.49 m/s，早于CMA 128分钟）</li><br><br><h4 id="sec_23">附录A：气旋生成警报（Cyclogenesis Warning，CW）</h4><br><br><h4 id="sec_24">定义与用途</h4><br><br>Cyclogenesis Warning（气旋生成警报，以下简称CW）用于预警热带气旋的生成（Cyclogenesis）过程，即在热带扰动发展为热带低压（TD，V≥10.8 m/s）之前，提前发出生成信号。CW是MCRC在定强与停编标准之外增设的「生成期」预警产品，与正文第5、6章的「停编」判定共同构成完整的生命周期管理。<br><br><br><h4 id="sec_25">发布条件（任一满足即可发布）</h4><br><br><li>系统当前V公式或V最终处于8.0−10.8 m/s（弱扰动级，TD临界态），且对流呈持续爆发、LLCC趋于闭合，具备12−24小时内发展为TD的潜势</li><br><li>改进A-H公式输出的V公式已≥10.8 m/s，但受第3章人工校准约束仍在调整中，需先行预警、待正式定级</li><br><li>环境场（风切变、海温、低层涡度、相对湿度）综合指标达到本机构设定的生成阈值，或主流业务中心（如JTWC、CMA）已对该扰动给予TD/Invest编号</li><br><br><h4 id="sec_26">等级与取消</h4><br><br>CW为单一等级警报，不分级。一旦系统正式达到TD（V最终≥10.8 m/s）并纳入正文定强流程，或对流显著衰减、生成潜势消失，CW即行取消。CW期间仍需遵守第3章的人工校准与第4章的风速口径，任何风速取值均以V最终为准。<br><br><br><h4 id="sec_27">附录B：登陆警报（Cyclone Landfall Warning，LLW）</h4><br><br><h4 id="sec_28">定义与分级</h4><br><br>Cyclone Landfall Warning（登陆警报，以下简称LLW）用于预警热带气旋的登陆过程，依据预计登陆时间（或当前已登陆状态）由近及远分为三个等级：<br><br><br><li>Landfall Warning Three（三级）：预计登陆时间在12小时以上，或系统尚处远海发展阶段，登陆趋势初现。为最远期的警戒提示</li><br><li>Landfall Warning Two（二级）：预计登陆时间在6−12小时内，系统已接近近海，路径与强度趋于明朗。为中期警戒</li><br><li>Landfall Warning One（一级）：预计登陆时间在6小时以内，或系统已开始影响沿岸，为最高级别警戒。一级通常直接写作「Landfall Warning」，可省略等级后缀「One」不写</li><br><br><h4 id="sec_29">等级省略规则（One可省略）</h4><br><br>一级（One）为最高级别，表达「即将登陆」的紧迫含义，在日常签发中通常直接使用「Landfall Warning」而不再附加「One」。二级（Two）、三级（Three）则必须保留等级后缀以明确区分预警远近。省略规则汇总如下：<br><br><br>Landfall Warning（=One，可省略）/ Landfall Warning Two（不可省略）/ Landfall Warning Three（不可省略）。<br><br><br><h4 id="sec_30">与停编规则及定强口径的衔接</h4><br><br>登陆过程中，系数C须按第2章由开阔洋面值（6.7/7.0）下调至登陆型（6.1/6.0），V最终随压差收敛而衰减；登陆后是否满足第6章「近岸/登陆台风停编规则」的条件，由停编判定单独裁决，LLW等级随登陆时间临近逐级升级或取消，二者互不替代。LLW的风速口径与第4章一致（10 m高度、2分钟平均），登陆时间判定须基于同一时次、同一数据源（第1.2节）。<br><br><br></div>
+<div class="article-nav"><a class="an-next" href="./mpc.html"><span class="an-label">下一篇</span><span class="an-title">MCRC台风强度等级标准（MPC Scale）研究</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./mpc.html">MCRC台风强度等级标准（MPC Scale）研究</a><a href="./subhigh_coldvortex_rain.html">副热带高压与冷涡的研究</a><a href="./climate_2016_2025.html">近十年（2016–2025）全球气候变化研究综述</a></div></div>
 </div>
 </div>
 
@@ -485,6 +509,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -535,10 +596,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -709,6 +767,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

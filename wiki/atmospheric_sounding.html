@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/atmospheric_sounding.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 大气探测学基础","description":"探测学基本任务获取大气状态变量：气压(p)、温度(T)、湿度(q)、风(V)、降水(P)、辐射(R)等。获取大气成分：气溶胶、温室气体(CO₂/CH₄/N₂O)、臭氧(O₃)、水汽等。获取下垫面/边界层信息：海温(SST)、土壤湿度、植被、","url":"https://mcrc.de5.net/wiki/atmospheric_sounding.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -442,6 +465,7 @@ font-size:13px;
 <h3 id="sec_41"><b>第八章 观测资料与现有手册联动</b></h3><br><br><h4 id="sec_42">探测 → 雷达（radar.txt）</h4><li>radar.txt 讲雷达产品判读（dBZ/ZDR/CC/VIL/ET），atmospheric_sounding.txt 补充雷达物理原理（散射/偏振/波段）。</li><li>双偏振量（ZDR/CC/KDP）的物理意义建立在粒子散射特性上，理解原理有助于解读雷达产品。</li><br><h4 id="sec_43">探测 → 卫星（cloudmap.txt）</h4><li>cloudmap.txt 讲卫星云图判读（TBB/云类/台风结构），atmospheric_sounding.txt 补充卫星遥感原理（可见光/红外/水汽/微波通道）。</li><li>卫星反演（云导风、SST、降水）的物理基础是辐射传输，理解通道特性有助于判读卫星产品。</li><br><h4 id="sec_44">探测 → 数值预报（nwp.txt）</h4><li>nwp.txt 讲模式产品与初始场，atmospheric_sounding.txt 补充"初始场从哪来"（多源观测+资料同化）。</li><li>资料同化（3D/4D-Var、EnKF）是 NWP 的核心环节，观测质量直接决定模式预报上限。</li><br><h4 id="sec_45">探测 → 强对流（severe_convection.txt）</h4><li>强对流判读依赖雷达（dBZ&gt;55、ZDR&lt;1、CC&lt;0.9、TBSS）与闪电（CG/IC 频数）。</li><li>雷达双偏振与闪电定位的观测原理，是强对流识别结论的物理基础。</li><br><h4 id="sec_46">探测 → 气候学（climate_science.txt）</h4><li>气候学依赖长序列均一化观测（地面/探空/再分析）；再分析资料（ERA5/NCEP/CRA）融合多源观测与模式约束。</li><li>卫星观测（如海温、海冰、重力卫星 GRACE）是气候监测的重要数据源。</li><br>
 <h3 id="sec_47"><b>第九章 常见误区与判读要点</b></h3><br><br><h4 id="sec_48">常见误区</h4><li>误区1：雷达 dBZ 高=降水强。dBZ 高也可是冰雹/大霰（粒子大、反射强但地面积水未必多）；需结合 ZDR/CC 与高度场。</li><li>误区2：卫星 TBB 低=云厚。TBB 低反映云顶冷（高），但薄高云（如卷云）TBB 也可较低；需结合可见光/水汽通道综合判断。</li><li>误区3：探空 CAPE 高=一定对流。CAPE 高仅表示潜在能量，需有抬升触发且 CIN 不过大；探空代表单点，空间代表性有限。</li><li>误区4：卫星可见光夜间可用。可见光依赖太阳反射，夜间无光照不可用；夜间只能用红外/水汽通道。</li><li>误区5：GNSS 掩星=GPS 定位。RO 利用 GNSS 信号大气折射反演廓线，与 GPS 定位/导航是不同的应用。</li><li>误区6：资料同化=简单插值。同化是最优估计问题（最小化代价函数），含误差权重与动力/物理约束，非简单空间插值。</li><br><h4 id="sec_49">判读要点（爱好者实战）</h4><li>看地面：地面天气图（等压线/温度/风）是天气学分析基础；自动站降水/风场与雷达/卫星叠加分析。</li><li>看探空：T-lnP 图识别逆温/对流层顶/湿层；CAPE/CIN/冻层高度判断对流环境。</li><li>看雷达：dBZ+ZDR+CC+KDP 四要素联合判读降水类型与冰雹/暴雨区分。</li><li>看卫星：可见光/红外/水汽三通道配合；TBB&lt;-70℃指示深对流；云导风辅助环流分析。</li><li>看同化：理解模式初始场依赖多源观测，观测稀疏区（如海洋/高原）分析误差大，模式预报不确定性高。</li><br>
 <h3 id="sec_50"><b>第十章 参考规范与观测资料</b></h3><br><br><h4 id="sec_51">参考规范与经典教材</h4><li><span style="color:#1d4ed8">QX/T 气象观测规范系列</span></li><li><span style="color:#1d4ed8">中国气象局地面气象观测规范</span></li><li><span style="color:#1d4ed8">中国气象局高空气象探测规范</span></li><li><span style="color:#1d4ed8">WMO 气象仪器与观测方法指南</span></li><li><span style="color:#1d4ed8">WMO 卫星遥感应用手册</span></li><li><span style="color:#1d4ed8">Skolnik, Radar Handbook</span></li><li><span style="color:#1d4ed8">Stephens, Remote Sensing of the Atmosphere</span></li><br><h4 id="sec_52">常用观测资料来源</h4><li>地面：CMA 自动气象站、WMO 地面天气报(SYNOP)、飞机报(AIREP/AMDAR)、船舶报(SHIP/BUOY)</li><li>探空：无线电探空(TEMP)、风廓线雷达、臭氧探空(OZONE)、下投式探空(DROPS)</li><li>雷达：反射率因子(dBZ)、差分反射率(ZDR)、相关系数(CC)、差分相位(KDP)、VIL、ET</li><li>卫星：FY-4A/B、Himawari-8/9、GOES-16/17、FY-3、NOAA/Metop；通道 VIS/IR/WV/MW</li><li>闪电：ADTD、LIS/OTD、NLDN、WWLLN</li><li>再分析：ERA5、NCEP/NCAR Reanalysis、CRA（同化多源观测+模式约束）</li><li>GNSS 掩星：COSMIC-1/2、MetOp/GRAS、FY-3/GNOS</li><br><br></div>
+<div class="article-nav"><a href="./climate_science.html"><span class="an-label">上一篇</span><span class="an-title">气候学与气候变化专题</span></a><a class="an-next" href="./boundary_layer.html"><span class="an-label">下一篇</span><span class="an-title">边界层气象与大气环境手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./cloudmap.html">卫星云图完整通识手册</a><a href="./severe_convection.html">强对流知识手册</a><a href="./boundary_layer.html">边界层气象与大气环境手册</a></div></div>
 </div>
 </div>
 
@@ -494,6 +518,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -544,10 +605,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -718,6 +776,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

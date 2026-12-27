@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/meteo_data_handbook.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 手册定位与学习路径","description":"为什么需要一本\"实战\"手册理论手册（如数值预报手册 nwp.txt）讲模式的物理基础、差分格式、同化、参数化，帮助理解\"预报是怎么算出来的\"。实战手册（本文）讲\"预报产品摆在面前怎么读、原始数据去哪里拿、不同机构结论不一致时怎么办\"，解决\"","url":"https://mcrc.de5.net/wiki/meteo_data_handbook.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -443,6 +466,7 @@ font-size:13px;
 <h3 id="sec_43"><b>第九章 数据到结论：一个标准工作流</b></h3><br><br><h4 id="sec_44">步骤 1：明确问题</h4><br><li>问具体：哪片区域、哪个时段、哪种天气（降水/风/温度/对流/台风）？</li><br><li>定时间尺度：临近(0-2h)/短时(0-12h)/短期(1-3天)/中期(3-10天)/季节。</li><br><h4 id="sec_45">步骤 2：收集数据</h4><br><li>实况：地面/探空/雷达/卫星/自动站。</li><br><li>分析场：ECMWF/GFS/CMA 分析。</li><br><li>预报：确定性预报 + 集合预报。</li><br><li>官方：预警、公报、预报员讨论。</li><br><h4 id="sec_46">步骤 3：分层解读</h4><br><li>大尺度：500hPa 槽脊、副高、急流、海温背景。</li><br><li>天气尺度：锋面、气旋、台风路径。</li><br><li>中尺度：对流参数、雷达回波、地形。</li><br><h4 id="sec_47">步骤 4：比较与定信度</h4><br><li>多机构横向比、集合离散度、相邻起报稳定性。</li><br><li>输出"结论 + 信度 + 分歧点"。</li><br><h4 id="sec_48">步骤 5：表达与复盘</h4><br><li>表达：结论简洁，含时间/区域/强度/不确定性。</li><br><li>复盘：事后对照实况，记录偏差原因（初值/模式/判读）。</li><br>
 <h3 id="sec_49"><b>第十章 常见误区与判读要点</b></h3><br><br><h4 id="sec_50">常见误区</h4><br><li>误区1：分辨率越高越准。高分辨率可刻画细节，但未必降低系统性偏差，甚至可能放大噪声。</li><br><li>误区2：ECMWF 一定比 GFS 准。ECMWF 总体技巧高，但在特定区域/季节/环流型未必恒优，需本地验证。</li><br><li>误区3：确定性路径=事实。确定性预报是"最可能中心"，真实结果有偏差范围，台风尤甚。</li><br><li>误区4：集合均值=最可能结局。均值可平滑掉多峰结构，需结合成员聚类/概率。</li><br><li>误区5：一个好个例=模型可靠。单次"报准"有偶然性，可靠性看长期统计技巧。</li><br><li>误区6：把不同时区/时效混为一谈。务必统一 UTC，对齐起报与实际时刻。</li><br><li>误区7：忽略产品版本/更新。机构会升级模式/算法，新旧产品不可简单拼接比较。</li><br><h4 id="sec_51">判读要点（爱好者实战清单）</h4><br><li>先看时效与层次，再看变量与单位，最后看空间结构。</li><br><li>同时打开分析场与至少两套预报，做"实况-预报"对照。</li><br><li>台风/强对流先看集合离散度，离散大则只给区间与趋势。</li><br><li>官方警报与阈值以本国主管机构为准。</li><br><li>养成留档+复盘习惯，长期积累区域/季节"手感"。</li><br>
 <h3 id="sec_52"><b>第十一章 参考规范与资料指引</b></h3><br><br><h4 id="sec_53">参考规范与经典教材/手册</h4><br><li><span style="color:#1d4ed8">数值预报手册 nwp.txt，MCRC 体系，原理篇</span></li><br><li><span style="color:#1d4ed8">天气学手册 synoptic.txt，MCRC 体系，天气图与系统</span></li><br><li><span style="color:#1d4ed8">WMO 气象报文规范（SYNOP/TEMP/METAR 等）</span></li><br><li><span style="color:#1d4ed8">GB/T 相关气象预警信号与预报产品规范</span></li><br><li><span style="color:#1d4ed8">ECMWF / NCEP / CMA 模式产品说明与用户指南</span></li><br><li><span style="color:#1d4ed8">台风预报与警报业务规范（CMA / RSMC Tokyo）</span></li><br><h4 id="sec_54">常用数据与服务指引</h4><br><li>再分析/格点：ERA5（ECMWF）、NCEP/NCAR、CRA（CMA）、JRA-55。</li><br><li>全球模式：ECMWF IFS/HRES+ENS、GFS+GEFS、CMA 全球/区域。</li><br><li>区域/高分辨率：CMA 区域、KMA、JMA MSM、HRRR（美国）、UKMO。</li><br><li>卫星/雷达：FY、Himawari、GOES、MSG；各国天气雷达组网。</li><br><li>台风专题：JTWC、JMA/RSMC Tokyo、CMA 中央气象台。</li><br><li>工具：Python(xarray/cfgrib/MetPy/matplotlib)、Panoply、GrADS、业务网页/ecCharts。</li><br><h4 id="sec_55">数据使用与免责提示</h4><br><li>本文为爱好者科普与学习参考，不构成任何决策/预警依据。</li><br><li>涉及人身安全、航行、防灾的预报与警报，一律以官方主管机构发布为准。</li><br><li>数据产品版权与许可以各提供方条款为准。</li><br><br></div>
+<div class="article-nav"><a href="./cold_wave.html"><span class="an-label">上一篇</span><span class="an-title">寒潮与冷空气专题手册</span></a><a class="an-next" href="./meteorology_history.html"><span class="an-label">下一篇</span><span class="an-title">气象学发展史·总览</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./nwp.html">数值预报与预报产品手册</a><a href="./glossary.html">气象专业术语解读手册</a><a href="./aviation_meteorology.html">航空气象手册</a></div></div>
 </div>
 </div>
 
@@ -495,6 +519,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -545,10 +606,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -719,6 +777,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

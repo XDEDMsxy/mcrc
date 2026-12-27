@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/cold_wave.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 概念与分级","description":"什么是冷空气冷空气：较冷且密度较大的气团（多为极地/大陆气团），在其下方经向环流作用下向南爆发、侵袭中低纬地区的天气现象。本质：水平温度梯度驱动的冷平流过程；伴随降温、大风、雨雪（相态复杂），是我国冬半年最主要灾害性天气之一。天气学载体：冷","url":"https://mcrc.de5.net/wiki/cold_wave.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -443,6 +466,7 @@ font-size:13px;
 <h3 id="sec_41"><b>第九章 与其他手册联动</b></h3><br><h4 id="sec_42">寒潮 → 天气学（synoptic.txt）</h4><li>寒潮是天气学"锋面+气旋+环流"的综合应用：冷锋结构、锋生函数、蒙古高压、东亚大槽是核心。</li><li>一次寒潮过程 = 天气图分析的完整训练场（高空槽脊→地面锋面→要素突变→天气演变）。</li><h4 id="sec_43">寒潮 → 数值预报（nwp.txt）</h4><li>NWP是寒潮落区与强度预报的核心工具，降温场、2m温度、10m风、850hPa温度是指导产品。</li><li>集合预报量化寒潮不确定性，是预警决策的重要依据。</li><h4 id="sec_44">寒潮 → 强对流（severe_convection.txt）</h4><li>寒潮冷锋与暖湿气流交汇时（如春季、初冬），可激发强对流（雷暴大风、冰雹、短时强降水）。</li><li>冷锋后干冷空气叠加热力不稳定，是"锋后强对流"的天气学背景。</li><h4 id="sec_45">寒潮 → 台风（typhoon_wiki.txt）</h4><li>秋季冷空气南下与台风环流相互作用（冷空气灌入台风外围），可改变台风路径、增强风雨（"台风+冷空气"复合型灾害）。</li><li>寒潮与台风罕见但极端的"冷暖碰撞"案例值得关注。</li><h4 id="sec_46">寒潮 → 气候学（climate_science.txt）</h4><li>寒潮频次/强度的年际（ENSO、AO）与年代际（东亚冬季风）变化，是气候变率的重要组成。</li><li>全球变暖背景下"极端低温减弱但偶发"的特征，是气候变化与极端事件归因的典型议题。</li><h4 id="sec_47">寒潮 → 云降水物理（cloud_physics.txt）</h4><li>寒潮降水相态（雪、雨夹雪、冻雨）取决于层结温度廓线，是微物理与热力学结合的实例。</li><li>冰相过程（冰晶-过冷水-雪)在寒潮降雪与冻雨形成中至关重要。</li>
 <h3 id="sec_48"><b>第十章 常见误区与判读要点</b></h3><br><h4 id="sec_49">常见误区</h4><li>误区1：冬天冷=寒潮。单站偏冷、持续低温不等于寒潮；必须达到国标降温阶梯（8/10/12℃）+ 低温阈值（≤4℃）。</li><li>误区2：寒潮=下大雪。寒潮核心是"降温+大风"，降雪是伴随现象；强寒潮可仅带来大风剧烈降温而无降水（干冷型）。</li><li>误区3：寒潮越强降温越猛。降温幅度还取决于前期基础温度——暖脊背景下的"暖后寒潮"降温更剧烈（如3月寒潮）。</li><li>误区4：全球变暖=不会有寒潮。变暖使极端低温事件总体减弱，但偶发型极端寒潮仍可出现，且社会脆弱性上升。</li><li>误区5：寒潮都从北方来。冷空气路径分西北/北方/西方/东北四路，东北路径（倒灌）常造成华北东北持续低温。</li><li>误区6：寒潮预警级别越高越冷。预警级别综合降温幅度与提前量，红色预警未必比橙色"绝对更冷"，但致灾风险更高。</li><li>误区7：寒潮结束=回暖。冷锋过境后常受冷高压控制、辐射冷却，过程最低气温多出现在"雪后寒"的晴朗清晨，回暖滞后1-2天。</li><h4 id="sec_50">判读要点（爱好者实战）</h4><li>看环流：500hPa乌拉尔山阻塞+东亚大槽加深，是强寒潮的先兆信号（提前3-5天）。</li><li>看冷高压：蒙古高压中心气压≥1040hPa、3h正变压中心，反映爆发强度。</li><li>看冷平流：850hPa温度、24h变温场，定量判断降温幅度与落区。</li><li>看相态：850/925hPa温度廓线+近地面逆温，判断雨/雪/雨夹雪/冻雨分界。</li><li>看遥相关：AO/NAO负相位、拉尼娜背景，提示该冬季冷空气活跃、寒潮偏多。</li><li>看模式与集合：NWP降温场+集合离散度，既看最可能结果也看极端成员。</li><li>看服务落区：预警发布后关注农业、能源、交通、健康的差异化风险提示。</li>
 <h3 id="sec_51"><b>第十一章 参考规范与观测资料</b></h3><br><h4 id="sec_52">参考规范与经典教材</h4><li><span style="color:#1d4ed8">GB/T 20484-2017 冷空气等级</span></li><li><span style="color:#1d4ed8">QX/T 灾害性天气预警信号发布规范（寒潮）</span></li><li><span style="color:#1d4ed8">中国气象局寒潮监测预报业务规范</span></li><li><span style="color:#1d4ed8">IPCC AR6 气候变化与极端事件（寒潮/低温）</span></li><li><span style="color:#1d4ed8">陶诗言等《中国寒潮天气研究》</span></li><li><span style="color:#1d4ed8">丁一汇《高等天气学》锋面与寒潮章节</span></li><h4 id="sec_53">常用观测与再分析资料</h4><li>地面：国家气象站网、自动站（气温/风/气压/降水）</li><li>高空：探空廓线（850/700/500hPa温度、风）</li><li>卫星：FY-4A/B、Himawari-8/9（冷锋云系、云顶温度）</li><li>再分析：ERA5、NCEP/NCAR Reanalysis、CRA（CMA Reanalysis）</li><li>海冰/积雪：NSIDC、AMSR-E（被动微波遥感）</li><li>环流指数：AO/NAO、EAWM、乌拉尔山指数、西伯利亚高压指数（NOAA CPC、JMA、CMA）</li><li>数值预报：ECMWF、GFS、CMA-GFS、CMA 集合预报（EPS）</li><br><br></div>
+<div class="article-nav"><a href="./meteorology_collection.html"><span class="an-label">上一篇</span><span class="an-title">气象专题合集</span></a><a class="an-next" href="./meteo_data_handbook.html"><span class="an-label">下一篇</span><span class="an-title">气象数据获取与预报产品解读手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./aviation_meteorology.html">航空气象手册</a><a href="./rain.html">降水原理专题</a><a href="./radar.html">天气雷达手册</a></div></div>
 </div>
 </div>
 
@@ -495,6 +519,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -545,10 +606,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -719,6 +777,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];

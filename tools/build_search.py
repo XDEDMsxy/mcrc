@@ -46,12 +46,27 @@ def parse_list(path: Path):
     return items
 
 
+META_LINE = re.compile(
+    r"^(编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿|发布|更新|修改|修订|"
+    r"研究时段|研究时间|数据支撑|文档归属|项目归属|所属|版本号|标准编号|版本|编号|"
+    r"发布日期|发布时间|更新时间|修改时间|最后更新)[：:]"
+)
+
+
+META_INLINE = re.compile(
+    r"(?:编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿)[：:]\s*[\u4e00-\u9fa5]{1,4}\s*"
+    r"|(?:发布日期|发布时间|更新时间|修改时间|最后更新)[：:]\s*20\d{2}年\d{1,2}月\d{1,2}日\s*"
+)
+
+
 def clean_text(raw: str) -> str:
-    """把自定义标记洗成可检索的纯文本。"""
+    """把自定义标记洗成可检索的纯文本（顺手剔掉编辑/审核/发布日期这类抬头）。"""
     out = []
     for line in raw.splitlines():
         s = line.strip()
         if not s:
+            continue
+        if len(s) < 90 and META_LINE.match(s):
             continue
         s = re.sub(r"^//(.+)//$", r"\1", s)              # //一级标题//
         s = re.sub(r"^===(.+?)===$", r"\1", s)           # ===小标题===
@@ -61,6 +76,11 @@ def clean_text(raw: str) -> str:
         s = re.sub(r"\[\[([^\]]+)\]\]\([^)]*\)", r"\1", s)     # [[文本]](链接)
         s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
         s = re.sub(r"\(([^()]+?),(?:https?://|/)[^()\s]*\)", r"\1", s)  # (文本,链接)
+        s = META_INLINE.sub("", s).strip()
+        s = re.sub(r"={2,}", "", s).strip()
+        s = s.lstrip("？?？、，,") if s[:1] in "？?，," else s
+        if not s:
+            continue
         out.append(s)
     return "".join(out)
 

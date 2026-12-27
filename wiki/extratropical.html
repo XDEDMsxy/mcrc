@@ -12,6 +12,14 @@
 <meta property="og:site_name" content="MCRC脉创气象研究基地">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://mcrc.de5.net/wiki/extratropical.html">
+<meta property="og:image" content="https://mcrc.de5.net/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcrc.de5.net/og-cover.png">
+<link rel="alternate" type="application/rss+xml" title="MCRC脉创气象研究基地" href="/feed.xml">
+<link rel="apple-touch-icon" href="/mcrc.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"第一章 温带天气系统概述","description":"斜压性与温带天气斜压性：中纬度冷暖空气密集交汇，等压面与等温面不平行，存在斜压不稳定，是温带天气系统发展的能量来源。斜压能量转换：有效位能（冷暖对比）转换为动能（风场），驱动气旋发展与锋面活动。与正压对比：热带气旋依赖暖心潜热、海温燃料，属","url":"https://mcrc.de5.net/wiki/extratropical.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"},"publisher":{"@type":"Organization","name":"MCRC脉创气象研究基地","url":"https://mcrc.de5.net/"}}
 </script>
@@ -358,6 +366,21 @@ font-size:13px;
 .footer-links{font-size:12px;gap:8px;}
 }
 
+/* article-extras */
+.wiki-figure img{display:block;max-width:100%;height:auto;border-radius:var(--r);}
+.wiki-figure picture{display:block;}
+.article-nav{display:flex;gap:12px;margin:30px 0 6px;flex-wrap:wrap;}
+.article-nav a{flex:1;min-width:220px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--card-bg);text-decoration:none;transition:border-color var(--t-fast),box-shadow var(--t-fast);}
+.article-nav a:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);}
+.article-nav .an-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:4px;}
+.article-nav .an-title{font-size:14px;color:var(--title);font-weight:600;line-height:1.5;}
+.article-nav .an-next{text-align:right;}
+.related-block{margin:26px 0 6px;border-top:1px solid var(--line-light);padding-top:18px;}
+.related-title{font-size:15px;font-weight:700;color:var(--title);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.related-title::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px;}
+.related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
+.related-list a:hover{border-color:var(--brand);color:var(--brand);}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -439,6 +462,7 @@ font-size:13px;
 <h3 id="sec_17"><b>第五章 锋生与温带天气诊断（爱好者进阶）</b></h3><br><br><h4 id="sec_18">锋生函数（Frontogenesis）概念</h4><li>定义：描述锋面强度随时间变化的量，正值表示锋面加强（锋生），负值表示锋面减弱（锋消）。</li><li>公式：锋生函数 F = (1/|∇θ|) * d(|∇θ|)/dt，其中 θ 为位温，|∇θ| 为位温梯度（锋面强度指标）。</li><li>判读：模式输出的锋生函数大值区，对应锋面增强、天气活跃区，常伴随强降水与大风；锋生函数与低空急流、高空急流耦合时，锋面发展更剧烈。</li><li>锋生机制：</li><li>水平变形场：风场拉伸作用，使等温线密集，锋面加强。</li><li>非绝热加热：潜热释放（如锋面降水）加热暖空气，增强温度梯度。</li><li>涡度平流：正涡度平流促进上升运动，增强锋面斜压性。</li><br><h4 id="sec_19">温度平流与涡度平流</h4><li>暖平流<span style="color:#ef4444">暖平流</span>：暖空气向冷区输送，有利上升运动与锋面发展；暖平流中心对应地面气旋发展、锋面增强。</li><li>判读：850hPa/700hPa 温度脊（暖平流）位于地面锋面附近，促进锋生；暖平流随高度增强（热成风），有利气旋发展。</li><li>冷平流<span style="color:#3b82f6">冷平流</span>：冷空气向暖区输送，有利下沉与天气转晴，也是冷锋推进的动力；冷平流中心对应地面反气旋发展、锋面减弱。</li><li>判读：850hPa/700hPa 温度槽（冷平流）位于地面锋面附近，促进冷锋南下；冷平流随高度增强，有利气旋衰亡。</li><li>正涡度平流：有利地面减压、气旋发展；正涡度平流中心位于地面气旋上空，促进气旋加深。</li><li>判读：500hPa 正涡度平流区（如槽前）对应地面气旋发展；正涡度平流随高度增强，有利气旋快速发展。</li><li>负涡度平流：有利地面加压、反气旋发展；负涡度平流中心位于地面反气旋上空，促进反气旋加强。</li><li>判读：500hPa 负涡度平流区（如脊前）对应地面反气旋发展；负涡度平流随高度增强，有利反气旋稳定维持。</li><br><h4 id="sec_20">温带系统判读逻辑链（实战）</h4>1. 环境场：“500hPa 西风槽东移，槽前有强暖平流，地面冷锋南下，低空急流 850hPa≥12m/s，PW&gt;50mm。”<br>   → 逻辑：槽前上升+暖输送+冷锋抬升+低空急流水汽→温带气旋发展/锋面降水增强。结论：大范围降水+大风，关注冷锋过境时段与雷达线状回波。<br>2. 卫星/雷达：“云系呈逗号状，云尾对应冷锋线状回波，TBB&lt;-50℃中心通过 LLCC 附近，锋面云带宽度&gt;300km。”<br>   → 逻辑：逗号云=典型温带气旋/发展槽；线状强回波=冷锋降水带；TBB 低值=强对流/深厚云系。结论：温带气旋发展，锋面天气活跃，关注锢囚锋形成与强降水落区。<br>3. 模式产品：“PW&gt;60mm，0-6km 风切变&gt;20kt，锋生函数大值区与地面锋面重合，500hPa 正涡度平流中心位于地面气旋上空。”<br>   → 逻辑：水汽足+风切变强+锋生活跃+涡度平流促进发展→锋面天气强烈。结论：温带锋面暴雨+雷暴大风复合风险，关注急流轴位置与急流分支/汇合。<br><br><h4 id="sec_21">常见误区总结</h4><li>误区1：温带气旋=台风。二者成因、结构、能量来源完全不同，不可混用“眼”“暖心”等概念；温带气旋是斜压系统，台风是正压/暖心系统。</li><li>误区2：槽=一定降水。槽本身只代表上升运动趋势，是否降水还取决于水汽、抬升触发与锋面配合；干槽（无暖湿空气）仅导致多云，无降水。</li><li>误区3：冷锋过境=降水结束。冷锋过境过程中常是降水最强时段；冷锋后冷空气控制才转晴，锋后可能残留层状云。</li><li>误区4：静止锋=天气稳定。静止锋少动恰是造成持续性降水/连阴雨的原因，天气并不“稳定”；静止锋附近切变线与低空急流配合，暴雨风险高。</li><li>误区5：锢囚锋=系统消亡。成熟温带气旋锢囚后，仍可维持强风与广泛降水，直至斜压能量耗尽；锢囚锋阶段降水范围最广。</li><li>误区6：急流=强降水。急流本身不直接导致降水，但急流轴附近强辐散有利上升运动；急流需与锋面、低空急流、水汽输送配合，才能产生强降水。</li><li>误区7：温带系统=无强对流。强温带气旋（如炸弹气旋）冷锋附近可触发强对流，伴雷暴、大风、冰雹；温带气旋与强对流可共生。</li><br>
 <h3 id="sec_22"><b>第六章 温带天气系统与东亚气候</b></h3><br><br><h4 id="sec_23">东亚季风与温带天气</h4><li>东亚季风：冬季风（西北风，干冷）与夏季风（东南风，暖湿）交替，控制东亚天气。</li><li>冬季：冷空气频繁南下，温带气旋活跃于日本海、东海，带来大风、降温、暴雪。</li><li>夏季：暖湿气流北进，锋面停滞于江淮流域（梅雨），温带气旋带来暴雨；副高北抬后，雨带移至华北、东北。</li><li>梅雨锋：东亚特有的静止锋，6-7 月停滞于江淮流域，带来持续性暴雨；梅雨锋结构复杂，伴低空急流、锋生、涡度平流。</li><li>寒潮：强冷空气大范围南下，伴随温带气旋发展、冷锋过境，造成剧烈降温、大风、雨雪；寒潮路径受西风槽脊、地形影响。</li><br><h4 id="sec_24">东亚典型温带天气系统</h4><li>蒙古气旋：春季生成于蒙古高原，快速东移，带来大风、沙尘、降温；蒙古气旋是东亚春季沙尘天气的主要系统。</li><li>东北低涡：夏季生成于东北地区，维持时间长，带来持续性低温、阴雨、暴雨；东北低涡是东北夏季低温冷害与暴雨的成因之一。</li><li>江淮气旋：春季至初夏生成于江淮流域，东移入海，带来暴雨、大风；江淮气旋是梅雨期暴雨的重要系统。</li><li>黄河气旋：夏季生成于黄河流域，东移入海，带来暴雨、大风；黄河气旋是华北、东北夏季暴雨的系统之一。</li><li>西南低涡：生成于西南地区（如四川盆地），东移发展，带来暴雨；西南低涡是长江流域暴雨的重要系统，有“西南低涡东移，暴雨伴随”之说。</li><br><h4 id="sec_25">温带天气系统年际变化</h4><li>厄尔尼诺/拉尼娜：赤道中东太平洋海温异常，影响东亚季风与温带天气系统活动。</li><li>厄尔尼诺年：冬季风偏弱，寒潮减少；夏季风偏弱，雨带偏南，江淮流域降水偏多，华北降水偏少。</li><li>拉尼娜年：冬季风偏强，寒潮频繁；夏季风偏强，雨带偏北，华北降水偏多，江淮流域降水偏少。</li><li>北极涛动（AO）：北极地区气压异常，影响中纬度西风急流与温带气旋路径。</li><li>正AO：急流偏北、偏强，温带气旋路径偏北，东亚冬季偏暖。</li><li>负AO：急流偏南、偏弱，温带气旋路径偏南，东亚冬季偏冷，寒潮频繁。</li><li>太平洋年代际振荡（PDO）：北太平洋海温年代际异常，影响东亚气候与温带天气系统长期变化。</li><br>
 <h3 id="sec_26"><b>第七章 参考规范与观测资料</b></h3><br><br><h4 id="sec_27">参考规范来源</h4><li><span style="color:#1d4ed8">QX/T 116-2010 温带气旋监测预报业务规范</span></li><li><span style="color:#1d4ed8">QX/T 396-2017 强对流天气监测预报业务规范</span></li><li><span style="color:#1d4ed8">中国气象局中纬度天气分析业务规范</span></li><li><span style="color:#1d4ed8">WMO 温带气旋客观分析规范</span></li><li><span style="color:#1d4ed8">WMO 高空天气图分析手册</span></li><li><span style="color:#1d4ed8">中国气象局梅雨监测业务规范</span></li><li><span style="color:#1d4ed8">中国气象局寒潮监测业务规范</span></li><br><h4 id="sec_28">常用观测资料来源</h4><li>地面天气图：自动气象站、人工观测站、船舶报、飞机报</li><li>高空天气图：探空站、无线电探空仪、卫星反演</li><li>卫星云图：FY-4A/B 可见光、红外、水汽通道；Himawari-8/9；GOES 系列</li><li>雷达：反射率因子(dBZ)、差分反射率(ZDR)、相关系数(CC)、径向速度、VIL、ET</li><li>数值模式：ECMWF、GFS、CMA-GFS、CMA-MESO、JMA GSM、WRF 输出</li><li>再分析资料：ERA5、NCEP/NCAR Reanalysis、CMA Reanalysis</li><li>气候资料：中国气象数据网、NOAA Climate Data、WMO 气候年报</li><br><br></div>
+<div class="article-nav"><a href="./nwp.html"><span class="an-label">上一篇</span><span class="an-title">数值预报与预报产品手册</span></a><a class="an-next" href="./dynamic_meteorology.html"><span class="an-label">下一篇</span><span class="an-title">动力气象学手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./radar.html">天气雷达手册</a><a href="./synoptic.html">天气学原理手册</a><a href="./space_weather.html">空间天气学手册</a></div></div>
 </div>
 </div>
 
@@ -491,6 +515,43 @@ const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const regex = new RegExp(escaped + '(?![^<]*>)', 'gi');
 return html.replace(regex, m => `<mark class="search-highlight">${m}</mark>`);
 }
+let photoSizesJson = null;
+async function ensurePhotoSizes(){
+if(photoSizesJson) return;
+try{
+const ac = new AbortController();
+const t = setTimeout(()=>ac.abort(), 4000);
+const res = await fetch("/photo-sizes.json", {signal: ac.signal, cache: "force-cache"});
+clearTimeout(t);
+if(res.ok) photoSizesJson = await res.json();
+}catch(e){}
+}
+function currentSection(){
+try{
+if(typeof __SECTION === "string" && __SECTION) return __SECTION;
+const seg = location.pathname.split("/").filter(Boolean);
+return seg.length > 1 ? seg[0] : "";
+}catch(e){ return ""; }
+}
+function photoDims(fname){
+try{
+const m = (typeof __PHOTO_SIZES !== "undefined") ? __PHOTO_SIZES : photoSizesJson;
+if(!m) return null;
+const v = m[currentSection() + "/photo/" + fname];
+return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
+}catch(e){ return null; }
+}
+function renderPhoto(fname, caption){
+const rel = escapeHtml(fname);
+const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
+const dim = photoDims(fname);
+const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
+const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+return `<figure class="wiki-figure"><picture>`
++ `<source srcset="./photo/${webp}" type="image/webp">`
++ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `</picture>${cap}</figure>`;
+}
 function parseRawText(text){
 const sections = [];
 const lines = text.replace(/\r/g,"\n").split("\n");
@@ -541,10 +602,7 @@ fname = inner;
 }
 fname = fname.replace(/&/g,"&amp;").replace(/["“”]/g,"").trim();
 if(/\.(?:jpg|jpeg|png|gif|webp|svg)$/i.test(fname)){
-currentHtml += `<figure class="wiki-figure">`
-+   `<img src="./photo/${escapeHtml(fname)}" alt="${escapeHtml(fname)}">`
-+   (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "")
-+ `</figure>`;
+currentHtml += renderPhoto(fname, caption);
 brCount=0;
 continue;
 }
@@ -715,6 +773,7 @@ out += `<p><a style="cursor:pointer" onclick="showSection('${h.id}')">${highligh
 box.innerHTML = out;
 }
 async function loadDocument(fileId){
+await ensurePhotoSizes();
 const contentBox = document.getElementById("contentBox");
 if(docCache[fileId]){
 const raw = docCache[fileId];
