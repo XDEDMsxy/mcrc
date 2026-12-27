@@ -1,93 +1,158 @@
-# mcrc
+# MCRC 脉创气象研究基地
 
+> 气象爱好者自发搭建的开源科普门户 —— 纯文本驱动的气象知识库。
 
+站点地址：<https://mcrc.de5.net/> ｜ 台风存档：<https://mcrc-fy.de5.net/>
 
-## Getting started
+本站不是气象机构，也不发布任何官方预报。所有内容由爱好者整理、撰写与校对，仅供学习交流。
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 这是什么
 
-## Add your files
+MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱好者的科普知识库，收录台风档案、气候与环流分析、厄尔尼诺/拉尼娜事件复盘、气象基础知识与项目公告。
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+技术上它刻意做得很"旧"：
+
+- **纯静态**：只有 HTML + CSS + 原生 JavaScript，没有框架、没有构建步骤、没有数据库，克隆下来起个静态服务器就能看。
+- **内容与载体分离**：所有知识正文以 UTF-8 纯文本（`.txt`）保存，网页只是渲染器。网页哪天报废了，`.txt` 拿出来照样能读，也能重写渲染器复原整个站点。
+- **可长期存续**：目标是把资料以最不容易损坏的形式留给下一个十年，而不是追逐新技术。
+
+## 目录结构
 
 ```
-cd existing_repo
-git remote add origin https://jihulab.com/SXY2012/mcrc.git
-git branch -M main
-git push -uf origin main
+.
+├── index.html              # 首页（导航、最新文章、关于、友链）
+├── article.html            # 通用文章详情页模板（?file=<id>）
+├── 404.html                # 404 页面
+├── list.txt                # 首页栏目索引
+├── favicon.svg             # 站点图标
+├── mcrc.png                # 分享 / 占位图
+├── photo/                  # 站点级图片
+│
+├── article/                # 文章（时评、气候解读）
+├── wiki/                   # MCRC 知识库（基础知识、专题科普）
+├── research/               # 气象研究文档（已停更）
+├── last-year-climate/      # 历年大尺度天气分析总结
+├── lasttyphoon/            # 历年台风汇总（1980 至今）
+├── ElNino/                 # 厄尔尼诺事件档案（1950 至今）
+├── LaNina/                 # 拉尼娜事件档案（1950 至今）
+├── announcement/           # 站点公告
+├── mcrc-fy/                # 台风路径 / 云图外部存档的跳转页
+│
+├── robots.txt              # 搜索引擎抓取规则
+├── sitemap.xml             # 站点地图
+└── tools/gen_sitemap.py    # 站点地图生成脚本
 ```
 
-## Integrate with your tools
+每个内容栏目的结构都是一致的：
 
-* [Set up project integrations](https://jihulab.com/SXY2012/mcrc/-/settings/integrations)
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 栏目列表页，读取 `list.txt` 渲染目录 |
+| `article.html` | 详情页模板，通过 `?file=<id>` 定位正文 |
+| `list.txt` | 栏目目录，一行一篇：`("标题","article.html?file=<id>")` |
+| `txt/<id>.txt` | 正文源文件 |
+| `photo/` | 该栏目的配图（可选） |
 
-## Collaborate with your team
+## 内容规模
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| 栏目 | 篇数 |
+| --- | --- |
+| 文章 | 13 |
+| MCRC 知识库 | 27 |
+| 气象研究文档 | 10 |
+| 历年台风汇总 | 46 |
+| 历年大尺度天气分析 | 46 |
+| 厄尔尼诺档案 | 22 |
+| 拉尼娜档案 | 17 |
+| 公告 | 7 |
+| **合计** | **188** |
 
-## Test and Deploy
+## 文本语法
 
-Use the built-in continuous integration in GitLab.
+正文是一套极小、已冻结的自定义标记，渲染器只需认得这几条规则：
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+```
+//文章标题//                    一级标题（行首）
+===小节标题===                 二级标题
+===小节标题,右对齐===           可选对齐方式
+普通段落，直接写。
+- 列表项
+(需要强调的文字,#b91c1c)        行内着色，颜色用十六进制
+"文件名.png,图片说明"           插入图片
+```
 
-***
+约定：`txt/` 内文件一律 UTF-8 编码；一行一段；`.txt` 里不写 HTML。
 
-# Editing this README
+## 本地预览
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+纯静态，不需要任何依赖：
 
-## Suggestions for a good README
+```bash
+git clone https://jihulab.com/SXY2012/mcrc.git
+cd mcrc
+python3 -m http.server 8000
+# 打开 http://localhost:8000
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+> 直接双击 `index.html` 也能看，但页面用 `fetch` 读取 `txt/` 和 `list.txt`，部分浏览器会拦截本地文件请求，建议用上面的方式启动。
 
-## Name
-Choose a self-explaining name for your project.
+## 新增一篇内容
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+以「文章」栏目为例：
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1. 在 `article/txt/` 下新建 `2026010101.txt`（建议按 `YYYYMMDD+序号` 命名），用上面的语法写正文；
+2. 在 `article/list.txt` **顶部**插入一行：`("文章标题","article.html?file=2026010101")`；
+3. 需要配图就放进 `article/photo/`，正文里用 `"文件名.png,说明"` 引用；
+4. 本地预览确认排版无误；
+5. 重新生成站点地图（见下），提交并推送。
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+其它栏目同理，把 `article/` 换成对应目录即可。
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 部署
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+站点以纯静态方式托管在 EdgeOne，源站即本仓库：
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- 构建命令：**无需构建**（构建产物就是仓库根目录）
+- 站点根目录：`/`
+- 主域名：`https://mcrc.de5.net/`；台风存档子站：`https://mcrc-fy.de5.net/`
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+推送到 `main` 分支后，按 EdgeOne 的部署流程更新即可。
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## SEO 相关文件
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- `robots.txt`：允许全站抓取，屏蔽 `txt/` 原始文本目录（避免正文被当作重复内容单独收录），并声明站点地图位置。
+- `sitemap.xml`：包含首页、8 个栏目页与全部文章详情页，共 197 条 URL。
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+新增或删除文章后，重新生成站点地图：
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+python3 tools/gen_sitemap.py
+```
 
-## License
-For open source projects, say how it is licensed.
+脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时改脚本顶部的 `BASE_URL` 即可。
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 参与贡献
+
+欢迎指正内容错误、补充资料或改进渲染器。提交前请确认：
+
+- 事实与数据有出处，涉及时效性的内容注明时间；
+- 不发布预报、预警结论，不替代官方机构信息；
+- 保持纯文本 + 冻结语法的约束，不引入构建工具与外部依赖。
+
+## 联系
+
+- 邮箱：mcrcmeteo@outlook.com
+- QQ 交流群：1057351686
+- 项目主页：<https://mcrc.de5.net/>
+
+## 免责声明
+
+本站为气象爱好者科普项目，不属于任何官方气象机构。站内所有内容仅供学习交流，不构成任何气象预报、灾害预警或出行建议；涉及防灾、出行等决策，请以国家气象部门（如中央气象台）及当地官方机构发布的权威信息为准。
+
+## 使用与转载
+
+- 站内图文版权归 MCRC 脉创气象研究基地及原作者所有，非商业转载请注明来源（MCRC 脉创气象研究基地 + 原文链接）；
+- 站点代码（HTML / CSS / JS 与渲染逻辑）可自由参考、复用；
+- 商业用途、批量抓取或整站镜像请先联系作者获得授权。

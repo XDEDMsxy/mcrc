@@ -1,0 +1,12 @@
+# MCRC 脉创气象研究基地 https://mcrc.de5.net/
+# 全站可抓取；仅屏蔽纯文本源目录，避免正文以 txt 形式被重复收录。
+
+User-agent: *
+Allow: /
+Disallow: /txt/
+Disallow: /*/txt/
+
+# 抓取频率（对不遵守 crawl-delay 的引擎无效，仅作礼貌提示）
+Crawl-delay: 1
+
+Sitemap: https://mcrc.de5.net/sitemap.xml
