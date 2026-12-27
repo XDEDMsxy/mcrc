@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e4f9c">
+<meta name="description" content="页面走丢了｜MCRC脉创气象研究基地：你访问的页面可能已移动或不存在，可返回首页或前往气象知识库、历年气候台风等栏目。">
+<meta name="robots" content="noindex,follow">
+<title>页面走丢了（404）｜MCRC脉创气象研究基地</title>
+<style>
+:root{
+--brand:#1667c4;
+--brand-dark:#0e4f9c;
+--brand-deep:#0a3c78;
+--brand-soft:#eaf2fc;
+--bg:#ffffff;
+--page-bg:#f4f6f9;
+--text:#333333;
+--text-2:#666666;
+--text-3:#999999;
+--title:#1f2d3d;
+--line:#e3e8ef;
+--line-light:#eef1f5;
+--card-bg:#ffffff;
+--warn-bg:#fff6f3;
+--warn-border:#ffd9cf;
+--warn-text:#c0341a;
+--error:#c0341a;
+--r:4px;
+--shadow-sm:0 1px 2px rgba(31,45,61,.06);
+--shadow-md:0 4px 14px rgba(31,45,61,.10);
+--content-font-size:14px;
+--ease:cubic-bezier(0.2,0.8,0.2,1);
+--t-fast:0.15s var(--ease);
+--t-base:0.22s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+min-height:100vh;
+background:var(--page-bg);
+color:var(--text);
+font-family:"Microsoft YaHei",system-ui,-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+font-size:var(--content-font-size);
+line-height:1.75;
+-webkit-font-smoothing:antialiased;
+display:flex;flex-direction:column;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;transition:color var(--t-fast);}
+a:hover{color:var(--brand-dark);}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+.top-bar{
+background:var(--brand-dark);
+font-size:12px;line-height:1;
+color:rgba(255,255,255,.72);
+}
+.top-bar-inner{
+height:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.top-links a{color:rgba(255,255,255,.85);font-size:12px;}
+.top-links a:hover{color:#fff;text-decoration:underline;}
+.top-links .sep{color:rgba(255,255,255,.35);}
+.top-meta{color:rgba(255,255,255,.65);white-space:nowrap;}
+
+.site-header{background:var(--bg);border-bottom:1px solid var(--line);}
+.header-inner{
+min-height:74px;
+display:flex;align-items:center;gap:16px;
+padding-top:12px;padding-bottom:12px;
+}
+.site-logo-link{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+width:44px;height:44px;border-radius:var(--r);
+object-fit:contain;flex:none;
+}
+.logo-txt{display:flex;flex-direction:column;line-height:1.25;}
+.logo-cn{font-size:20px;font-weight:700;color:var(--title);letter-spacing:.5px;white-space:nowrap;}
+.logo-cn .accent{color:var(--brand);}
+.logo-en{
+font-size:11px;color:var(--text-3);letter-spacing:.6px;
+text-transform:uppercase;white-space:nowrap;
+}
+.header-slogan{
+margin-left:auto;font-size:13px;color:var(--text-2);
+border-left:1px solid var(--line);padding-left:16px;
+}
+
+.main-nav{
+background:var(--brand);
+box-shadow:0 2px 6px rgba(14,79,156,.18);
+position:sticky;top:0;z-index:50;
+}
+.nav-inner{
+display:flex;align-items:stretch;flex-wrap:nowrap;
+overflow-x:auto;-webkit-overflow-scrolling:touch;
+scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;white-space:nowrap;}
+.nav-inner > a{
+position:relative;
+padding:0 26px;height:44px;
+display:flex;align-items:center;
+font-size:15px;font-weight:600;color:#fff;letter-spacing:.5px;
+transition:background var(--t-fast);
+}
+.nav-inner > a:hover{background:var(--brand-dark);color:#fff;}
+.nav-inner > a.active{background:var(--brand-dark);}
+.nav-inner > a.active::after{
+content:"";position:absolute;left:26px;right:26px;bottom:0;height:3px;background:#fff;
+}
+
+/* ===== 404 主体 ===== */
+.error-main{
+flex:1 1 auto;
+padding:40px 0 20px;
+}
+.error-hero{
+background:linear-gradient(120deg,var(--brand) 0%,var(--brand-dark) 62%,var(--brand-deep) 100%);
+color:#fff;border-radius:var(--r);
+padding:44px 24px 40px;
+text-align:center;
+box-shadow:var(--shadow-md);
+}
+.error-code{
+font-size:clamp(72px,14vw,120px);
+font-weight:800;line-height:1;letter-spacing:2px;
+color:#fff;opacity:.95;
+text-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.error-tag{
+display:inline-flex;align-items:center;gap:7px;
+padding:4px 12px;border-radius:999px;
+background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.28);
+font-size:12.5px;font-weight:600;color:#fff;
+margin:18px 0 14px;
+}
+.error-tag .dot{width:6px;height:6px;border-radius:50%;background:#fff;}
+.error-hero h1{
+font-size:clamp(20px,3vw,26px);
+font-weight:700;letter-spacing:.5px;line-height:1.35;
+color:#fff;margin-bottom:10px;
+}
+.error-hero p{
+font-size:14px;line-height:1.9;color:rgba(255,255,255,.9);
+max-width:560px;margin:0 auto;
+}
+.error-actions{
+display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+margin-top:24px;
+}
+.btn{
+display:inline-flex;align-items:center;gap:7px;
+padding:10px 20px;border-radius:var(--r);
+font-size:14px;font-weight:600;letter-spacing:.3px;
+transition:background var(--t-fast),color var(--t-fast),transform var(--t-fast);
+}
+.btn svg{width:15px;height:15px;}
+.btn-primary{background:#fff;color:var(--brand-dark);}
+.btn-primary:hover{background:#eef4fb;color:var(--brand-deep);}
+.btn-ghost{
+background:rgba(255,255,255,.12);color:#fff;
+border:1px solid rgba(255,255,255,.4);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;}
+
+.sec-head{
+display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:30px 0 14px;
+}
+.sec-title{
+display:flex;align-items:center;gap:10px;
+font-size:18px;font-weight:700;color:var(--title);letter-spacing:.5px;
+}
+.sec-title .bar{width:4px;height:18px;background:var(--brand);border-radius:2px;display:inline-block;}
+.sec-title .sub{font-size:12px;font-weight:400;color:var(--text-3);letter-spacing:.4px;}
+
+.card-grid{
+padding-bottom:20px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:14px;
+}
+.card{
+background:var(--card-bg);
+border:1px solid var(--line);
+border-top:2px solid transparent;
+border-radius:var(--r);
+padding:16px 18px 18px;
+box-shadow:var(--shadow-sm);
+transition:border-color var(--t-base),box-shadow var(--t-base),transform var(--t-base);
+display:flex;align-items:center;gap:12px;
+}
+.card:hover{
+border-color:var(--line);
+border-top-color:var(--brand);
+box-shadow:var(--shadow-md);
+transform:translateY(-2px);
+}
+.card-icon{
+width:36px;height:36px;border-radius:var(--r);
+background:var(--brand-soft);color:var(--brand);
+display:flex;align-items:center;justify-content:center;
+flex:none;
+}
+.card-icon svg{width:18px;height:18px;}
+.card-txt h3{font-size:15px;font-weight:700;color:var(--title);margin-bottom:3px;line-height:1.4;}
+.card-txt h3 a{color:inherit;}
+.card-txt h3 a:hover{color:var(--brand);}
+.card-txt p{font-size:12.5px;line-height:1.7;color:var(--text-3);}
+
+.hero-warn{
+background:var(--warn-bg);
+border:1px solid var(--warn-border);
+border-left:4px solid var(--warn-text);
+border-radius:var(--r);
+padding:12px 16px;
+color:var(--warn-text);
+font-size:13px;line-height:1.75;
+display:flex;align-items:flex-start;gap:10px;
+box-shadow:var(--shadow-sm);
+margin:8px 0 30px;
+}
+.hero-warn .warn-icon{font-size:15px;line-height:1.6;flex:none;}
+
+.reveal{opacity:0;transform:translateY(12px);transition:opacity 0.5s var(--ease),transform 0.5s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+
+footer{background:var(--brand-deep);color:rgba(255,255,255,.72);margin-top:auto;}
+.footer-inner{padding:26px 20px 30px;text-align:center;}
+.footer-links{
+display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+padding-bottom:14px;margin-bottom:14px;
+border-bottom:1px solid rgba(255,255,255,.14);
+font-size:13px;
+}
+.footer-links a{color:rgba(255,255,255,.82);}
+.footer-links a:hover{color:#fff;text-decoration:underline;}
+.footer-links .sep{color:rgba(255,255,255,.3);}
+.footer-copy{font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.62);}
+
+@media (max-width:900px){
+.header-slogan{display:none;}
+}
+@media (max-width:768px){
+.top-bar-inner{height:auto;padding:8px 0;flex-direction:column;align-items:flex-start;gap:6px;}
+.top-meta{font-size:11.5px;}
+.header-inner{min-height:auto;gap:10px;}
+.logo-mark{width:38px;height:38px;}
+.logo-cn{font-size:17px;}
+.logo-en{font-size:10px;}
+.nav-inner > a{padding:0 16px;height:42px;font-size:14px;flex:none;justify-content:center;}
+.nav-inner > a.active::after{left:16px;right:16px;}
+.card-grid{grid-template-columns:1fr;}
+}
+@media (max-width:600px){
+.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));}
+.top-bar-inner{gap:6px;}
+.top-links{gap:6px;}
+.top-links a{font-size:11.5px;}
+.top-links .sep{font-size:11px;}
+.site-logo-link{gap:9px;min-width:0;}
+.logo-txt{min-width:0;}
+.logo-cn{font-size:15.5px;white-space:normal;line-height:1.35;letter-spacing:0;}
+.logo-en{font-size:9px;white-space:normal;line-height:1.4;letter-spacing:.2px;}
+.header-inner{gap:10px;}
+.nav-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-inner > a{flex:none;padding:0 16px;height:46px;font-size:13.5px;justify-content:center;text-align:center;white-space:nowrap;}
+.nav-inner > a:active,.btn:active,.card:active{transform:scale(.98);}
+.footer-inner{padding:20px 14px 24px;}
+.footer-copy{font-size:11.5px;}
+
+.error-main{padding:24px 0 12px;}
+.error-hero{padding:32px 16px 30px;}
+.error-tag{font-size:11.5px;padding:3px 10px;margin:14px 0 12px;}
+.error-hero h1{font-size:20px;}
+.error-hero p{font-size:13px;}
+.error-actions{flex-direction:column;gap:10px;}
+.btn{width:100%;max-width:260px;justify-content:center;}
+.sec-head{padding:22px 0 12px;}
+.sec-title{font-size:16px;gap:8px;}
+.sec-title .sub{font-size:10.5px;letter-spacing:0;}
+.card{flex-direction:column;text-align:center;padding:16px 14px;}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+<div class="top-bar">
+<div class="wrap top-bar-inner">
+<div class="top-links">
+<a href="https://www.cma.gov.cn/" target="_blank" rel="noopener noreferrer">中国气象局</a>
+<span class="sep">|</span>
+<a href="https://www.nmc.cn/" target="_blank" rel="noopener noreferrer">中央气象台</a>
+<span class="sep">|</span>
+<a href="https://www.weather.com.cn/" target="_blank" rel="noopener noreferrer">中国天气网</a>
+</div>
+<div class="top-meta" id="topDate"></div>
+</div>
+</div>
+
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-logo-link" href="/index.html">
+<img class="logo-mark" src="/mcrc.png" alt="MCRC脉创气象研究基地">
+<span class="logo-txt">
+<span class="logo-cn">MCRC<span class="accent"> · </span>脉创气象研究基地</span>
+<span class="logo-en">Myriadic Meteorology Research Base (MCRC)</span>
+</span>
+</a>
+<div class="header-slogan">爱好者知识库</div>
+</div>
+</header>
+
+<nav class="main-nav" aria-label="全站栏目导航">
+<div class="wrap nav-inner" id="mainNav">
+<a href="/index.html" data-nav="/index.html">首页</a>
+<a href="/article/index.html" data-nav="/article/">文章</a>
+<a href="/wiki/index.html" data-nav="/wiki/">知识库</a>
+<a href="/research/index.html" data-nav="/research/">研究</a>
+<a href="/last-year-climate/index.html" data-nav="/last-year-climate/">历年气候</a>
+<a href="/lasttyphoon/index.html" data-nav="/lasttyphoon/">历年台风</a>
+<a href="/ElNino/index.html" data-nav="/ElNino/">厄尔尼诺</a>
+<a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
+<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历史台风档案</a>
+<a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+</div>
+</nav>
+
+<main class="error-main">
+<div class="wrap">
+<div class="error-hero reveal">
+<div class="error-code">404</div>
+<div class="error-tag"><span class="dot"></span>PAGE NOT FOUND</div>
+<h1>这一页好像被气流吹走了</h1>
+<p>你访问的页面可能已被移动、重命名，或从未存在。别急，气象数据还在，返回首页或前往下方栏目继续探索吧。</p>
+<div class="error-actions">
+<a class="btn btn-primary" href="/index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10h14V10"/></svg>
+返回首页
+</a>
+<a class="btn btn-ghost" href="javascript:history.back()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+返回上一页
+</a>
+</div>
+</div>
+
+<div class="hero-warn reveal">
+<span class="warn-icon">⚠</span>
+<span>本站全部内容仅供爱好者学习交流，非官方气象机构发布；防灾、出行请以国家气象部门官方发布为准。</span>
+</div>
+
+</div>
+</main>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-links">
+<a href="/index.html">首页</a><span class="sep">|</span>
+<a href="/wiki/index.html">知识库</a><span class="sep">|</span>
+<a href="/lasttyphoon/index.html">历年台风</a><span class="sep">|</span>
+<a href="/announcement/index.html">公告</a>
+</div>
+<div class="footer-copy">MCRC 脉创气象研究基地 · 气象爱好者开源科普项目<br>内容仅供学习交流，非官方气象机构发布</div>
+</div>
+</footer>
+
+<script>
+/* 顶栏日期 */
+(function(){
+var el=document.getElementById('topDate');
+if(!el)return;
+var d=new Date();
+var w=['日','一','二','三','四','五','六'];
+el.textContent=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' 周'+w[d.getDay()];
+})();
+/* 导航高亮：无匹配则不高亮 */
+(function(){
+var p=location.pathname;
+document.querySelectorAll('#mainNav a').forEach(function(a){
+var n=a.getAttribute('data-nav')||'';
+try{ if(n && n!=='/' && (p===n || p.indexOf(n.replace(/\/$/,'').replace(/\/index\.html$/,''))===0 && n.length>1)){/* noop */} }catch(e){}
+});
+})();
+/* 入场动画 */
+(function(){
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(n){io.observe(n);});
+}else{
+document.querySelectorAll('.reveal').forEach(function(n){n.classList.add('in');});
+}
+})();
+</script>
+</body>
+</html>
