@@ -36,7 +36,10 @@ LINE_RE = re.compile(r'\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
 def parse_list(path: Path):
     items = []
     for raw in path.read_text(encoding="utf-8-sig").splitlines():
-        m = LINE_RE.match(raw.strip())
+        line = raw.strip()
+        if not line or line.startswith("//"):
+            continue
+        m = LINE_RE.match(line)
         if not m:
             continue
         href = m.group(2)
@@ -262,7 +265,7 @@ var box=document.getElementById("resultBox");
 var filterBox=document.getElementById("filterBox");
 var hotBox=document.getElementById("hotWords");
 
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function norm(s){return String(s).toLowerCase().replace(/[\\s\\p{P}\\p{S}]/gu,"");}
 
 function tokenize(q){
@@ -295,7 +298,7 @@ return index;
 return loading;
 }
 
-function snippet(item,tokens){
+function snippetRaw(item,tokens){
 var body=item.b;
 var low=body.toLowerCase();
 var pos=-1;
@@ -303,18 +306,36 @@ for(var i=0;i<tokens.length;i++){
 var p=low.indexOf(tokens[i]);
 if(p>=0&&(pos<0||p<pos)){pos=p;}
 }
-if(pos<0){return esc(body.slice(0,110))+(body.length>110?"…":"");}
+if(pos<0){return body.slice(0,110)+(body.length>110?"…":"");}
 var start=Math.max(0,pos-45),end=Math.min(body.length,pos+95);
-return (start>0?"…":"")+esc(body.slice(start,end))+(end<body.length?"…":"");
+return (start>0?"…":"")+body.slice(start,end)+(end<body.length?"…":"");
 }
 
-function mark(html,tokens){
-var out=html;
+// 先在原文上定位命中区间，再分段转义输出，避免直接对 HTML 串做正则替换而破坏标签/实体
+function highlightText(text,tokens){
+var s=String(text);
+if(!tokens||!tokens.length){return esc(s);}
+var low=s.toLowerCase(),ranges=[];
 tokens.forEach(function(tk){
-if(tk.length<1){return;}
-var safe=tk.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
-out=out.replace(new RegExp("("+safe+")","gi"),"<mark>$1</mark>");
+if(!tk){return;}
+var from=0,p;
+while((p=low.indexOf(tk,from))>=0){ranges.push([p,p+tk.length]);from=p+tk.length;}
 });
+if(!ranges.length){return esc(s);}
+ranges.sort(function(a,b){return a[0]-b[0];});
+var merged=[ranges[0].slice()];
+for(var i=1;i<ranges.length;i++){
+var last=merged[merged.length-1];
+if(ranges[i][0]<=last[1]){if(ranges[i][1]>last[1]){last[1]=ranges[i][1];}}
+else{merged.push(ranges[i].slice());}
+}
+var out="",cur=0;
+merged.forEach(function(r){
+if(r[0]>cur){out+=esc(s.slice(cur,r[0]));}
+out+="<mark>"+esc(s.slice(r[0],r[1]))+"</mark>";
+cur=r[1];
+});
+if(cur<s.length){out+=esc(s.slice(cur));}
 return out;
 }
 
@@ -347,8 +368,8 @@ var html='<div class="search-stat">共 '+hits.length+' 条结果'+(hits.length>l
 shown.forEach(function(h){
 html+='<div class="result-item">'
 +'<div class="result-head"><span class="result-badge">'+esc(h.item.sec)+'</span>'
-+'<a class="result-title" href="'+h.item.u+'">'+mark(esc(h.item.t),tokens)+'</a></div>'
-+'<div class="result-snippet">'+mark(snippet(h.item,tokens),tokens)+'</div>'
++'<a class="result-title" href="'+esc(h.item.u)+'">'+highlightText(h.item.t,tokens)+'</a></div>'
++'<div class="result-snippet">'+highlightText(snippetRaw(h.item,tokens),tokens)+'</div>'
 +'</div>';
 });
 box.innerHTML=html;
@@ -377,10 +398,10 @@ function renderFilters(){
 var counts={};
 if(index){index.forEach(function(it){counts[it.sec]=(counts[it.sec]||0)+1;});}
 var secs=["文章","知识库","研究文档","历年气候","历年台风","厄尔尼诺","拉尼娜","公告"];
-var html='<div class="filter-item active" data-sec="">全部栏目'+(index?'（'+index.length+'）':'')+'</div>';
+var html='<div class="filter-item'+(activeFilter===""?' active':'')+'" data-sec="">全部栏目'+(index?'（'+index.length+'）':'')+'</div>';
 secs.forEach(function(s){
 if(index&&!counts[s]){return;}
-html+='<div class="filter-item" data-sec="'+s+'">'+s+(index&&counts[s]?'（'+counts[s]+'）':'')+'</div>';
+html+='<div class="filter-item'+(activeFilter===s?' active':'')+'" data-sec="'+s+'">'+s+(index&&counts[s]?'（'+counts[s]+'）':'')+'</div>';
 });
 filterBox.innerHTML=html;
 filterBox.querySelectorAll(".filter-item").forEach(function(el){

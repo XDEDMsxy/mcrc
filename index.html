@@ -578,7 +578,7 @@ return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 function wireCards(container){
 if(!container) return;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(!reduceMotion){
+if(!reduceMotion && "IntersectionObserver" in window){
 container.querySelectorAll(".card.reveal:not(.in)").forEach(el=>{
 const io = new IntersectionObserver(([e])=>{
 if(e.isIntersecting){el.classList.add("in");io.unobserve(el);}

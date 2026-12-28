@@ -155,13 +155,18 @@ def build_feed():
                 continue
             raw = txt.read_text(encoding="utf-8-sig")
             m = DATE_RE.search(raw[:2000])
+            dt = None
             if m:
                 y, mo, dd = (int(x) for x in m.groups())
-                dt = datetime(y, mo, dd, 9, 0, tzinfo=timezone.utc)
-            else:
+                try:
+                    # 正文里写的是北京时间日期，取当天 09:00（UTC+8）= 01:00 UTC
+                    dt = datetime(y, mo, dd, 1, 0, tzinfo=timezone.utc)
+                except ValueError:
+                    dt = None
+            if dt is None:
                 # 正文没写日期时，按栏目内 list.txt 的顺序倒推（越靠前越新）
                 pos = len(entries)
-                dt = datetime(2026, 12, 27, 9, 0, tzinfo=timezone.utc) - timedelta(days=pos)
+                dt = datetime(2026, 12, 27, 1, 0, tzinfo=timezone.utc) - timedelta(days=pos)
             desc = re.sub(r"^//.*?//\s*", "", raw, flags=re.S)
             desc = re.sub(r"\((.+?),(#[0-9a-fA-F]{6})\)", r"\1", desc)
             desc = re.sub(r"\[\[([^\]]+)\]\]\([^)]*\)", r"\1", desc)

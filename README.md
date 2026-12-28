@@ -139,7 +139,7 @@ python3 -m http.server 8000
 ## SEO 相关文件
 
 - `robots.txt`：允许全站抓取，屏蔽 `txt/` 原始文本目录（避免正文被当作重复内容单独收录），并声明站点地图位置。
-- `sitemap.xml`：包含首页、8 个栏目页与全部文章静态页，共 197 条 URL。
+- `sitemap.xml`：包含首页、8 个栏目页与全部文章静态页；`<lastmod>` 取自正文的「发布日期」，没写日期的文章不输出 `<lastmod>`（不再统一写成生成当天）。
 - `tools/prerender.js`：把每篇 `.txt` 预渲染成 `<栏目>/<id>.html` 静态页，让不执行 JavaScript 的爬虫也能读到完整正文。渲染逻辑直接从 `article.html` 里取，与线上表现一致，不会分叉。
 
 新增或删除文章后，依次重新生成静态页与站点地图：
@@ -166,7 +166,7 @@ python3 tools/indexnow.py --only-new   # 把新页推给 Bing 等（IndexNow）
 
 ```bash
 python3 tools/indexnow.py              # 推送 sitemap 里全部 URL（一次 200 条）
-python3 tools/indexnow.py --only-new   # 只推前 10 条（最新文章），发文后日常用这个
+python3 tools/indexnow.py --only-new   # 只推首页、各栏目页与每个栏目前 3 篇（约 33 条），发文后日常用这个
 ```
 
 返回 `HTTP 200` 表示被接受（不代表已收录，只是进入待抓取队列）。首次启用时会返回 `403 SiteVerificationNotCompleted`，因为对方还没抓到你的密钥文件——部署完成后等一两分钟重试即可。

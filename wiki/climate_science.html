@@ -500,10 +500,25 @@ let isPageEntering = true;
 const docCache = {};
 let currentSearchKw = "";
 
+function plainBodyText(){
+try{
+const html = (typeof parsedData !== "undefined" ? parsedData : []).map(function(s){return String(s.html||"");}).join(" ");
+return html.replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
+}catch(e){ return ""; }
+}
+function stripMetaHead(s){
+const re = /^\s*(?:(?:编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿)\s*[：:]\s*[\u4e00-\u9fa5]{1,8}|(?:发布日期|发布时间|更新时间|修改时间|最后更新)\s*[：:]\s*20\d{2}年\d{1,2}月\d{1,2}日)\s*/;
+let guard = 0;
+while(guard < 8 && re.test(s)){ s = s.replace(re, ""); guard++; }
+return s;
+}
 function updateSeo(title, rawText){
 if(!title) return;
 document.title = title + "｜MCRC脉创气象研究基地";
-const plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+let plain = plainBodyText();
+if(!plain) plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+if(plain.indexOf(title) === 0) plain = plain.slice(title.length).trim();
+plain = stripMetaHead(plain);
 const desc = plain.slice(0,120);
 const setMeta = (sel, attr, val)=>{const el=document.querySelector(sel); if(el) el.setAttribute(attr,val);};
 if(desc) setMeta('meta[name="description"]','content',desc);
@@ -545,20 +560,23 @@ const v = m[currentSection() + "/photo/" + fname];
 return (v && typeof v[0] === "number" && typeof v[1] === "number") ? v : null;
 }catch(e){ return null; }
 }
+function escapeAttr(str){
+return escapeHtml(String(str)).replace(/"/g,"&quot;");
+}
 function renderPhoto(fname, caption){
-const rel = escapeHtml(fname);
+const rel = String(fname).replace(/"/g,"&quot;");
 const webp = rel.replace(/\.(jpe?g|png)$/i, ".webp");
 const dim = photoDims(fname);
 const size = dim ? ` width="${dim[0]}" height="${dim[1]}"` : "";
 const cap = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
 return `<figure class="wiki-figure"><picture>`
 + `<source srcset="./photo/${webp}" type="image/webp">`
-+ `<img src="./photo/${rel}" alt="${escapeHtml(caption || fname)}" loading="lazy" decoding="async"${size}>`
++ `<img src="./photo/${rel}" alt="${escapeAttr(caption || fname)}" loading="lazy" decoding="async"${size}>`
 + `</picture>${cap}</figure>`;
 }
 function parseRawText(text){
 const sections = [];
-const lines = text.replace(/\r/g,"\n").split("\n");
+const lines = String(text).replace(/^\uFEFF/,"").replace(/\r/g,"\n").split("\n");
 let currentHtml = "";
 let titleIdCounter = 0;
 let currentSection = null;
@@ -640,7 +658,7 @@ return "#";
 }
 function parseInline(str){
 str = str.replace(/\[\[([^\]]+)\]\]\(\s*(https?:[^)\s"]+)(?:\s+"[^"]*")?\)/g,function(m,label,url){
-return `<a class="cite-ref" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${label}">${label}</a>`;
+return `<a class="cite-ref" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${String(label).replace(/"/g,"&quot;")}">${label}</a>`;
 });
 str = str.replace(/\[\[([^\]]+)\]\]/g,"$1");
 str = str.replace(/\((https?:\/\/[^\s,()]+),([^()]+?)\)/gi,function(m,url,name){
@@ -708,7 +726,7 @@ syncSidebarActive(secId);
 const dom = document.getElementById(secId);
 if(dom){
 requestAnimationFrame(()=>{
-const navH = document.querySelector(".main-nav").offsetHeight;
+const navEl = document.querySelector(".main-nav"); const navH = navEl ? navEl.offsetHeight : 0;
 const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
 window.scrollTo({top,behavior:"smooth"});
 });
@@ -719,12 +737,19 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matche
 const runTransition = !reduceMotion && box.dataset.rendered==="1";
 if(runTransition){
 box.classList.add("is-leaving");
-box.addEventListener("transitionend",function once(){
-box.removeEventListener("transitionend",once);
+let swapped = false;
+const swapNow = function(){
+if(swapped) return;
+swapped = true;
+box.removeEventListener("transitionend",onTransitionEnd);
+clearTimeout(fallbackTimer);
 box.innerHTML = renderedHtml;
 void box.offsetWidth;
 box.classList.remove("is-leaving");
-});
+};
+const onTransitionEnd = function(e){ if(e.target === box) swapNow(); };
+box.addEventListener("transitionend",onTransitionEnd);
+const fallbackTimer = setTimeout(swapNow, 400);
 }else{
 box.innerHTML = renderedHtml;
 box.classList.remove("is-leaving");
@@ -735,7 +760,7 @@ syncSidebarActive(secId);
 const dom = document.getElementById(secId);
 if(dom){
 requestAnimationFrame(()=>{
-const navH = document.querySelector(".main-nav").offsetHeight;
+const navEl = document.querySelector(".main-nav"); const navH = navEl ? navEl.offsetHeight : 0;
 const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
 window.scrollTo({top,behavior:"smooth"});
 });

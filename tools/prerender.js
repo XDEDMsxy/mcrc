@@ -123,6 +123,12 @@ function parseList(file) {
   return items;
 }
 
+// String.prototype.replace 的第二参数为字符串时，$& / $' / $$ 等序列会被当作特殊替换模式；
+// 正文里一旦出现这些字符会把内容插错位置。统一包成函数，按字面量插入。
+function sub(str, pattern, replacement) {
+  return str.replace(pattern, typeof replacement === "function" ? replacement : () => replacement);
+}
+
 function esc(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -147,28 +153,28 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
 
   let html = template;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`);
-  html = html.replace(
+  html = sub(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`);
+  html = sub(html, 
     /<meta name="description" content="[\s\S]*?">/,
     `<meta name="description" content="${esc(description)}">`
   );
-  html = html.replace(
+  html = sub(html, 
     /<meta property="og:title" content="[\s\S]*?">/,
     `<meta property="og:title" content="${esc(fullTitle)}">`
   );
-  html = html.replace(
+  html = sub(html, 
     /<meta property="og:description" content="[\s\S]*?">/,
     `<meta property="og:description" content="${esc(description)}">`
   );
-  html = html.replace(
+  html = sub(html, 
     /<meta property="og:url" content="[\s\S]*?">/,
     `<meta property="og:url" content="${url}">`
   );
-  html = html.replace(
+  html = sub(html, 
     /<meta property="og:type" content="[\s\S]*?">/,
     `<meta property="og:type" content="article">`
   );
-  html = html.replace(
+  html = sub(html, 
     /<link rel="canonical" href="[\s\S]*?">/,
     `<link rel="canonical" href="${url}">`
   );
@@ -177,22 +183,22 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
   const photoMatch = sectionsHtml.match(/src="\.\/photo\/([^"]+)"/);
   if (photoMatch) {
     const img = `${BASE_URL}${section}/photo/${photoMatch[1]}`;
-    html = html.replace(
+    html = sub(html, 
       /<meta property="og:image" content="[^"]*">/,
       `<meta property="og:image" content="${img}">`
     );
-    html = html.replace(
+    html = sub(html, 
       /<meta name="twitter:image" content="[^"]*">/,
       `<meta name="twitter:image" content="${img}">`
     );
   }
-  html = html.replace(
+  html = sub(html, 
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>`
   );
 
   // 让页面知道该渲染哪篇（无 JS 时下面预渲染的内容直接可见）
-  html = html.replace("<body>", `<body data-file="${esc(id)}">`);
+  html = sub(html, "<body>", `<body data-file="${esc(id)}">`);
 
   // 侧栏目录与正文：替换掉模板里的占位块
   const sidebarPlaceholder =
@@ -202,7 +208,7 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
   if (!html.includes(sidebarPlaceholder) || !html.includes(contentPlaceholder)) {
     throw new Error("模板占位块已变动，请同步更新 tools/prerender.js");
   }
-  html = html.replace(sidebarPlaceholder, `<div class="sidebar-list" id="sidebarBox">${sidebarHtml}</div>`);
+  html = sub(html, sidebarPlaceholder, `<div class="sidebar-list" id="sidebarBox">${sidebarHtml}</div>`);
   const navParts = [];
   if (prev || next) {
     navParts.push('<div class="article-nav">');
@@ -228,13 +234,13 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
     navParts.push("</div></div>");
   }
 
-  html = html.replace(
+  html = sub(html, 
     contentPlaceholder,
     `<div class="content-area" id="contentBox">${sectionsHtml}</div>\n${navParts.join("")}`
   );
 
   // 正文已经预渲染，去掉“需要 JavaScript”的提示块
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>\n?/, "");
+  html = sub(html, /<noscript>[\s\S]*?<\/noscript>\n?/, "");
 
   return html;
 }
