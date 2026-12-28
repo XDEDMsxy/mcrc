@@ -104,3 +104,14 @@
 - 象神条目新航006空难83人与菲律宾181人死亡混写问题随台风编年史章节删除消除
 
 
+===2026年12月27日===
+- 站点部署上线：源代码迁入 GitHub 仓库，由 EdgeOne Makers 自动构建，绑定 mcrc.de5.net，启用 HTTPS 与 HSTS
+- 全站静态化：188 篇文章预渲染为独立静态页（栏目目录下的 id.html），首页与 8 个栏目页的卡片列表直接写进 HTML
+- 新增全站搜索：search.html + search-index.json，纯前端中文检索，支持栏目筛选与 ?q= 直达；页头新增搜索框，导航新增「搜索」入口
+- SEO 补齐：每页独立 title / description / canonical / JSON-LD，新增 robots.txt、sitemap.xml、feed.xml（RSS）、og-cover.png、favicon.ico
+- 配图优化：71 张配图生成 WebP（总体积约降 57%）；文章底部新增「上一篇 / 下一篇」与「相关阅读」
+===2026年12月28日===
+- 发布「三顾坎门」系列三篇：台风「巴威」「白海豚」「沙德尔」
+- 接入 IndexNow 主动推送：站点根目录放置密钥文件，tools/indexnow.py 可把全站 200 条 URL 推给 Bing 等搜索引擎
+- 修复文章页 description 与分享摘要被「编辑 / 审核 / 发布日期」抬头污染的问题
+- 修复：搜索高亮破坏 HTML、栏目筛选高亮丢失、图片 alt 属性引号溢出、章节切换过渡缺兜底、sitemap 的 lastmod 全写成生成当天、RSS 时区偏 8 小时
