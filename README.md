@@ -155,7 +155,7 @@ python3 tools/indexnow.py --only-new   # 把新页推给 Bing 等（IndexNow）
 
 站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
 
-## 搜索引擎主动提交（IndexNow / 百度）
+## 搜索引擎主动提交（IndexNow）
 
 站点不靠蜘蛛慢慢爬，发完文章主动推一次。
 
@@ -170,15 +170,6 @@ python3 tools/indexnow.py --only-new   # 只推前 10 条（最新文章），�
 ```
 
 返回 `HTTP 200` 表示被接受（不代表已收录，只是进入待抓取队列）。首次启用时会返回 `403 SiteVerificationNotCompleted`，因为对方还没抓到你的密钥文件——部署完成后等一两分钟重试即可。
-
-**百度**：百度不吃 IndexNow，必须先在百度搜索资源平台验证站点，再用「普通收录 → API 提交」的 token 推送：
-
-```bash
-echo "<你的token>" > tools/baidu_token.txt   # 只写 token 一行
-python3 tools/ping_baidu.py                  # 默认推 sitemap 里最新 20 条
-```
-
-新站每天配额通常只有 10~100 条，超了会返回 `over quota`，把它当日常习惯用即可（每天推新文，别一次怼全站）。`tools/baidu_token.txt` 不要提交到仓库。
 
 ## 全站搜索
 
