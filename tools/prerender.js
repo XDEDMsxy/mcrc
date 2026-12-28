@@ -313,7 +313,10 @@ for (const section of SECTIONS) {
       .replace(/<[^>]*>/g, "")
       .replace(/\s+/g, " ")
       .trim();
-    const plainBody = plain.startsWith(docTitle) ? plain.slice(docTitle.length).trim() : plain;
+    let plainBody = plain.startsWith(docTitle) ? plain.slice(docTitle.length).trim() : plain;
+    // 去掉正文开头的「编辑：X 审核：Y 发布日期：Z」这类抬头，避免污染 description / 分享摘要
+    const metaRe = /^\s*(?:(?:编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿)\s*[：:]\s*[\u4e00-\u9fa5]{1,8}|(?:发布日期|发布时间|更新时间|修改时间|最后更新)\s*[：:]\s*20\d{2}年\d{1,2}月\d{1,2}日)\s*/;
+    while (metaRe.test(plainBody)) plainBody = plainBody.replace(metaRe, "");
     const description =
       (plainBody || plain).slice(0, 120) || `${docTitle} —— ${SITE}收录的气象科普与档案资料。`;
 
