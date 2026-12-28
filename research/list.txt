@@ -6,5 +6,4 @@
 ("寒潮对西藏以及新疆的影响","coldwave_xinjiang_xizang.html")
 ("北印度洋热带气旋北上对西藏高原天气的影响","impact_of_north_indian_ocean_tropical_cyclones_moving_northward_on_weather_over_the_tibetan_plateau.html")
 ("副热带高压与冷涡的研究","subhigh_coldvortex_rain.html")
-("基于气压差与红外云顶亮温的西北太平洋热带气旋定强模型（M4）构建与验证","m4.html")
 ("北太平洋热带气旋跨国际日期变更线身份转换与结构演变研究","hurricane-cross-dateline.html")
