@@ -24,4 +24,3 @@
 ("气象学发展史（二）20世纪上半叶","meteorology_history_2.html")
 ("气象学发展史（三）20世纪中后期至当代","meteorology_history_3.html")
 ("气象学发展史（四）人物志·事件档案·机构志","meteorology_history_4.html")
-("知识库更新记录","changelog.html")

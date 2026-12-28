@@ -28,6 +28,8 @@ SECTIONS = {
 }
 
 ROOT = Path(__file__).resolve().parent.parent
+# 根目录下不属于任何栏目的独立页面（与 tools/prerender.js 的 ROOT_DOCS 对应）
+EXTRA_PAGES = ["changelog.html"]
 LINE_RE = re.compile(r'\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
 # 正文里的「发布日期：2026年12月28日」，用来给 sitemap 的 <lastmod> 取真实日期
 PUB_DATE_RE = re.compile(r"(?:发布日期|发布时间)\s*[：:]\s*(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
@@ -105,6 +107,11 @@ def main() -> int:
         urls.extend(articles)
 
     urls.insert(0, (BASE_URL, "daily", "1.0", latest or date.today()))
+
+    for name in EXTRA_PAGES:
+        f = ROOT / name
+        if f.exists():
+            urls.append((f"{BASE_URL}{name}", "weekly", "0.5", date.fromtimestamp(f.stat().st_mtime)))
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',

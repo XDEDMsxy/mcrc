@@ -181,6 +181,7 @@ __CSS__
 <input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
 <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
 </form>
+<a class="header-changelog" href="/changelog.html">更新记录</a>
 </div>
 </header>
 

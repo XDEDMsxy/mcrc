@@ -25,6 +25,7 @@ MCRC（Myriadic Meteorology Research Base）是一个面向气象初学者与爱
 ├── index.html              # 首页（导航、最新文章、关于、友链）
 ├── article.html            # 通用文章详情页模板（?file=<id>）
 ├── 404.html                # 404 页面
+├── changelog.html          # 更新记录（由 txt/changelog.txt 预渲染生成；唯一入口在页头搜索框右侧）
 ├── list.txt                # 首页栏目索引
 ├── favicon.svg             # 站点图标
 ├── mcrc.png                # 分享 / 占位图

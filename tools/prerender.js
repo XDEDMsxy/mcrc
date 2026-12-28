@@ -138,7 +138,7 @@ function esc(str) {
 }
 
 function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, description, prev, next, related }) {
-  const url = `${BASE_URL}${section}/${id}.html`;
+  const url = section ? `${BASE_URL}${section}/${id}.html` : `${BASE_URL}${id}.html`;
   const fullTitle = `${docTitle}｜${SITE}`;
   const ld = {
     "@context": "https://schema.org",
@@ -182,7 +182,9 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
   // 有配图的文章，社交预览用文章首图
   const photoMatch = sectionsHtml.match(/src="\.\/photo\/([^"]+)"/);
   if (photoMatch) {
-    const img = `${BASE_URL}${section}/photo/${photoMatch[1]}`;
+    const img = section
+      ? `${BASE_URL}${section}/photo/${photoMatch[1]}`
+      : `${BASE_URL}photo/${photoMatch[1]}`;
     html = sub(html, 
       /<meta property="og:image" content="[^"]*">/,
       `<meta property="og:image" content="${img}">`
@@ -279,6 +281,41 @@ function pickRelated(items, index, limit = 3) {
   return out;
 }
 
+function renderDoc({ section, id, docTitle, parsed, prev, next, related }) {
+  const sectionsHtml = parsed.map((s) => s.html).join("\n");
+  const sidebarHtml = parsed
+    .filter((s) => s.title)
+    .map(
+      (s) =>
+        `<div class="sidebar-item"><a href="#${s.id}" role="button" data-sec-id="${s.id}">${esc(
+          s.title
+        )}</a></div>`
+    )
+    .join("");
+  const plain = sectionsHtml
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  let plainBody = plain.startsWith(docTitle) ? plain.slice(docTitle.length).trim() : plain;
+  // 去掉正文开头的「编辑：X 审核：Y 发布日期：Z」这类抬头，避免污染 description / 分享摘要
+  const metaRe = /^\s*(?:(?:编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿)\s*[：:]\s*[\u4e00-\u9fa5]{1,8}|(?:发布日期|发布时间|更新时间|修改时间|最后更新)\s*[：:]\s*20\d{2}年\d{1,2}月\d{1,2}日)\s*/;
+  while (metaRe.test(plainBody)) plainBody = plainBody.replace(metaRe, "");
+  const description =
+    (plainBody || plain).slice(0, 120) || `${docTitle} —— ${SITE}收录的气象科普与档案资料。`;
+
+  return buildPage({
+    section,
+    id,
+    docTitle,
+    sectionsHtml,
+    sidebarHtml,
+    description,
+    prev,
+    next,
+    related,
+  });
+}
+
 let total = 0;
 for (const section of SECTIONS) {
   const dir = path.join(ROOT, section);
@@ -303,36 +340,12 @@ for (const section of SECTIONS) {
       console.warn(`[跳过] ${section}/${item.id}：正文解析为空`);
       continue;
     }
-
     const docTitle = parsed[0].title || item.title;
-    const sectionsHtml = parsed.map((s) => s.html).join("\n");
-    const sidebarHtml = parsed
-      .filter((s) => s.title)
-      .map(
-        (s) =>
-          `<div class="sidebar-item"><a href="#${s.id}" role="button" data-sec-id="${s.id}">${esc(
-            s.title
-          )}</a></div>`
-      )
-      .join("");
-    const plain = sectionsHtml
-      .replace(/<[^>]*>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-    let plainBody = plain.startsWith(docTitle) ? plain.slice(docTitle.length).trim() : plain;
-    // 去掉正文开头的「编辑：X 审核：Y 发布日期：Z」这类抬头，避免污染 description / 分享摘要
-    const metaRe = /^\s*(?:(?:编辑|责编|审核|审校|校对|编制|排版|作者|撰文|来源|供稿)\s*[：:]\s*[\u4e00-\u9fa5]{1,8}|(?:发布日期|发布时间|更新时间|修改时间|最后更新)\s*[：:]\s*20\d{2}年\d{1,2}月\d{1,2}日)\s*/;
-    while (metaRe.test(plainBody)) plainBody = plainBody.replace(metaRe, "");
-    const description =
-      (plainBody || plain).slice(0, 120) || `${docTitle} —— ${SITE}收录的气象科普与档案资料。`;
-
-    const html = buildPage({
+    const html = renderDoc({
       section,
       id: item.id,
       docTitle,
-      sectionsHtml,
-      sidebarHtml,
-      description,
+      parsed,
       prev: items[idx - 1] || null,
       next: items[idx + 1] || null,
       related: pickRelated(items, idx, 3),
@@ -342,4 +355,36 @@ for (const section of SECTIONS) {
   }
   console.log(`[完成] ${section}：${items.length} 篇`);
 }
+
+/* ---------- 3. 根目录独立页面（不属于任何栏目，源文件在 txt/<id>.txt） ---------- */
+
+const ROOT_DOCS = [{ id: "changelog", title: "更新记录" }];
+for (const doc of ROOT_DOCS) {
+  const txtFile = path.join(ROOT, "txt", `${doc.id}.txt`);
+  if (!fs.existsSync(txtFile)) {
+    console.warn(`[跳过] 根目录 ${doc.id}：缺少 txt/${doc.id}.txt`);
+    continue;
+  }
+  sandbox.__SECTION = "";
+  const raw = stripBom(fs.readFileSync(txtFile, "utf8"));
+  const parsed = parseRawText(raw);
+  if (!parsed.length) {
+    console.warn(`[跳过] 根目录 ${doc.id}：正文解析为空`);
+    continue;
+  }
+  const docTitle = parsed[0].title || doc.title;
+  const html = renderDoc({
+    section: "",
+    id: doc.id,
+    docTitle,
+    parsed,
+    prev: null,
+    next: null,
+    related: [],
+  });
+  fs.writeFileSync(path.join(ROOT, `${doc.id}.html`), html, "utf8");
+  total += 1;
+  console.log(`[完成] 根目录：${doc.id}.html`);
+}
+
 console.log(`共生成 ${total} 个静态页`);

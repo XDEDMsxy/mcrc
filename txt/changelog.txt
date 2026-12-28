@@ -1,0 +1,117 @@
+ 
+
+
+
+
+
+//更新记录//
+===2026年08月23日===
+- 全知识库正式封板。
+===2026年08月24日===
+- 站点引入深色模式：CSS变量化重构样式，支持系统级自动适配与手动切换按钮，用户偏好通过localStorage持久化。仅改动index.html与article.html的CSS/JS，TXT内容层未动。
+- 修改typhoon_wiki.txt Dvorak 部分CI取值逻辑表述问题
+- 修改typhoon_wiki.txt Dvorak部分切变型 DT 上限“永久锁死 3.0”表述问题
+- 修改typhoon_wiki.txt登陆业务定义的定义问题
+- 修改typhoon_wiki.txt温带变性关于暖心的表述问题
+- 修改typhoon_wiki.txt德沃夏克LLCC定位优先级的表述问题
+- 修改typhoon_wiki.txt台风桑美的强度表述问题
+- 修改typhoon_wiki.txt德沃夏克部分“仅供参考”的表述问题
+===2026年08月25日===
+- 修改synoptic.txt东亚大槽位置表述
+- 修改synoptic.txt江淮梅雨500hPa槽位表述
+- 修改synoptic.txt西南涡东移涡度平流阈值表述
+- 修改synoptic.txt寒潮指标表述
+- 修改synoptic.txt ENSO事件分类表述
+- 修改synoptic.txt阻塞高压维持时间表述
+- 修改synoptic.txt Eady模型不稳定性判据表述
+- 修改synoptic.txt角动量方程表述
+- 修改synoptic.txt郑州"7·20"个例数值表述
+- 站点UI增强：沉浸光感背景、毛玻璃面板、手册页进入动画、章节切换动画、卡片点击过渡（纯CSS/JS，TXT内容层未动）
+===2026年08月26日===
+- 在typhoon_wiki.txt中加入图片（试行）
+===2026年08月27日===
+- 修改cloud_physics.txt冰雹直径阈值边界表述
+- 修改cloud_physics.txt过冷水自发冻结温度表述
+- 修改cloud_physics.txt凝华潜热表述
+- 修改cloud_physics.txt爱根核（Aitken Nuclei）CCN活性表述
+- 修改cloud_physics.txt暖云降水效率表述
+- 修改cloud_physics.txt Bergeron-Findeisen过程水汽压差表述
+- 修改cloud_physics.txt冰晶形态Nakaya图温度区间表述
+- 修改cloud_physics.txt人工增雨AgI用量表述
+- 修改cloud_physics.txt雷达三体散射/冰雹识别颜色标记表述
+===2026年08月28日===
+- 修改dynamic_meteorology.txt科氏参数命名
+- 修改dynamic_meteorology.txt梯度风方程符号约定
+- 修改dynamic_meteorology.txt CAPE阈值表述
+- 修改dynamic_meteorology.txt颜色标签空格
+- 修改dynamic_meteorology.txt准地转PV负号
+- 修改dynamic_meteorology.txt弗劳德数定义
+===2026年08月31日===
+- 修改aviation_meteorology.txt微下击暴流外流阵风量级
+- 修改aviation_meteorology.txt积冰高危温度区间
+- 修改aviation_meteorology.txt RVR与气象能见度关系
+- 修改aviation_meteorology.txt着陆最低标准CAT III分档
+- 修改aviation_meteorology.txt SIGMET时效免责
+- 修改aviation_meteorology.txt下击暴流组合判据CAPE阈值
+- 修改aviation_meteorology.txt模式Ri判据说明
+- 修改aviation_meteorology.txt尾流颠簸与机型间隔
+- 修改aviation_meteorology.txt第十章参考规范颜色标签分类
+- 修改aviation_meteorology.txt气象情报链环节
+===2026年09月02日===
+- 删除typhoon_wiki.txt里的所有图片文件（试行结束）
+- 添加cold_wave.txt手册
+===2026年 09月03日===
+- 添加meteo_data_handbook.txt手册
+- 修改rain.txt平流冷却方向表述
+- 修改rain.txt云形成RH饱和阈值表述
+- 修改rain.txt凝结增长时间尺度表述
+- 修改rain.txt台风降水冷云/暖云过程表述
+- 修改rain.txt融化层高度（0℃层以下）表述
+- 修改rain.txt MCC定义阈值表述
+- 修改rain.txt 12小时降水量分级标准表述
+- 修改rain.txt冰雹降水量统计口径表述
+- 修改rain.txt国家级雨量计密度表述
+- 修改rain.txt C波段雷达特点表述
+- 修改rain.txt卫星可见光分辨率表述
+- 修改rain.txt黄河流域洪水年份（1958年）表述
+===2026年09月04日===
+- 添加beginner_meteo.txt手册
+- 修正typhoon_wiki.txt Dvorak CI‑风速对照表，采用JTWC标准，补齐CI5.5‑7.0档位
+- 修正aviation_meteo.txt 1982火山灰事件地点史实错误
+- 修正ocean_meteo.txt海水热容量，区分单位质量、单位体积口径
+- 修正typhoon_wiki.txt Dvorak PT规则笔误，+10改为+1.0
+- 修正data.txt NCEP/NCAR ReLAN拼写错误
+- 统一nwp.txt与glossary.txt GFS分辨率表述口径
+- 优化UI：加入性能（自动检测和手动选择）和字号（手动选择）
+===2026年09月06日===
+- 添加设置页
+网站设置
+快速预设，主题，视觉特效（启用毛玻璃，径向渐变背景，噪点纹理，动画过渡效果，卡片悬浮抬升），渲染性能档位，阅读字号
+- 添加搜索文本高亮功能
+===2026年09月21日===
+- 修改meteorology_history.txt台风命名制度时间线表述（1945年女子名/1947年命名表→1947年男性呼名起、1953年改女性名、1979年男女交替、2000年启用亚洲命名表）
+- 修改meteorology_history.txt西芒托学院成立年份表述（1641→1657）
+- 统一meteorology_history.txt亚里士多德《气象学》成书年份（约前340/约前350并存→统一约前350年）
+- 修改meteorology_history.txt华氏温标年份表述（1714发明水银温度计与温标→1714发明水银温度计、1724发表华氏温标，共4处）
+- 修改meteorology_history.txt沃克印度任职时间表述（1903—1923→1904—1924）
+- 修改meteorology_history.txt沃克南方涛动系列论文年份表述（1923—1937→1924—1933，共3处）
+- 补充meteorology_history.txt摄氏温标初始方向表述（原稿沸点0度/冰点100度，1743年克里斯汀反转刻度）
+===2026年09月22日===
+- 瘦身重构meteorology_history.txt：删除台风档案（第34/54/61/91~95章）、ENSO档案（第35/62/72/76章）、术语词典十三卷及英中对照各卷（第26/36/63/64/68/74/79/80/89/90/103/106/111章及第60/70/81/84/96/102/112章）、谚语箴言（第33/51/67/82/101/109/113章）、百问（第50/71/83/104/107章）、气候志与气象之最（第32/49/52/53/56/58/77/78/85/87/88/97/98章及第75/105/110章）、教程类（第39~44/46~48/55/57章）等资料库内容，保留历史正文约5600行：主干12章+终章、第13~25章分支发展史、人物志四卷（第27/37/65/114章）、事件档案三卷（第28/38/66章）、机构志三卷（第29/69/99章）、编年史（第30/31章）、第45章经典实验与发明史、第59章经典著作书目、第86章中国气候灾害编年、第100章卫星雷达发展史话、第108章中国气象事业编年、附录A大事年表与附录B参考来源
+- 复核修正meteorology_history.txt台风命名制度表述（2026-09-21所写1947年美军男性呼名经CMA官网与NOAA史料复核有误→恢复1945年起正式以人名命名、最初只用女性名、1979年男女交替、2000年启用亚洲命名表）
+- 修改meteorology_history.txt编年史沃克赴印年份表述（1903→1904，与主体1904—1924年任职一致）
+- 修改meteorology_history.txt编年史沃克论文年份表述（1922—1923→1924—1933，与主体一致）
+- 象神条目新航006空难83人与菲律宾181人死亡混写问题随台风编年史章节删除消除
+
+
+===2026年12月27日===
+- 站点部署上线：源代码迁入 GitHub 仓库，由 EdgeOne Makers 自动构建，绑定 mcrc.de5.net，启用 HTTPS 与 HSTS
+- 全站静态化：188 篇文章预渲染为独立静态页（栏目目录下的 id.html），首页与 8 个栏目页的卡片列表直接写进 HTML
+- 新增全站搜索：search.html + search-index.json，纯前端中文检索，支持栏目筛选与 ?q= 直达；页头新增搜索框，导航新增「搜索」入口
+- SEO 补齐：每页独立 title / description / canonical / JSON-LD，新增 robots.txt、sitemap.xml、feed.xml（RSS）、og-cover.png、favicon.ico
+- 配图优化：71 张配图生成 WebP（总体积约降 57%）；文章底部新增「上一篇 / 下一篇」与「相关阅读」
+===2026年12月28日===
+- 发布「三顾坎门」系列三篇：台风「巴威」「白海豚」「沙德尔」
+- 接入 IndexNow 主动推送：站点根目录放置密钥文件，tools/indexnow.py 可把全站 200 条 URL 推给 Bing 等搜索引擎
+- 修复文章页 description 与分享摘要被「编辑 / 审核 / 发布日期」抬头污染的问题
+- 修复：搜索高亮破坏 HTML、栏目筛选高亮丢失、图片 alt 属性引号溢出、章节切换过渡缺兜底、sitemap 的 lastmod 全写成生成当天、RSS 时区偏 8 小时

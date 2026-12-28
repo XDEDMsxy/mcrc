@@ -42,6 +42,8 @@ display:flex;align-items:center;justify-content:center;cursor:pointer;transition
 }
 .header-search button:hover{background:var(--brand-dark);}
 .header-search svg{width:15px;height:15px;}
+.header-changelog{display:inline-flex;align-items:center;flex:none;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;background:var(--page-bg);font-size:13px;color:var(--text-2);text-decoration:none;white-space:nowrap;transition:border-color var(--t-fast),color var(--t-fast),background var(--t-fast);}
+.header-changelog:hover{border-color:var(--brand);color:var(--brand);background:#fff;}
 .nav-inner > a.nav-search{margin-left:auto;background:rgba(255,255,255,.16);font-weight:600;}
 .nav-inner > a.nav-search:hover{background:rgba(255,255,255,.3);}
 .nav-inner > a.nav-search.active{background:var(--brand-deep);}
@@ -54,6 +56,7 @@ mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/
 @media (max-width:900px){
 .header-inner{flex-wrap:wrap;}
 .header-search{width:100%;order:3;margin:6px 0 2px;}
+.header-changelog{order:2;margin-left:auto;}
 .header-search input{width:100%;height:40px;}
 }
 
@@ -413,6 +416,7 @@ font-size:13px;
 <input id="headerSearchInput" name="q" type="search" placeholder="搜索全站文章…" autocomplete="off">
 <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
 </form>
+<a class="header-changelog" href="/changelog.html">更新记录</a>
 </div>
 </header>
 
@@ -477,7 +481,7 @@ font-size:13px;
 <h3 id="sec_45"><b>2411 摩羯</b></h3><br>2024年第11号超强台风，秋季强台风，先后登陆菲律宾、我国雷州半岛、越南。雷州半岛遭遇长时间极端狂风，东南亚多国受灾严重，该名称已经正式除名。<br><br>
 <h3 id="sec_46"><b>爱好者观测与推演提示</b></h3><br><h4 id="sec_47">爱好者边界提示</h4><br><li>爱好者依靠卫星云图、德沃夏克做主观定强仅作为圈内学习交流，**不能替代官方业务公报**。</li><br><li>不能对外发布预报、预警，防灾决策请以CMA、JMA、JTWC等官方机构为准。</li><br><li>主观分析会存在很大误差，卫星判读不等于实测地面风速。</li><br><br><h4 id="sec_48">常用观测资料来源</h4><br><li>红外、可见光卫星云图；微波卫星；底层环流识别</li><br><li>各机构最佳路径、实时报文</li><br><br>
 <h3 id="sec_49"><b>德沃夏克定强方法</b></h3><br><h4 id="sec_50">德沃夏克定强方法官方文件下载</h4><br><a style="color:var(--brand);text-decoration:underline" href="/wiki/德沃夏克定强方法/德沃夏克定强方法（中华人民共和国国家标准GBT46254—2025）.pdf">下载链接</a><br><br><br></div>
-<div class="article-nav"><a href="./beginner_meteo.html"><span class="an-label">上一篇</span><span class="an-title">初学者和初级爱好者入门手册</span></a><a class="an-next" href="./cloudmap.html"><span class="an-label">下一篇</span><span class="an-title">卫星云图完整通识手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./changelog.html">知识库更新记录</a><a href="./rain.html">降水原理专题</a><a href="./meteorology_collection.html">气象专题合集</a></div></div>
+<div class="article-nav"><a href="./beginner_meteo.html"><span class="an-label">上一篇</span><span class="an-title">初学者和初级爱好者入门手册</span></a><a class="an-next" href="./cloudmap.html"><span class="an-label">下一篇</span><span class="an-title">卫星云图完整通识手册</span></a></div><div class="related-block"><div class="related-title">相关阅读</div><div class="related-list"><a href="./rain.html">降水原理专题</a><a href="./meteorology_collection.html">气象专题合集</a><a href="./severe_convection.html">强对流知识手册</a></div></div>
 </div>
 </div>
 
