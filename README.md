@@ -150,9 +150,35 @@ node tools/prerender.js          # 生成/更新 188 个文章静态页（含上
 python3 tools/prerender_lists.py # 把各栏目首页的列表写成静态卡片
 python3 tools/gen_sitemap.py     # 重建 sitemap.xml
 python3 tools/build_search.py    # 重建搜索索引
+python3 tools/indexnow.py --only-new   # 把新页推给 Bing 等（IndexNow）
 ```
 
 站点地图脚本会扫描各栏目的 `list.txt`，按 `https://mcrc.de5.net/` 生成完整 `sitemap.xml`；更换域名时，改 `tools/gen_sitemap.py` 和 `tools/prerender.js` 顶部的 `BASE_URL` 即可。
+
+## 搜索引擎主动提交（IndexNow / 百度）
+
+站点不靠蜘蛛慢慢爬，发完文章主动推一次。
+
+**IndexNow**（Bing、Yandex、Seznam 等共用，**不需要注册账号**）：
+
+- 站点根目录的 `e93d4f43261740be904b05a4d0126db1.txt` 就是密钥文件，内容即密钥本身；对应值存在 `tools/indexnow.key`，两处必须一致；
+- `tools/indexnow.py` 读取 `sitemap.xml` 里的全部 URL，分批 POST 到 `https://api.indexnow.org/indexnow`：
+
+```bash
+python3 tools/indexnow.py              # 推送 sitemap 里全部 URL（一次 200 条）
+python3 tools/indexnow.py --only-new   # 只推前 10 条（最新文章），发文后日常用这个
+```
+
+返回 `HTTP 200` 表示被接受（不代表已收录，只是进入待抓取队列）。首次启用时会返回 `403 SiteVerificationNotCompleted`，因为对方还没抓到你的密钥文件——部署完成后等一两分钟重试即可。
+
+**百度**：百度不吃 IndexNow，必须先在百度搜索资源平台验证站点，再用「普通收录 → API 提交」的 token 推送：
+
+```bash
+echo "<你的token>" > tools/baidu_token.txt   # 只写 token 一行
+python3 tools/ping_baidu.py                  # 默认推 sitemap 里最新 20 条
+```
+
+新站每天配额通常只有 10~100 条，超了会返回 `over quota`，把它当日常习惯用即可（每天推新文，别一次怼全站）。`tools/baidu_token.txt` 不要提交到仓库。
 
 ## 全站搜索
 
