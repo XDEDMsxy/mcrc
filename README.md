@@ -127,6 +127,12 @@ python3 -m http.server 8000
 
 其它栏目同理，把 `article/` 换成对应目录即可。
 
+### 首页推荐区
+
+- 推荐卡片/文字：编辑根目录 `Recommended.txt`，一行一条，`//` 开头为注释。
+- 推荐图：把图片放到根目录并命名为 `Recommended.png`（也支持 `.jpg/.jpeg/.webp`），运行 `python3 tools/build_assets.py`。脚本会自动在 `index.html` 写入 `<meta name="mcrc-recommended-image" content="/Recommended.png">`，首页据此显示图片。
+- 没有推荐图时该 meta 不存在，首页不会请求 `Recommended.*`，不会产生 404。删除图片后再次运行 `python3 tools/build_assets.py` 即可恢复。
+
 ## 部署
 
 站点以纯静态方式托管在 EdgeOne，源站即本仓库：

@@ -9,6 +9,7 @@
   og-cover.png          —— 1200×630 社交预览图
   favicon.ico           —— 传统图标（32/48/64 多尺寸）
   feed.xml              —— RSS 订阅
+  index.html            —— 首页推荐图 meta（根目录存在 Recommended.* 时写入）
 """
 
 import json
@@ -219,8 +220,30 @@ def build_feed():
     print(f"[完成] feed.xml：{len(entries)} 条")
 
 
+RECO_META_RE = re.compile(r'<meta name="mcrc-recommended-image" content="[^"]*">\n?')
+RECO_NAMES = ("Recommended.png", "Recommended.jpg", "Recommended.jpeg", "Recommended.webp")
+
+
+def build_recommended_image():
+    """根目录存在 Recommended.* 图片时写入首页 meta；不存在则移除，避免前端探测产生 404。"""
+    html_path = ROOT / "index.html"
+    html = html_path.read_text(encoding="utf-8")
+    html = RECO_META_RE.sub("", html)
+    img = next((n for n in RECO_NAMES if (ROOT / n).is_file()), None)
+    if img:
+        tag = f'<meta name="mcrc-recommended-image" content="/{img}">\n'
+        anchor_tag = '<meta name="theme-color" content="#0e4f9c">\n'
+        if anchor_tag in html:
+            html = html.replace(anchor_tag, anchor_tag + tag, 1)
+        else:
+            html = html.replace("</head>", tag + "</head>", 1)
+    html_path.write_text(html, encoding="utf-8")
+    print(f"[完成] 首页推荐图：{'/' + img if img else '未配置（不请求图片）'}")
+
+
 if __name__ == "__main__":
     build_webp()
     build_cover()
     build_favicon()
     build_feed()
+    build_recommended_image()

@@ -749,8 +749,17 @@ closeCards();
 }catch(e){
 clearTimeout(timer);
 }
-if(htmlBuf){
+const recoImgMeta = document.querySelector('meta[name="mcrc-recommended-image"]');
+const recoImgSrc = recoImgMeta ? recoImgMeta.getAttribute("content") : "";
+if(htmlBuf || recoImgSrc){
 box.innerHTML = htmlBuf;
+if(recoImgSrc){
+const img = document.createElement("img");
+img.className = "reco-img";
+img.alt = "推荐内容";
+img.src = recoImgSrc;
+box.appendChild(img);
+}
 box.classList.add("show");
 }
 }
