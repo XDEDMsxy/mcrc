@@ -6,8 +6,7 @@
 日期：2026年10月02日
 版本：1.0
 DOI/链接：
-(色温检测链接,/tools/article?file=colortemperature#sec_0)
-(风速计算链接,/tools/article?file=ah#sec_0)
+(风速计算链接,/research/ah.html)
 
 ---
 

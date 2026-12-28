@@ -433,7 +433,7 @@ border-bottom:1px solid var(--line-light);
 <a href="/lasttyphoon/index.html" data-nav="/lasttyphoon/">历年台风</a>
 <a href="/ElNino/index.html" data-nav="/ElNino/">厄尔尼诺</a>
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
-<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历史台风档案</a>
+<a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
 <a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
@@ -714,7 +714,7 @@ document.querySelector(".hero")?.classList.add("in");
 const path = location.pathname;
 document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
 const prefix = a.dataset.nav;
-let on = prefix === "/index.html" ? (path === "/" || path.endsWith("/index.html")) : path.startsWith(prefix);
+let on = prefix === "/index.html" ? (path === "/" || path === "/index.html") : path.startsWith(prefix);
 if(on){ a.classList.add("active"); }
 });
 })();
@@ -722,10 +722,12 @@ async function loadTalk(){
 const section = document.getElementById("talkSection");
 const body = document.getElementById("talkBody");
 if(!section || !body) return;
+// 仅在站点首页读取基地寄语，栏目页不探测不存在的 talk.txt
+if(!(location.pathname === "/" || location.pathname === "/index.html")) return;
 const ac = new AbortController();
 const timer = setTimeout(()=>ac.abort(),5000);
 try{
-const res = await fetch("./talk.txt",{signal:ac.signal});
+const res = await fetch("/talk.txt",{signal:ac.signal});
 clearTimeout(timer);
 if(!res.ok) throw new Error("talk.txt 不存在");
 const raw = stripBom(await res.text()).replace(/\r/g,"\n").trim();
@@ -799,32 +801,8 @@ closeCards();
 }catch(e){
 clearTimeout(timer);
 }
-let img = null;
-for(const name of ["Recommended.png","Recommended.jpg","Recommended.jpeg"]){
-const found = await new Promise(resolve=>{
-const im = new Image();
-let done = false;
-const finish = ok=>{
-if(done) return;
-done = true;
-clearTimeout(t);
-im.onload = im.onerror = null;
-resolve(ok ? im : null);
-};
-const t = setTimeout(()=>finish(false),5000);
-im.onload = ()=>finish(true);
-im.onerror = ()=>finish(false);
-im.src = "/" + name;
-});
-if(found){ img = found; break; }
-}
-if(htmlBuf || img){
+if(htmlBuf){
 box.innerHTML = htmlBuf;
-if(img){
-img.className = "reco-img";
-img.alt = "推荐内容";
-box.appendChild(img);
-}
 box.classList.add("show");
 }
 }

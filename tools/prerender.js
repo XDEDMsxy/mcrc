@@ -153,6 +153,17 @@ function buildPage({ section, id, docTitle, sectionsHtml, sidebarHtml, descripti
 
   let html = template;
 
+  // 面包屑：首页 > 栏目 > 文档（根目录页面：首页 > 文档）
+  const SECTION_LABELS = {
+    article: "文章", wiki: "知识库", research: "研究文档",
+    "last-year-climate": "历年气候", lasttyphoon: "历年台风",
+    ElNino: "厄尔尼诺", LaNina: "拉尼娜", announcement: "公告",
+  };
+  const crumbHtml = section
+    ? `<a href="/index.html">首页</a><span class="sep">&gt;</span><a href="/${section}/index.html">${SECTION_LABELS[section] || section}</a><span class="sep">&gt;</span><span>${esc(docTitle)}</span>`
+    : `<a href="/index.html">首页</a><span class="sep">&gt;</span><span>${esc(docTitle)}</span>`;
+  html = sub(html, /<a href="\/index\.html">首页<\/a><span class="sep">&gt;<\/span><span>知识库正文<\/span>/, crumbHtml);
+
   html = sub(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`);
   html = sub(html, 
     /<meta name="description" content="[\s\S]*?">/,

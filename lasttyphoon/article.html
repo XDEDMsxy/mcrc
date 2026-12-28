@@ -772,7 +772,7 @@ const path = location.pathname;
 document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
 const prefix = a.dataset.nav;
 let on = false;
-if(prefix === "/index.html"){ on = path === "/" || path.endsWith("/index.html"); }
+if(prefix === "/index.html"){ on = path === "/" || path === "/index.html"; }
 else{ on = path.startsWith(prefix); }
 if(on){ a.classList.add("active"); }
 });

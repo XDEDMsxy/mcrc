@@ -437,7 +437,7 @@ font-size:13px;
 </nav>
 
 <div class="wrap crumb">
-<a href="/index.html">首页</a><span class="sep">&gt;</span><span>知识库正文</span>
+<a href="/index.html">首页</a><span class="sep">&gt;</span><a href="/research/index.html">研究文档</a><span class="sep">&gt;</span><span>近十年（2016–2025）全球气候变化研究综述</span>
 </div>
 
 <div class="main-wrap">
@@ -508,6 +508,8 @@ return s;
 function updateSeo(title, rawText){
 if(!title) return;
 document.title = title + "｜MCRC脉创气象研究基地";
+const crumbLast = document.querySelector(".crumb span:last-child");
+if(crumbLast) crumbLast.textContent = title;
 let plain = plainBodyText();
 if(!plain) plain = String(rawText||"").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
 if(plain.indexOf(title) === 0) plain = plain.slice(title.length).trim();
@@ -702,7 +704,8 @@ el.classList.toggle("active",on);
 if(on){el.setAttribute("aria-current","true");}else{el.removeAttribute("aria-current");}
 });
 }
-function showSection(secId){
+function showSection(secId, opts){
+const scroll = !opts || opts.scroll !== false;
 activeSectionId = secId;
 const box = document.getElementById("contentBox");
 const target = allSections.find(s=>s.id===secId);
@@ -717,7 +720,7 @@ box.dataset.rendered = "1";
 history.replaceState(null,"","#"+secId);
 syncSidebarActive(secId);
 const dom = document.getElementById(secId);
-if(dom){
+if(dom && scroll){
 requestAnimationFrame(()=>{
 const navEl = document.querySelector(".main-nav"); const navH = navEl ? navEl.offsetHeight : 0;
 const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
@@ -728,6 +731,16 @@ return;
 }
 const reduceMotion = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 const runTransition = !reduceMotion && box.dataset.rendered==="1";
+const scrollToSec = function(){
+if(!scroll) return;
+requestAnimationFrame(()=>{
+const dom = document.getElementById(secId);
+if(!dom) return;
+const navEl = document.querySelector(".main-nav"); const navH = navEl ? navEl.offsetHeight : 0;
+const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
+window.scrollTo({top,behavior:"smooth"});
+});
+};
 if(runTransition){
 box.classList.add("is-leaving");
 let swapped = false;
@@ -739,6 +752,7 @@ clearTimeout(fallbackTimer);
 box.innerHTML = renderedHtml;
 void box.offsetWidth;
 box.classList.remove("is-leaving");
+scrollToSec();
 };
 const onTransitionEnd = function(e){ if(e.target === box) swapNow(); };
 box.addEventListener("transitionend",onTransitionEnd);
@@ -746,26 +760,20 @@ const fallbackTimer = setTimeout(swapNow, 400);
 }else{
 box.innerHTML = renderedHtml;
 box.classList.remove("is-leaving");
+scrollToSec();
 }
 box.dataset.rendered = "1";
 history.pushState(null,"","#"+secId);
 syncSidebarActive(secId);
-const dom = document.getElementById(secId);
-if(dom){
-requestAnimationFrame(()=>{
-const navEl = document.querySelector(".main-nav"); const navH = navEl ? navEl.offsetHeight : 0;
-const top = dom.getBoundingClientRect().top + window.scrollY - navH - 16;
-window.scrollTo({top,behavior:"smooth"});
-});
-}
 }
 function applyHashRoute(){
 if(!allSections || allSections.length===0) return;
 let hash = window.location.hash.replace("#","");
 if(hash && allSections.find(s=>s.id===hash)){
-showSection(hash);
+showSection(hash, {scroll: true});
 }else{
-showSection(allSections[0].id);
+// 直接打开文章保持页首，仅用户主动切换/深链时才滚动
+showSection(allSections[0].id, {scroll: false});
 }
 }
 function renderSearch(keyword){
@@ -842,7 +850,7 @@ const path = location.pathname;
 document.querySelectorAll("#mainNav a[data-nav]").forEach(a=>{
 const prefix = a.dataset.nav;
 let on = false;
-if(prefix === "/index.html"){ on = path === "/" || path.endsWith("/index.html"); }
+if(prefix === "/index.html"){ on = path === "/" || path === "/index.html"; }
 else{ on = path.startsWith(prefix); }
 if(on){ a.classList.add("active"); }
 });

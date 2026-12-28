@@ -253,7 +253,7 @@ el.textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 星
 var path=location.pathname;
 document.querySelectorAll("#mainNav a[data-nav]").forEach(function(a){
 var p=a.dataset.nav,on=false;
-if(p==="/index.html"){on=path==="/"||path.endsWith("/index.html");}else{on=path.indexOf(p)===0;}
+if(p==="/index.html"){on=path==="/"||path==="/index.html";}else{on=path.indexOf(p)===0;}
 if(on){a.classList.add("active");}
 });
 })();
