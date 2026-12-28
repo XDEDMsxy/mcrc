@@ -5,7 +5,7 @@
 <link>https://mcrc.de5.net/</link>
 <description>MCRC脉创气象研究基地：气象科普、知识库、研究文档与历年气候台风档案</description>
 <language>zh-CN</language>
-<lastBuildDate>Mon, 28 Dec 2026 13:09:01 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 13:20:58 +0000</lastBuildDate>
 <atom:link href="https://mcrc.de5.net/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
 <title>三顾坎门第一顾——台风“巴威”</title>
@@ -30,6 +30,14 @@
 <category>文章</category>
 <pubDate>Mon, 28 Dec 2026 01:00:00 +0000</pubDate>
 <description>2026年第18号台风“沙德尔”，不是最强的台风，却可能是这一年路径最离谱、身世最曲折的台风。它三次登陆我国、两度起编、两度停编，在东南沿海画下一个巨大的“6”字；它是坎门“三连登”的第三顾，也是“三顾坎门”系列里最不可思议的一顾。本文基于中央气象台、中国气象局、应急管理部及多地气象部门公开通报整理。 如果说“巴威”胜在强，“白海豚”胜在久，那么“沙德尔”胜</description>
+</item>
+<item>
+<title>2026年大尺度天气分析总结</title>
+<link>https://mcrc.de5.net/last-year-climate/2026.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/last-year-climate/2026.html</guid>
+<category>历年气候</category>
+<pubDate>Mon, 28 Dec 2026 01:00:00 +0000</pubDate>
+<description>本文档对2026年（1月1日至12月31日）中国地区气候概况进行系统总结，涵盖气温、降水、极端天气事件、大气环流背景及气候影响评估等核心内容。 数据来源：国家气象中心、国家气候中心2026年12月28日发布的年度气候盘点（气温、降水统计截至12月20日）、中国气象局月度新闻发布会、水利部与应急管理部灾情通报，以及《气象》《气象科学》已发表的分析文章。截至本文</description>
 </item>
 <item>
 <title>32个台风刷爆21世纪记录，这一年到底算多极端？</title>
@@ -238,14 +246,6 @@
 <category>知识库</category>
 <pubDate>Sun, 29 Nov 2026 01:00:00 +0000</pubDate>
 <description>//第一章 气候学基础与气候系统// - 天气：某一时刻/时段的具体大气状态（温度、降水、风等），时间尺度小时至天。 - 气候：天气要素在长时间（通常30年以上）的统计特征（均值、极值、概率分布），时间尺度季至百年。 - 联系：气候决定天气的“概率分布”（如季风区夏季多雨），天气过程反馈影响气候（如频繁对流影响辐射平衡）。 - 区别：天气可预报（数日至十数日</description>
-</item>
-<item>
-<title>中国气候放到全世界是什么水平</title>
-<link>https://mcrc.de5.net/article/2026112801.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/article/2026112801.html</guid>
-<category>文章</category>
-<pubDate>Sat, 28 Nov 2026 01:00:00 +0000</pubDate>
-<description>//中国的气候放到全世界是什么水平？整体算好还是坏？// 这个问题很难回答，它很大程度上取决于你如何定义气候的好坏。 如果你注重于农业生产，那我国的气候算是上等；而如果你更看重体感宜居性，那大致处于中等偏下甚至下等的水平。 综合来看，我认为给到中等的评级是比较客观全面的，农业层面上的利好和气候体感宜居的利空是同时存在的，两者并不矛盾，毕竟人是生物，而不是长在</description>
 </item>
 </channel>
 </rss>
