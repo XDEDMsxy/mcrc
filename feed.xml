@@ -5,8 +5,16 @@
 <link>https://mcrc.de5.net/</link>
 <description>MCRC脉创气象研究基地：气象科普、知识库、研究文档与历年气候台风档案</description>
 <language>zh-CN</language>
-<lastBuildDate>Mon, 28 Dec 2026 15:10:44 +0000</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 04:44:07 +0000</lastBuildDate>
 <atom:link href="https://mcrc.de5.net/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>全国多地刚气温回升，跨年冷空气又将带来猛烈降温，为啥冷空气接连影响我国？</title>
+<link>https://mcrc.de5.net/article/2026122901.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/article/2026122901.html</guid>
+<category>文章</category>
+<pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
+<description>这波回暖纯粹是捣乱的，会加强后面的降温力度，还不如不升温。 受多轮冷空气和雨雪天气影响，过去20日内全国大部气温显著偏低，长江中下游地区迎来历史同期最大范围零下低温。 部分地区最低气温低至-5℃，寒冷刺骨，我手上都长了好几个冻疮。今明两日气温又会上升，会变得没那么寒冷，元旦前后受寒潮天气影响气温再次下降，非常刺激。 前段时间那轮冷空气来得快，走得也快，目前其</description>
+</item>
 <item>
 <title>三顾坎门第一顾——台风“巴威”</title>
 <link>https://mcrc.de5.net/article/2026122801.html</link>
@@ -76,7 +84,7 @@
 <link>https://mcrc.de5.net/wiki/beginner_meteo.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/beginner_meteo.html</guid>
 <category>知识库</category>
-<pubDate>Fri, 11 Dec 2026 01:00:00 +0000</pubDate>
+<pubDate>Thu, 10 Dec 2026 01:00:00 +0000</pubDate>
 <description>//第一章 先建立正确的学习观// 把气象学习分成三层，可以避免一开始就被术语劝退。 - 第一层（现象）：今天晴还是雨？风往哪吹？云是什么样子？这是任何人都能开始的一层，也是最容易被忽略的一层。 - 第二层（关系）：为什么云会来？为什么风一转就变天？这一层开始把&quot;看到的东西&quot;和&quot;背后的原因&quot;连起来。 - 第三层（机制）：锋面、气旋、不稳定能量、水汽输送，这些</description>
 </item>
 <item>
@@ -84,7 +92,7 @@
 <link>https://mcrc.de5.net/wiki/typhoon_wiki.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/typhoon_wiki.html</guid>
 <category>知识库</category>
-<pubDate>Thu, 10 Dec 2026 01:00:00 +0000</pubDate>
+<pubDate>Wed, 09 Dec 2026 01:00:00 +0000</pubDate>
 <description>//热带气旋基本概念// 热带气旋是诞生于热带、副热带洋面上的暖心低压涡旋系统，暖心结构是它最核心的物理特征，整个系统的能量来自海洋水汽凝结释放的潜热。 不同海域拥有不同称呼： - 西北太平洋、南海：达到热带风暴级别称为台风 - 大西洋、东北太平洋：称为飓风 - 北印度洋：气旋风暴 - 南印度洋、澳洲海域：热带气旋 本质属于同一类天气系统，仅仅是海域命名差异</description>
 </item>
 <item>
@@ -92,7 +100,7 @@
 <link>https://mcrc.de5.net/wiki/cloudmap.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/cloudmap.html</guid>
 <category>知识库</category>
-<pubDate>Wed, 09 Dec 2026 01:00:00 +0000</pubDate>
+<pubDate>Tue, 08 Dec 2026 01:00:00 +0000</pubDate>
 <description>//第一章 气象卫星轨道与观测几何（物理深度）// - 轨道参数：高度35786km，倾角≈0°，周期=恒星日（23h56m4s）；星下点经度固定，相对地面静止 - 观测几何：天顶角（VZA）在星下点为0°，向边缘增大至&gt;70°；VZA越大，路径越长，大气吸收越强，空间分辨率越低 - 投影畸变：等经纬度投影下，高纬地区像素拉伸、形状扭曲；VZA&gt;60°区域数</description>
 </item>
 <item>
@@ -100,16 +108,8 @@
 <link>https://mcrc.de5.net/wiki/rain.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/rain.html</guid>
 <category>知识库</category>
-<pubDate>Tue, 08 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 降水形成的宏观物理机制（深度）// 大气中必须含有足以凝结成水的气态水，且具备持续输送通道。 - 热带洋面：海温≥26.5℃（TC生成阈值），蒸发旺盛，是全球热带气旋、季风降水的主要水汽源地；潜热释放是热带系统维持的关键。 - 夏季风环流：我国夏季降水的水汽主要来自西北太平洋（副高南侧东风）、孟加拉湾（西南季风）和南海，通过低空急流（LLJ, L</description>
-</item>
-<item>
-<title>天气雷达手册</title>
-<link>https://mcrc.de5.net/wiki/radar.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/radar.html</guid>
-<category>知识库</category>
 <pubDate>Mon, 07 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 天气雷达基本原理// - 基本形式：Pr = (Pt * G^2 * λ^2 * σ) / ((4π)^3 * R^4) * (1/L) - 参数物理意义： - Pr：接收回波功率（W），雷达产品dBZ的原始物理量 - Pt：发射峰值功率（kW），CINRAD/SA约650kW - G：天线增益（dBi），CINRAD约44dBi - λ：波长（</description>
+<description>//第一章 降水形成的宏观物理机制（深度）// 大气中必须含有足以凝结成水的气态水，且具备持续输送通道。 - 热带洋面：海温≥26.5℃（TC生成阈值），蒸发旺盛，是全球热带气旋、季风降水的主要水汽源地；潜热释放是热带系统维持的关键。 - 夏季风环流：我国夏季降水的水汽主要来自西北太平洋（副高南侧东风）、孟加拉湾（西南季风）和南海，通过低空急流（LLJ, L</description>
 </item>
 <item>
 <title>12月多地出现31℃反常高温，这一气候信号背后有哪些值得警惕的风险</title>
@@ -128,20 +128,20 @@
 <description>与此同时，南方地区正经历突破历史记录的回暖，这就很逆天。 说回降雪问题，从雷达回波图来看，北京附近存在回波，但不太像是典型的降雪回波，可能是因为目前的气温还不太够。 不过不用担心，随着入夜以及冷空气的持续影响，很快就会全面转雪，预计今日北京及周边地区可能有中到大雪，山西北部一带甚至可能有暴雪，雪几乎必定会下了。 本轮降雪的成因很简单，那就是冷暖对撞，目前我们</description>
 </item>
 <item>
+<title>天气雷达手册</title>
+<link>https://mcrc.de5.net/wiki/radar.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/wiki/radar.html</guid>
+<category>知识库</category>
+<pubDate>Sun, 06 Dec 2026 01:00:00 +0000</pubDate>
+<description>//第一章 天气雷达基本原理// - 基本形式：Pr = (Pt * G^2 * λ^2 * σ) / ((4π)^3 * R^4) * (1/L) - 参数物理意义： - Pr：接收回波功率（W），雷达产品dBZ的原始物理量 - Pt：发射峰值功率（kW），CINRAD/SA约650kW - G：天线增益（dBi），CINRAD约44dBi - λ：波长（</description>
+</item>
+<item>
 <title>天气学原理手册</title>
 <link>https://mcrc.de5.net/wiki/synoptic.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/synoptic.html</guid>
 <category>知识库</category>
-<pubDate>Sun, 06 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 大气动力学基础（公式级深度）// - 动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i` - `u_i`：速度分量；`ρ`：密度；`p`：气压；`Ω_j`：地球自转角速度；`ε_ijk`：Levi-Civita张量；`g</description>
-</item>
-<item>
-<title>气象专业术语解读手册</title>
-<link>https://mcrc.de5.net/wiki/glossary.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/glossary.html</guid>
-<category>知识库</category>
 <pubDate>Sat, 05 Dec 2026 01:00:00 +0000</pubDate>
-<description>//手册使用说明// 本手册不提供简单定义，而是提供“判读逻辑”。 阅读官方产品时，重点不在于“这个词什么意思”，而在于“为什么报文要写这个词”。 所有术语解释均围绕“如何从产品反推天气实况与预报逻辑”展开。 语法自2026-08-22起永久冻结。 //第一章 大气物理与热力学基础（公式级深度）// - 物理本质：单位质量空气从海平面抬升到某一高度所需做的功</description>
+<description>//第一章 大气动力学基础（公式级深度）// - 动量方程（Navier-Stokes）：`∂u_i/∂t + u_j∂u_i/∂x_j = -1/ρ ∂p/∂x_i - 2ε_ijkΩ_ju_k + g_i + ν∇²u_i` - `u_i`：速度分量；`ρ`：密度；`p`：气压；`Ω_j`：地球自转角速度；`ε_ijk`：Levi-Civita张量；`g</description>
 </item>
 <item>
 <title>一句话讲清温室效应到底咋回事</title>
@@ -152,12 +152,12 @@
 <description>答：一句话先给结论 温室效应是大气中的温室气体&quot;放太阳短波进来、却把地表散发的长波红外热量截留一部分再送回地表&quot;的天然保温机制。它是地球宜居的前提，问题不在温室效应本身，而在人类把它越&quot;加厚&quot;越多了。 1. 短波进得来——太阳辐射以可见光等短波为主，大气对短波基本透明。到达地球的能量约70%被地表和大气吸收，约30%被云层、大气和地表反射回太空。 2. 长波</description>
 </item>
 <item>
-<title>强对流知识手册</title>
-<link>https://mcrc.de5.net/wiki/severe_convection.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/severe_convection.html</guid>
+<title>气象专业术语解读手册</title>
+<link>https://mcrc.de5.net/wiki/glossary.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/wiki/glossary.html</guid>
 <category>知识库</category>
 <pubDate>Fri, 04 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 雷电（地闪与云闪）// - 非感应机制（主导）：冰相粒子（冰晶、软雹、霰）在-10℃~-25℃层碰撞，因温度/相态差异发生电荷转移；霰/软雹带负电，冰晶带正电，被上升气流分选，形成上正下负的偶极电荷结构。 - 感应机制（辅助）：云内电场作用下，粒子极化，碰撞后电荷分离；在强电场区（如雷暴主负电荷区）作用显著。 - 电荷结构：典型雷暴为三极性——上</description>
+<description>//手册使用说明// 本手册不提供简单定义，而是提供“判读逻辑”。 阅读官方产品时，重点不在于“这个词什么意思”，而在于“为什么报文要写这个词”。 所有术语解释均围绕“如何从产品反推天气实况与预报逻辑”展开。 语法自2026-08-22起永久冻结。 //第一章 大气物理与热力学基础（公式级深度）// - 物理本质：单位质量空气从海平面抬升到某一高度所需做的功</description>
 </item>
 <item>
 <title>专家称2027年或成史上最热一年，背后的成因是什么？影响大吗</title>
@@ -168,11 +168,19 @@
 <description>这极有可能是真的，明年确实将成为有记录以来最热的一年。 全球变暖是主因，但今年的超强厄尔尼诺显然加了一把火，现在赤道中东太平洋有大片暖水，局部表层偏高6℃以上。 其中暖水核心位于100米左右，最大偏高幅度超过了10℃，这是极其强悍的。明年在全球变暖和超强厄尔尼诺的叠加下，气候风险显著上升，南方需警惕大洪水和高温。 其实全球变暖是有稳定的速率的，自本世纪以来的</description>
 </item>
 <item>
+<title>强对流知识手册</title>
+<link>https://mcrc.de5.net/wiki/severe_convection.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/wiki/severe_convection.html</guid>
+<category>知识库</category>
+<pubDate>Thu, 03 Dec 2026 01:00:00 +0000</pubDate>
+<description>//第一章 雷电（地闪与云闪）// - 非感应机制（主导）：冰相粒子（冰晶、软雹、霰）在-10℃~-25℃层碰撞，因温度/相态差异发生电荷转移；霰/软雹带负电，冰晶带正电，被上升气流分选，形成上正下负的偶极电荷结构。 - 感应机制（辅助）：云内电场作用下，粒子极化，碰撞后电荷分离；在强电场区（如雷暴主负电荷区）作用显著。 - 电荷结构：典型雷暴为三极性——上</description>
+</item>
+<item>
 <title>数值预报与预报产品手册</title>
 <link>https://mcrc.de5.net/wiki/nwp.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/nwp.html</guid>
 <category>知识库</category>
-<pubDate>Thu, 03 Dec 2026 01:00:00 +0000</pubDate>
+<pubDate>Wed, 02 Dec 2026 01:00:00 +0000</pubDate>
 <description>//第一章 数值天气预报（NWP）基本原理// - 运动方程（动量方程）：描述风场受气压梯度力、科氏力、摩擦力、惯性力共同驱动，是预报风场的核心。 - 水平运动方程：x、y 方向动量方程，决定风速与风向演变。 - 垂直运动方程：静力平衡近似下，垂直气压梯度力与重力平衡，简化计算。 - 连续方程：描述大气质量守恒，空气既不凭空产生也不凭空消失；在静力平衡下简化</description>
 </item>
 <item>
@@ -180,16 +188,8 @@
 <link>https://mcrc.de5.net/wiki/extratropical.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/wiki/extratropical.html</guid>
 <category>知识库</category>
-<pubDate>Wed, 02 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 温带天气系统概述// - 斜压性：中纬度冷暖空气密集交汇，等压面与等温面不平行，存在斜压不稳定，是温带天气系统发展的能量来源。 - 斜压能量转换：有效位能（冷暖对比）转换为动能（风场），驱动气旋发展与锋面活动。 - 与正压对比：热带气旋依赖暖心潜热、海温燃料，属正压/弱斜压系统；温带系统依赖斜压能量，属强斜压系统。 - 科氏力与地转偏向：中纬度科</description>
-</item>
-<item>
-<title>动力气象学手册</title>
-<link>https://mcrc.de5.net/wiki/dynamic_meteorology.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/dynamic_meteorology.html</guid>
-<category>知识库</category>
 <pubDate>Tue, 01 Dec 2026 01:00:00 +0000</pubDate>
-<description>//第一章 动力气象学基础与坐标系// - 大气是薄层旋转流体：地球半径约6371km，对流层厚度约10-15km，大气相对于地球非常薄，可近似为薄层流体。 - 旋转效应：地球自转引入科里奥利力科氏力，是中纬度大气运动的主导因子之一。 - 分层效应：大气密度随高度快速减小（标高约8.4km），垂直运动与水平运动尺度差异巨大。 - 惯性坐标系：相对恒星固定，牛</description>
+<description>//第一章 温带天气系统概述// - 斜压性：中纬度冷暖空气密集交汇，等压面与等温面不平行，存在斜压不稳定，是温带天气系统发展的能量来源。 - 斜压能量转换：有效位能（冷暖对比）转换为动能（风场），驱动气旋发展与锋面活动。 - 与正压对比：热带气旋依赖暖心潜热、海温燃料，属正压/弱斜压系统；温带系统依赖斜压能量，属强斜压系统。 - 科氏力与地转偏向：中纬度科</description>
 </item>
 <item>
 <title>研究称全球变暖阻断了下一个冰河时代，这一结论具有哪些科学意义</title>
@@ -216,12 +216,12 @@
 <description>你说有没有一种可能，平均气温的上升不代表冬季必须全程温暖。 全球变暖是气候过程，而冬季的单次寒潮只是天气过程，两者本身就不可相比。 而且感觉冷也不代表实际冷，在高湿度高风速的情况下，是可以做到体感温度远低于实际温度的。 工业化以来，全球平均气温已经上升了约1.2℃，2024年更是首次突破1.5℃，这个数字是拿几十年、全球范围的平均状态算出来的。 而我们说的「</description>
 </item>
 <item>
-<title>云降水物理与人工影响天气手册</title>
-<link>https://mcrc.de5.net/wiki/cloud_physics.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/cloud_physics.html</guid>
+<title>动力气象学手册</title>
+<link>https://mcrc.de5.net/wiki/dynamic_meteorology.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/wiki/dynamic_meteorology.html</guid>
 <category>知识库</category>
 <pubDate>Mon, 30 Nov 2026 01:00:00 +0000</pubDate>
-<description>//第一章 云降水物理基础// - 云滴（Cloud Droplet）：半径约1-20μm，由水汽在云凝结核上凝结形成；浓度约50-500个/cm³（海洋性云较低，大陆性云较高）。 - 雨滴（Raindrop）：半径&gt;100μm（约0.1mm），可克服上升气流下落；地面雨滴直径通常0.5-5mm，&gt;5mm易破碎。 - 冰晶（Ice Crystal）：温度&lt;0</description>
+<description>//第一章 动力气象学基础与坐标系// - 大气是薄层旋转流体：地球半径约6371km，对流层厚度约10-15km，大气相对于地球非常薄，可近似为薄层流体。 - 旋转效应：地球自转引入科里奥利力科氏力，是中纬度大气运动的主导因子之一。 - 分层效应：大气密度随高度快速减小（标高约8.4km），垂直运动与水平运动尺度差异巨大。 - 惯性坐标系：相对恒星固定，牛</description>
 </item>
 <item>
 <title>为什么厄尔尼诺能隔着太平洋影响我国的旱涝冷暖？这是哪些原因导致的？</title>
@@ -240,12 +240,12 @@
 <description>那包要出大问题的，就算最终能稳定，也不是人类想要的稳定。 黄河的凶险相信大家是清楚的，历史上黄河有六次影响严重的大改道，每一次大改道对沿岸生物来说都是毁灭性打击。 直到上世纪，随着水利工程的运用，黄河才相对稳定下来，至少没有再次发生大改道、没有发生群死群伤。现在也才21世纪，就想着撤掉人为干预，其实为时过早。 我认为回答这个问题还是有难度的，特别是「稳定」这</description>
 </item>
 <item>
-<title>气候学与气候变化专题</title>
-<link>https://mcrc.de5.net/wiki/climate_science.html</link>
-<guid isPermaLink="true">https://mcrc.de5.net/wiki/climate_science.html</guid>
+<title>云降水物理与人工影响天气手册</title>
+<link>https://mcrc.de5.net/wiki/cloud_physics.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/wiki/cloud_physics.html</guid>
 <category>知识库</category>
 <pubDate>Sun, 29 Nov 2026 01:00:00 +0000</pubDate>
-<description>//第一章 气候学基础与气候系统// - 天气：某一时刻/时段的具体大气状态（温度、降水、风等），时间尺度小时至天。 - 气候：天气要素在长时间（通常30年以上）的统计特征（均值、极值、概率分布），时间尺度季至百年。 - 联系：气候决定天气的“概率分布”（如季风区夏季多雨），天气过程反馈影响气候（如频繁对流影响辐射平衡）。 - 区别：天气可预报（数日至十数日</description>
+<description>//第一章 云降水物理基础// - 云滴（Cloud Droplet）：半径约1-20μm，由水汽在云凝结核上凝结形成；浓度约50-500个/cm³（海洋性云较低，大陆性云较高）。 - 雨滴（Raindrop）：半径&gt;100μm（约0.1mm），可克服上升气流下落；地面雨滴直径通常0.5-5mm，&gt;5mm易破碎。 - 冰晶（Ice Crystal）：温度&lt;0</description>
 </item>
 </channel>
 </rss>
