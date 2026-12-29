@@ -225,10 +225,7 @@ RECO_NAMES = ("Recommended.png", "Recommended.jpg", "Recommended.jpeg", "Recomme
 
 
 def build_recommended():
-    """按根目录实际存在的推荐素材写入首页 meta，缺失的素材完全不写、前端不请求，避免 404。"""
-    html_path = ROOT / "index.html"
-    html = html_path.read_text(encoding="utf-8")
-    html = RECO_META_RE.sub("", html)
+    """按根目录实际存在的推荐素材写入所有首页/栏目首页 meta，缺失的素材完全不写、前端不请求，避免 404。"""
     img = next((n for n in RECO_NAMES if (ROOT / n).is_file()), None)
     has_txt = (ROOT / "Recommended.txt").is_file()
     tags = []
@@ -236,15 +233,23 @@ def build_recommended():
         tags.append(f'<meta name="mcrc-recommended-image" content="/{img}">')
     if has_txt:
         tags.append('<meta name="mcrc-recommended-txt" content="1">')
-    if tags:
-        tag_str = "\n".join(tags) + "\n"
-        anchor_tag = '<meta name="theme-color" content="#0e4f9c">\n'
-        if anchor_tag in html:
-            html = html.replace(anchor_tag, anchor_tag + tag_str, 1)
-        else:
-            html = html.replace("</head>", tag_str + "</head>", 1)
-    html_path.write_text(html, encoding="utf-8")
-    print(f"[完成] 首页推荐区：图 {'/' + img if img else '无'}；Recommended.txt {'有' if has_txt else '无'}")
+    tag_str = ("\n".join(tags) + "\n") if tags else ""
+    pages = [ROOT / "index.html"] + [ROOT / sec / "index.html" for sec, _ in SECTIONS]
+    updated = 0
+    for html_path in pages:
+        if not html_path.is_file():
+            continue
+        html = html_path.read_text(encoding="utf-8")
+        html = RECO_META_RE.sub("", html)
+        if tag_str:
+            anchor_tag = '<meta name="theme-color" content="#0e4f9c">\n'
+            if anchor_tag in html:
+                html = html.replace(anchor_tag, anchor_tag + tag_str, 1)
+            else:
+                html = html.replace("</head>", tag_str + "</head>", 1)
+        html_path.write_text(html, encoding="utf-8")
+        updated += 1
+    print(f"[完成] 首页推荐区：图 {'/' + img if img else '无'}；Recommended.txt {'有' if has_txt else '无'}（同步 {updated} 个页面）")
 
 
 if __name__ == "__main__":

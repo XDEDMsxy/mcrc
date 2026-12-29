@@ -129,9 +129,9 @@ python3 -m http.server 8000
 
 ### 首页推荐区
 
-- 推荐图：根目录放 `Recommended.png`（也支持 `.jpg/.jpeg/.webp`），运行 `python3 tools/build_assets.py`。脚本自动写入 `<meta name="mcrc-recommended-image" content="/文件名">`，首页据此显示图片。
+- 推荐图：根目录放 `Recommended.png`（也支持 `.jpg/.jpeg/.webp`），运行 `python3 tools/build_assets.py`。脚本自动给首页和 8 个栏目首页写入 `<meta name="mcrc-recommended-image" content="/文件名">`，所有首页据此显示图片。
 - 推荐卡片/文字：根目录放 `Recommended.txt`（一行一条，`//` 开头为注释），运行 `python3 tools/build_assets.py`。脚本写入 `<meta name="mcrc-recommended-txt" content="1">`，首页才会请求该文件。
-- 两者都不存在时，首页不发起任何推荐资源请求，不会产生 404。当前 `Recommended.txt` 暂时移除，首页只显示推荐图。
+- 两者都不存在时，首页与栏目首页均不发起任何推荐资源请求，不会产生 404。当前 `Recommended.txt` 暂时移除，各首页只显示推荐图。
 
 ## 部署
 
