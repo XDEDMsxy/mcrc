@@ -7,11 +7,12 @@
   var FOUNDING_DAY = 10;
   var DAY_MS = 24 * 60 * 60 * 1000;
 
-  function getDays() {
+  function getDayNumber() {
     var now = new Date();
     var todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     var foundingUtc = Date.UTC(FOUNDING_YEAR, FOUNDING_MONTH - 1, FOUNDING_DAY);
-    return Math.max(0, Math.floor((todayUtc - foundingUtc) / DAY_MS));
+    var elapsedDays = Math.max(0, Math.floor((todayUtc - foundingUtc) / DAY_MS));
+    return elapsedDays + 1; // 2026-08-10 当天计为第 1 天
   }
 
   function injectStyle() {
@@ -35,12 +36,13 @@
     var badge = document.createElement("span");
     badge.className = "header-team-days";
     badge.setAttribute("data-team-days", "");
-    badge.title = "团队自 2026 年 8 月 10 日成立，天数按日期差计算";
-    badge.setAttribute("aria-label", "团队自 2026 年 8 月 10 日成立，已成立 " + getDays() + " 天");
+    var dayNumber = getDayNumber();
+    badge.title = "团队自 2026 年 8 月 10 日成立，成立当天计为第 1 天";
+    badge.setAttribute("aria-label", "团队成立第 " + dayNumber + " 天");
     badge.innerHTML =
       '<span class="header-team-days__dot" aria-hidden="true"></span>' +
-      '<span><span class="header-team-days__prefix">成立</span> <strong></strong> 天</span>';
-    badge.querySelector("strong").textContent = String(getDays());
+      '<span><span class="header-team-days__prefix">成立第</span> <strong></strong> 天</span>';
+    badge.querySelector("strong").textContent = String(dayNumber);
 
     if (anchor && anchor.parentNode === header) {
       header.insertBefore(badge, anchor);

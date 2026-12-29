@@ -227,7 +227,7 @@ TEAM_DAYS_RE = re.compile(
     r'\n?<!-- MCRC_TEAM_DAYS -->[\s\S]*?<!-- /MCRC_TEAM_DAYS -->\n?'
 )
 TEAM_DAYS_TAG = """<!-- MCRC_TEAM_DAYS -->
-<script src="/team-days.js?v=20261229" defer></script>
+<script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
 """
 

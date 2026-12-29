@@ -151,7 +151,7 @@ __CSS__
 .hot-word:hover{border-color:var(--brand);color:var(--brand)}
 </style>
 <!-- MCRC_TEAM_DAYS -->
-<script src="/team-days.js?v=20261229" defer></script>
+<script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
 </head>
 <body>
