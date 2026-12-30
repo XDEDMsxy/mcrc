@@ -223,13 +223,28 @@ def build_feed():
 RECO_META_RE = re.compile(r'<meta name="mcrc-recommended-(?:image|txt)"[^>]*>\n?')
 RECO_NAMES = ("Recommended.png", "Recommended.jpg", "Recommended.jpeg", "Recommended.webp")
 
-TEAM_DAYS_RE = re.compile(
-    r'\n?<!-- MCRC_TEAM_DAYS -->[\s\S]*?<!-- /MCRC_TEAM_DAYS -->\n?'
-)
-TEAM_DAYS_TAG = """<!-- MCRC_TEAM_DAYS -->
+def widget_re(name: str) -> re.Pattern:
+    return re.compile(
+        rf'\n?<!-- {name} -->[\s\S]*?<!-- /{name} -->\n?'
+    )
+
+
+HEAD_WIDGETS = [
+    (
+        "MCRC_TEAM_DAYS",
+        """<!-- MCRC_TEAM_DAYS -->
 <script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
-"""
+""",
+    ),
+    (
+        "MCRC_NEWYEAR_COUNTDOWN",
+        """<!-- MCRC_NEWYEAR_COUNTDOWN -->
+<script src="/newyear-countdown.js?v=20261230-2" defer></script>
+<!-- /MCRC_NEWYEAR_COUNTDOWN -->
+""",
+    ),
+]
 
 
 def build_recommended():
@@ -260,8 +275,9 @@ def build_recommended():
     print(f"[完成] 首页推荐区：图 {'/' + img if img else '无'}；Recommended.txt {'有' if has_txt else '无'}（同步 {updated} 个页面）")
 
 
-def build_team_days():
-    """给所有静态 HTML 注入团队成立天数脚本，组件由 team-days.js 挂载到页头。"""
+def build_head_widgets():
+    """给所有静态 HTML 注入全站前端小组件脚本。"""
+    patterns = [(widget_re(name), tag) for name, tag in HEAD_WIDGETS]
     updated = 0
     for html_path in ROOT.rglob("*.html"):
         if ".git" in html_path.parts:
@@ -269,12 +285,15 @@ def build_team_days():
         html = html_path.read_text(encoding="utf-8")
         if "</head>" not in html:
             continue
-        cleaned = TEAM_DAYS_RE.sub("\n", html)
-        new_html = cleaned.replace("</head>", TEAM_DAYS_TAG + "</head>", 1)
+        cleaned = html
+        for pattern, _ in patterns:
+            cleaned = pattern.sub("\n", cleaned)
+        tags = "".join(tag for _, tag in HEAD_WIDGETS)
+        new_html = cleaned.replace("</head>", tags + "</head>", 1)
         if new_html != html:
             html_path.write_text(new_html, encoding="utf-8")
             updated += 1
-    print(f"[完成] 团队成立天数脚本：同步 {updated} 个 HTML 页面")
+    print(f"[完成] 全站页头组件脚本：同步 {updated} 个 HTML 页面")
 
 
 if __name__ == "__main__":
@@ -283,4 +302,4 @@ if __name__ == "__main__":
     build_favicon()
     build_feed()
     build_recommended()
-    build_team_days()
+    build_head_widgets()
