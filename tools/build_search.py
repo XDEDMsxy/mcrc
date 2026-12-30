@@ -154,7 +154,7 @@ __CSS__
 <script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
 <!-- MCRC_NEWYEAR_COUNTDOWN -->
-<script src="/newyear-countdown.js?v=20261230-2" defer></script>
+<script src="/newyear-countdown.js?v=20261230-3" defer></script>
 <!-- /MCRC_NEWYEAR_COUNTDOWN -->
 </head>
 <body>
