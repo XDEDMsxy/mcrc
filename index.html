@@ -387,13 +387,30 @@ border-bottom:1px solid var(--line-light);
 .footer-links{font-size:12px;gap:8px;}
 }
 
+
+/* MCRC 2027 跨年专题入口 */
+.nav-inner > a.nav-newyear{color:#ffe8a3;background:linear-gradient(135deg,rgba(255,214,102,.18),rgba(255,138,61,.14));font-weight:700;}
+.nav-inner > a.nav-newyear:hover,.nav-inner > a.nav-newyear.active{color:#fff;background:rgba(255,196,74,.27);}
+.nav-inner > a.nav-newyear::before{content:"\2726";margin-right:6px;color:#ffd666;font-size:12px;} /* MCRC_NY_NAV_COMPACT */
+@media (min-width:901px){.nav-inner > a{padding-left:20px;padding-right:20px;}.nav-inner > a.active::after{left:20px;right:20px;}}
+.home-ny-banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;margin:18px auto 0;padding:16px 20px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#7a1f3d 0%,#b3344f 52%,#df7a3f 100%);box-shadow:0 12px 30px rgba(122,31,61,.22);transition:transform .2s ease,box-shadow .2s ease;}
+.home-ny-banner:hover{color:#fff;transform:translateY(-2px);box-shadow:0 16px 36px rgba(122,31,61,.28);}
+.home-ny-banner::after{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-95px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.34),rgba(255,224,138,0) 68%);pointer-events:none;}
+.home-ny-banner__icon{position:relative;z-index:1;font-size:30px;line-height:1;color:#ffe08a;animation:homeNyTwinkle 1.8s ease-in-out infinite;}
+.home-ny-banner__text{position:relative;z-index:1;display:flex;flex-direction:column;gap:3px;min-width:0;}
+.home-ny-banner__text strong{font-size:17px;line-height:1.35;letter-spacing:.4px;}
+.home-ny-banner__text span{font-size:13px;color:rgba(255,255,255,.86);}
+.home-ny-banner__cta{position:relative;z-index:1;margin-left:auto;flex:none;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);font-size:13px;font-weight:700;color:#fff;white-space:nowrap;}
+@keyframes homeNyTwinkle{0%,100%{opacity:.6;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
+@media (max-width:640px){.home-ny-banner{flex-wrap:wrap;gap:10px;padding:14px 15px;border-radius:14px;}.home-ny-banner__icon{font-size:24px;}.home-ny-banner__text strong{font-size:15px;}.home-ny-banner__text span{font-size:12px;}.home-ny-banner__cta{width:100%;text-align:center;margin-left:0;}}
+@media (prefers-reduced-motion:reduce){.home-ny-banner,.home-ny-banner__icon{animation:none;transition:none;}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- MCRC_TEAM_DAYS -->
 <script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
 <!-- MCRC_NEWYEAR_COUNTDOWN -->
-<script src="/newyear-countdown.js?v=20261230-3" defer></script>
+<script src="/newyear-countdown.js?v=20261231-1" defer></script>
 <!-- /MCRC_NEWYEAR_COUNTDOWN -->
 </head>
 <body>
@@ -442,6 +459,7 @@ border-bottom:1px solid var(--line-light);
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+<a class="nav-newyear" href="/newyear.html" data-nav="/newyear.html">跨年</a>
 <a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
@@ -462,6 +480,17 @@ border-bottom:1px solid var(--line-light);
 <span class="warn-icon">⚠</span>
 <span>本站全部内容仅供爱好者学习交流，非官方气象机构发布；防灾、出行请以国家气象部门官方发布为准。</span>
 </div>
+</div>
+
+<div class="wrap">
+<a class="home-ny-banner" href="/newyear.html" aria-label="进入 2027 跨年倒计时专题页">
+<span class="home-ny-banner__icon" aria-hidden="true">✦</span>
+<span class="home-ny-banner__text">
+<strong>2027 跨年倒计时专题已上线</strong>
+<span id="homeNyBannerText">点击查看实时倒计时与新年祝福</span>
+</span>
+<span class="home-ny-banner__cta">进入专题 →</span>
+</a>
 </div>
 
 <div class="wrap">
@@ -776,6 +805,21 @@ box.classList.add("show");
 }
 (async ()=>{
 await Promise.allSettled([loadHeroMeta(),buildNavCards(),loadTalk(),loadHeroReco()]);
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById("homeNyBannerText");
+if(!el)return;
+var target=Date.UTC(2026,11,31,16,0,0);
+function pad(n){return String(n).padStart(2,"0");}
+function tick(){
+var ms=target-Date.now();
+if(ms<=0){el.textContent="2027 已到来，祝大家新年快乐、万事顺遂";return;}
+var s=Math.floor(ms/1000),d=Math.floor(s/86400);
+el.textContent="距 2027 年元旦还有 "+d+" 天 "+pad(Math.floor(s%86400/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
+}
+tick();window.setInterval(tick,1000);
 })();
 </script>
 </body>

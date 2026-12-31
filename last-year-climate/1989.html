@@ -383,13 +383,19 @@ font-size:13px;
 .related-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
 .related-list a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card-bg);color:var(--text-2);font-size:13px;line-height:1.6;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast);}
 .related-list a:hover{border-color:var(--brand);color:var(--brand);}
+
+/* MCRC 2027 跨年专题入口 */
+.nav-inner > a.nav-newyear{color:#ffe8a3;background:linear-gradient(135deg,rgba(255,214,102,.18),rgba(255,138,61,.14));font-weight:700;}
+.nav-inner > a.nav-newyear:hover,.nav-inner > a.nav-newyear.active{color:#fff;background:rgba(255,196,74,.27);}
+.nav-inner > a.nav-newyear::before{content:"\2726";margin-right:6px;color:#ffd666;font-size:12px;} /* MCRC_NY_NAV_COMPACT */
+@media (min-width:901px){.nav-inner > a{padding-left:20px;padding-right:20px;}.nav-inner > a.active::after{left:20px;right:20px;}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <!-- MCRC_TEAM_DAYS -->
 <script src="/team-days.js?v=20261229-2" defer></script>
 <!-- /MCRC_TEAM_DAYS -->
 <!-- MCRC_NEWYEAR_COUNTDOWN -->
-<script src="/newyear-countdown.js?v=20261230-3" defer></script>
+<script src="/newyear-countdown.js?v=20261231-1" defer></script>
 <!-- /MCRC_NEWYEAR_COUNTDOWN -->
 </head>
 <body data-file="1989">
@@ -438,6 +444,7 @@ font-size:13px;
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
+<a class="nav-newyear" href="/newyear.html" data-nav="/newyear.html">跨年</a>
 <a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>

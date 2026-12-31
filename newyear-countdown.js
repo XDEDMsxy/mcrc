@@ -209,6 +209,8 @@
   injectStyle();
 
   function boot() {
+    // 跨年专题页使用页面内的大屏倒计时，不再叠加悬浮/页头小组件。
+    if (document.body && document.body.dataset.page === "newyear") return;
     if (getMode() === "header") mountHeader();
     else mountFloat();
   }

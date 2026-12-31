@@ -29,7 +29,7 @@ SECTIONS = {
 
 ROOT = Path(__file__).resolve().parent.parent
 # 根目录下不属于任何栏目的独立页面（与 tools/prerender.js 的 ROOT_DOCS 对应）
-EXTRA_PAGES = ["changelog.html"]
+EXTRA_PAGES = ["changelog.html", "newyear.html"]
 LINE_RE = re.compile(r'\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)')
 # 正文里的「发布日期：2026年12月28日」，用来给 sitemap 的 <lastmod> 取真实日期
 PUB_DATE_RE = re.compile(r"(?:发布日期|发布时间)\s*[：:]\s*(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")

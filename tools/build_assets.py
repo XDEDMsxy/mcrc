@@ -240,7 +240,7 @@ HEAD_WIDGETS = [
     (
         "MCRC_NEWYEAR_COUNTDOWN",
         """<!-- MCRC_NEWYEAR_COUNTDOWN -->
-<script src="/newyear-countdown.js?v=20261230-3" defer></script>
+<script src="/newyear-countdown.js?v=20261231-1" defer></script>
 <!-- /MCRC_NEWYEAR_COUNTDOWN -->
 """,
     ),
