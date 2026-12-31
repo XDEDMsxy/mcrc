@@ -812,14 +812,20 @@ await Promise.allSettled([loadHeroMeta(),buildNavCards(),loadTalk(),loadHeroReco
 var el=document.getElementById("homeNyBannerText");
 if(!el)return;
 var target=Date.UTC(2026,11,31,16,0,0);
+var timerId=null;
 function pad(n){return String(n).padStart(2,"0");}
 function tick(){
 var ms=target-Date.now();
-if(ms<=0){el.textContent="2027 已到来，祝大家新年快乐、万事顺遂";return;}
+if(ms<=0){
+el.textContent="2027 已到来，祝大家新年快乐、万事顺遂";
+if(timerId){window.clearInterval(timerId);timerId=null;}
+return;
+}
 var s=Math.floor(ms/1000),d=Math.floor(s/86400);
 el.textContent="距 2027 年元旦还有 "+d+" 天 "+pad(Math.floor(s%86400/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
 }
-tick();window.setInterval(tick,1000);
+tick();
+if(target-Date.now()>0)timerId=window.setInterval(tick,1000);
 })();
 </script>
 </body>
