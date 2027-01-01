@@ -8,6 +8,14 @@
 <lastBuildDate>Tue, 29 Dec 2026 04:51:01 +0000</lastBuildDate>
 <atom:link href="https://mcrc.de5.net/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>MCRC-TCNFM：一个 4 万参数的轻量热带气旋路径预报模型</title>
+<link>https://mcrc.de5.net/article/2027010101.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/article/2027010101.html</guid>
+<category>文章</category>
+<pubDate>Fri, 01 Jan 2027 01:00:00 +0000</pubDate>
+<description>MCRC-TCNFM 是一个在普通家用电脑上训练、权重仅 166 KB、可纯 CPU 推理的热带气旋路径预报模型。它的精度不是最好的，但它证明了「极轻量」这条路能够走多远。</description>
+</item>
+<item>
 <title>全国多地刚气温回升，跨年冷空气又将带来猛烈降温，为啥冷空气接连影响我国？</title>
 <link>https://mcrc.de5.net/article/2026122901.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/article/2026122901.html</guid>
