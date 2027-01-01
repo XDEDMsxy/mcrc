@@ -149,10 +149,6 @@ __CSS__
 .hot-words{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 2px}
 .hot-word{font-size:12px;color:var(--text-2);border:1px solid var(--line);border-radius:14px;padding:4px 12px;cursor:pointer;background:#fff}
 .hot-word:hover{border-color:var(--brand);color:var(--brand)}
-.nav-inner > a.nav-newyear{color:#ffe8a3;background:linear-gradient(135deg,rgba(255,214,102,.18),rgba(255,138,61,.14));font-weight:700;}
-.nav-inner > a.nav-newyear:hover,.nav-inner > a.nav-newyear.active{color:#fff;background:rgba(255,196,74,.27);}
-.nav-inner > a.nav-newyear::before{content:"✦";margin-right:6px;color:#ffd666;font-size:12px;}
-@media (min-width:901px){.nav-inner > a{padding-left:20px;padding-right:20px;}.nav-inner > a.active::after{left:20px;right:20px;}}
 </style>
 <!-- MCRC_TEAM_DAYS -->
 <script src="/team-days.js?v=20261229-2" defer></script>
@@ -204,7 +200,6 @@ __CSS__
 <a href="/LaNina/index.html" data-nav="/LaNina/">拉尼娜</a>
 <a href="https://mcrc-fy.de5.net/" data-nav="https://mcrc-fy.de5.net/">历年台风存档</a>
 <a href="/announcement/index.html" data-nav="/announcement/">公告</a>
-<a class="nav-newyear" href="/newyear.html" data-nav="/newyear.html">跨年</a>
 <a class="nav-search" href="/search.html" data-nav="/search.html">搜索</a>
 </div>
 </nav>
