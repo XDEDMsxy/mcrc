@@ -8,6 +8,14 @@
 <lastBuildDate>Tue, 29 Dec 2026 04:51:01 +0000</lastBuildDate>
 <atom:link href="https://mcrc.de5.net/feed.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>MCRC-TCNFM v0.7：一个 15 万参数、在笔记本上训练的热带气旋路径与强度预报模型</title>
+<link>https://mcrc.de5.net/article/2027010201.html</link>
+<guid isPermaLink="true">https://mcrc.de5.net/article/2027010201.html</guid>
+<category>文章</category>
+<pubDate>Sat, 02 Jan 2027 01:00:00 +0000</pubDate>
+<description>MCRC-TCNFM v0.7 将参数量从 4 万提升到 15.4 万，加入弱阶段与扰动样本，三折平均路径误差降至 463.5 km；本文保留 v0.6 版本记录。</description>
+</item>
+<item>
 <title>MCRC-TCNFM：一个 4 万参数的轻量热带气旋路径预报模型</title>
 <link>https://mcrc.de5.net/article/2027010101.html</link>
 <guid isPermaLink="true">https://mcrc.de5.net/article/2027010101.html</guid>

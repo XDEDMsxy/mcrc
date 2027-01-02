@@ -1,1 +1,2 @@
-("MCRC-TCNFM 模型介绍","/article/2027010101.html")
+("MCRC-TCNFM v0.7 模型介绍","/article/2027010201.html")
+("MCRC-TCNFM v0.6 模型介绍","/article/2027010101.html")
